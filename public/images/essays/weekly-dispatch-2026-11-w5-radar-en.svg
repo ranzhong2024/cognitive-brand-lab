@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid2)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">INWARD MARGIN &amp; SPEC GUARDRAILS // NOV 30, 2026</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="11">BRANDOS LAB™</text>
+  <text x="48" y="94" fill="#F8FAFC" font-family="'Inter', system-ui, sans-serif" font-size="18.5" font-weight="800">Peak AI Flywheel: Inward Discount Restraint × Spec Guardrails</text>
+
+  <!-- Left: Trap vs Right: Winning Model -->
+  <rect x="48" y="122" width="338" height="176" rx="10" fill="#181116" stroke="#F43F5E" stroke-opacity="0.55"/>
+  <text x="64" y="148" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">TRAP // TRAFFIC HYPE + SLOPPY SPECS</text>
+  <text x="64" y="176" fill="#F8FAFC" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700">1. Blanket 40% Promos: Draining AUR</text>
+  <text x="64" y="196" fill="#FDA4AF" font-family="'Inter', system-ui, sans-serif" font-size="10.8">Squeezed by +$0.70 small FBA &amp; EU Haul anchor</text>
+  <text x="64" y="226" fill="#F8FAFC" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700">2. Fuzzy Pages: Hiding fitment limits</text>
+  <text x="64" y="246" fill="#FDA4AF" font-family="'Inter', system-ui, sans-serif" font-size="10.8">42.8% AI fail rate · 54% wrong items bought anyway</text>
+  <text x="64" y="278" fill="#F43F5E" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">RESULT: Return bloat + cash drain (-FCF risk)</text>
+
+  <path d="M 390 210 L 408 210" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="408,205 416,210 408,215" fill="#2DD4BF"/>
+
+  <rect x="418" y="122" width="334" height="176" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="434" y="148" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">WIN // BRANDOS MARGIN × TRUST ENGINE</text>
+  <text x="434" y="176" fill="#F8FAFC" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700">1. AI Inward: Trim markdowns + guard AUR</text>
+  <text x="434" y="196" fill="#A7F3D0" font-family="'Inter', system-ui, sans-serif" font-size="10.8">ANF 15.5% op margin · 40%→30% saves 10pp</text>
+  <text x="434" y="226" fill="#F8FAFC" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700">2. Spec Guardrails: Serve 94% verification</text>
+  <text x="434" y="246" fill="#A7F3D0" font-family="'Inter', system-ui, sans-serif" font-size="10.8">Constructor AEO telemetry × Claude Ship code</text>
+  <text x="434" y="278" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">RESULT: Net cash compound × low-return CVR</text>
+
+  <!-- Bottom Action Telemetry Strip -->
+  <rect x="48" y="316" width="704" height="118" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="342" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">2027 PEAK-TO-WINTER PLAYBOOK // PROTECTING AUR, SPECS &amp; FREE CASH FLOW</text>
+  <text x="66" y="370" fill="#2DD4BF" font-family="'Inter', system-ui, sans-serif" font-size="11.5" font-weight="700">• Split Assortments: Trim hero promos by 10pp where pull holds; clear stale warm-weather stock separately</text>
+  <text x="66" y="394" fill="#38BDF8" font-family="'Inter', system-ui, sans-serif" font-size="11.5" font-weight="700">• Lock Checkout Fitment: Surface compatibility limits for 94% human buyers; gate logic via Claude Ship</text>
+  <text x="66" y="418" fill="#34D399" font-family="'Inter', system-ui, sans-serif" font-size="11.5" font-weight="700">• Re-Price 2027 FBA &amp; Haul: Stress-test +$0.70 small-std tiers, 3.5% MCF, and full-store EU Haul exit</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', system-ui, sans-serif" font-size="10.5">BRANDOS LAB™ // COGNITIVE BRAND LAB™</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', monospace" font-size="10.5">MARGIN &amp; SPEC ENGINE // EN</text>
+</svg>
