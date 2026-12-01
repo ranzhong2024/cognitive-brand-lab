@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowCyan" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowCyan)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="58" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">CROSS-PACIFIC MATRIX // US LEGACY ICONS VS CHINA GLOBAL BRANDS</text>
+  <text x="752" y="58" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">REVERSE CBBE BENCHMARK</text>
+
+  <text x="48" y="90" fill="#F8FAFC" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="19" font-weight="800">Same CBBE Chessboard: How US Icons Defend vs. How China Brands Win</text>
+  <text x="48" y="112" fill="#94A3B8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12">Reverse mindshare diagnostics from public filings, neuroscience &amp; market panels (plus 2 cautionary collapses)</text>
+
+  <!-- Left Column: US Legacy Brands -->
+  <rect x="48" y="132" width="342" height="252" rx="8" fill="#111622" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="66" y="156" fill="#38BDF8" font-family="'Inter', system-ui, sans-serif" font-size="11.8" font-weight="800">US Legacy Camp (Time × Right-Wing Equity)</text>
+
+  <rect x="64" y="168" width="310" height="46" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="76" y="187" fill="#E2E8F0" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="800">Coca-Cola (1886) · Neural Memory Filter</text>
+  <text x="76" y="204" fill="#94A3B8" font-family="'Inter', system-ui, sans-serif" font-size="9.2">2004 Neuron fMRI: Brand cue lights hippocampus, overrides taste</text>
+
+  <rect x="64" y="221" width="310" height="46" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="76" y="240" fill="#E2E8F0" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="800">Stanley (1913) · Left Floor + Right-Wing Pivot</text>
+  <text x="76" y="257" fill="#6EE7B7" font-family="'Inter', system-ui, sans-serif" font-size="9.2">Car cup-holder CEP + Target drops: ~$73M to ~$750M in 4 years</text>
+
+  <rect x="64" y="274" width="310" height="46" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="76" y="293" fill="#E2E8F0" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="800">Patagonia (1973) · Costly-Signal Resonance</text>
+  <text x="76" y="310" fill="#94A3B8" font-family="'Inter', system-ui, sans-serif" font-size="9.2">Worn Wear + 2022 Purpose Trust/Holdfast (~$100M/yr to climate)</text>
+
+  <rect x="64" y="327" width="310" height="46" rx="5" fill="#450A0A" fill-opacity="0.55" stroke="#EF4444"/>
+  <text x="76" y="346" fill="#FCA5A5" font-family="'Inter', system-ui, sans-serif" font-size="10.5" font-weight="800">× Warnings: Sonos (2024) &amp; Brandless (2020)</text>
+  <text x="76" y="363" fill="#FECACA" font-family="'Inter', system-ui, sans-serif" font-size="9.2">Broken app cut FY24 rev -8% &amp; ousted CEO · $3 anti-brand closed</text>
+
+  <!-- Right Column: Chinese Global Brands -->
+  <rect x="410" y="132" width="342" height="252" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="428" y="156" fill="#10B981" font-family="'Inter', system-ui, sans-serif" font-size="11.8" font-weight="800">China Global Camp (Speed × Surgical Entry)</text>
+
+  <rect x="426" y="168" width="310" height="62" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="438" y="187" fill="#6EE7B7" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="800">Momcozy · Tools SEO + Insurance POP Breakthrough</text>
+  <text x="438" y="203" fill="#CBD5E1" font-family="'Inter', system-ui, sans-serif" font-size="9.5">10.36M 6-mo visits (47.8% organic) · FSA/HSA &amp; Target/Sam's</text>
+  <text x="438" y="219" fill="#FCA5A5" font-family="'Inter', system-ui, sans-serif" font-size="9">⚡ Warning: 15.9% Trustpilot 1-star · High safety claims shrink QC margin</text>
+
+  <rect x="426" y="238" width="310" height="62" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="438" y="257" fill="#6EE7B7" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="800">Anker · Rational Performance + Omnichannel Reach</text>
+  <text x="438" y="273" fill="#CBD5E1" font-family="'Inter', system-ui, sans-serif" font-size="9.5">FY25 RMB 30.51B: Amazon 52.3% · Offline retail 29.8% (+27.8%)</text>
+  <text x="438" y="289" fill="#94A3B8" font-family="'Inter', system-ui, sans-serif" font-size="9">PowerIQ &amp; GaN trust extended into eufy &amp; soundcore ecosystems</text>
+
+  <rect x="426" y="308" width="310" height="65" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="438" y="327" fill="#6EE7B7" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="800">Shokz · Vertical Safety CEP + Open-Ear POD</text>
+  <text x="438" y="343" fill="#CBD5E1" font-family="'Inter', system-ui, sans-serif" font-size="9.5">Hear traffic while running/cycling · Omdia #1 Open-Ear 2023–25</text>
+  <text x="438" y="359" fill="#94A3B8" font-family="'Inter', system-ui, sans-serif" font-size="9">UTMB global partner · Next fight: expand Salience to office &amp; AI</text>
+
+  <rect x="48" y="398" width="704" height="36" rx="6" fill="#18181B" stroke="#27272A"/>
+  <text x="64" y="420" fill="#FDE68A" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="700">Key Divide: US icons must avoid complacency; China brands must shed dupe labels, lock down QC &amp; earn right-wing trust</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', system-ui, sans-serif" font-size="10.5">BRANDOS LAB™ // CROSS-PACIFIC CBBE MINDSHARE BATTLEGROUND</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">FIG. CBBE-02 // EN</text>
+</svg>

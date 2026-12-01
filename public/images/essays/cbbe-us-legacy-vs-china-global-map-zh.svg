@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowCyan" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowCyan)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="58" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">CROSS-PACIFIC MATRIX // 美国百年老牌 VS 中国出海标杆</text>
+  <text x="752" y="58" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">REVERSE CBBE BENCHMARK</text>
+
+  <text x="48" y="90" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19.5" font-weight="800">同一张 CBBE 棋盘：美国老牌如何守溢价，中国品牌如何逆袭心智？</text>
+  <text x="48" y="112" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">基于公开财报、学术实验与市场追踪数据的逆向心智诊断（含 2 大反面断路警钟）</text>
+
+  <!-- Left Column: US Legacy Brands -->
+  <rect x="48" y="132" width="342" height="252" rx="8" fill="#111622" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="66" y="156" fill="#38BDF8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="800">美国经典老牌阵营（时间复利 × 右翼溢价）</text>
+
+  <rect x="64" y="168" width="310" height="46" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="76" y="187" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="800">Coca-Cola (1886) · 脑神经滤镜</text>
+  <text x="76" y="204" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">2004《Neuron》fMRI：亮标激活海马体直接压倒盲测味觉</text>
+
+  <rect x="64" y="221" width="310" height="46" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="76" y="240" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="800">Stanley (1913) · 左翼底座 + 右翼重启</text>
+  <text x="76" y="257" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">改写女性车载场景与社交货币，4 年 $7,300 万 → $7.5 亿</text>
+
+  <rect x="64" y="274" width="310" height="46" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="76" y="293" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="800">Patagonia (1973) · 昂贵信号顶层共鸣</text>
+  <text x="76" y="310" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">Worn Wear + 2022 捐出股权，每年约 $1 亿利润投环保</text>
+
+  <rect x="64" y="327" width="310" height="46" rx="5" fill="#450A0A" fill-opacity="0.55" stroke="#EF4444"/>
+  <text x="76" y="346" fill="#FCA5A5" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="800">× 警钟：Sonos (2024) &amp; Brandless (2020)</text>
+  <text x="76" y="363" fill="#FECACA" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">App 崩盘致财年营收 -8% CEO 下台 · 纯白牌 $3 均一价清盘</text>
+
+  <!-- Right Column: Chinese Global Brands -->
+  <rect x="410" y="132" width="342" height="252" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="428" y="156" fill="#10B981" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="800">中国出海标杆阵营（供应链快反 × 精准破壁）</text>
+
+  <rect x="426" y="168" width="310" height="62" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="438" y="187" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="800">Momcozy · 工具拓 Salience + 医保 POP 破壁</text>
+  <text x="438" y="204" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">独立站半年 1,036 万访次 (47.8% 自然搜) · 打通 FSA/HSA</text>
+  <text x="438" y="220" fill="#FCA5A5" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">⚡ 警报：Trustpilot 1 星 15.9% · 高溢价承诺下品控容错归零</text>
+
+  <rect x="426" y="238" width="310" height="62" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="438" y="257" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="800">Anker (安克创新) · 理性性能 + 物理脱单</text>
+  <text x="438" y="274" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">2025 年报 305.14 亿元：Amazon 52.3% · 线下商超 29.8%</text>
+  <text x="438" y="290" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">PowerIQ / GaN 建立可靠判断，跨品类迁移 eufy / soundcore</text>
+
+  <rect x="426" y="308" width="310" height="65" rx="5" fill="#09090B" stroke="#1E293B"/>
+  <text x="438" y="327" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="800">Shokz (韶音) · 垂直安全 CEP 焊死 POD</text>
+  <text x="438" y="344" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">跑步/骑行听见环境声刚需 · Omdia 2023–25 全球出货第一</text>
+  <text x="438" y="360" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">UTMB 全球伙伴强绑定 · 下一步向办公/居家拓宽 Salience 广度</text>
+
+  <rect x="48" y="398" width="704" height="36" rx="6" fill="#18181B" stroke="#27272A"/>
+  <text x="64" y="420" fill="#FDE68A" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">终极分野：美国老牌防“吃老本断性能”；中国出海品牌必过“甩掉平替标签 + 焊死品控合规 + 建右翼信任”三关</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · 中美品牌 CBBE 心智作战全景</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">FIG. CBBE-02 // ZH</text>
+</svg>

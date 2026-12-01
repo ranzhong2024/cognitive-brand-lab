@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowCyan" cx="35%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowCyan)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="58" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">BRANDOS™ M1 // CBBE 消费者心智诊断层 · 中美标杆双镜</text>
+  <text x="752" y="58" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">KELLER 1993/2001 × CEPs</text>
+
+  <text x="48" y="94" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800">凯勒 CBBE 模型拆解：为什么 80% 的“品牌”只是贴牌货？</text>
+  <text x="48" y="118" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5">从可口可乐、Stanley、Patagonia 到 Momcozy、Anker、Shokz：拆透品牌心智串联电路</text>
+
+  <!-- Left Pyramid Visual -->
+  <rect x="48" y="138" width="320" height="246" rx="10" fill="#111622" stroke="#1E293B"/>
+  <text x="208" y="160" text-anchor="middle" fill="#67E8F9" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5" font-weight="700">CBBE 品牌共鸣金字塔（串联电路）</text>
+  <!-- Tier 4 -->
+  <polygon points="208,172 162,212 254,212" fill="#064E3B" fill-opacity="0.7" stroke="#10B981" stroke-width="1.5"/>
+  <text x="208" y="203" text-anchor="middle" fill="#A7F3D0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="800">4. 共鸣 Resonance</text>
+  <!-- Tier 3 -->
+  <polygon points="158,218 258,218 282,262 134,262" fill="#0E2A3A" stroke="#38BDF8" stroke-width="1.2"/>
+  <line x1="208" y1="218" x2="208" y2="262" stroke="#38BDF8" stroke-opacity="0.5" stroke-dasharray="3 2"/>
+  <text x="174" y="244" text-anchor="middle" fill="#BAE6FD" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700">3A 判断</text>
+  <text x="242" y="244" text-anchor="middle" fill="#BAE6FD" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700">3B 感受</text>
+  <!-- Tier 2 -->
+  <polygon points="130,268 286,268 312,316 104,316" fill="#111827" stroke="#00F2FE" stroke-width="1.4"/>
+  <line x1="208" y1="268" x2="208" y2="316" stroke="#00F2FE" stroke-opacity="0.6" stroke-dasharray="3 2"/>
+  <text x="160" y="290" text-anchor="middle" fill="#00F2FE" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="800">2A 性能总闸</text>
+  <text x="160" y="306" text-anchor="middle" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">POPs / PODs</text>
+  <text x="256" y="290" text-anchor="middle" fill="#FDE68A" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="800">2B 形象放大器</text>
+  <text x="256" y="306" text-anchor="middle" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">Imagery</text>
+  <!-- Tier 1 -->
+  <polygon points="100,322 316,322 340,362 76,362" fill="#0F172A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="208" y="347" text-anchor="middle" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">1. 显著性 Salience（深度 × CEPs 场景广度）</text>
+  <text x="208" y="376" text-anchor="middle" fill="#F87171" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700">铁律：左翼性能一旦断路，顶层共鸣瞬间归零</text>
+
+  <!-- Right 3 Diagnostic Pillars -->
+  <rect x="386" y="138" width="366" height="75" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.45"/>
+  <text x="404" y="162" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="800">01 // 财务算账：20% 真品牌 vs 80% 贴牌货</text>
+  <text x="404" y="183" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">营收溢价 = (有牌价×量) − (白牌价×量)</text>
+  <text x="404" y="201" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">Ailawadi 2003 &amp; Datta 2017：高 CBBE 放大广告弹性与抗跌力</text>
+
+  <rect x="386" y="223" width="366" height="75" rx="8" fill="#111622" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="404" y="247" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="800">02 // 美国百年老牌：文化滤镜与右翼爆发</text>
+  <text x="404" y="268" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">Coca-Cola 脑扫描改写味觉 · Stanley 4 年 10 倍至 $7.5 亿</text>
+  <text x="404" y="286" fill="#FCA5A5" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">警钟：Sonos 2024 App 事故 CEO 下台 · Brandless 清盘</text>
+
+  <rect x="386" y="308" width="366" height="76" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.5"/>
+  <text x="404" y="332" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="800">03 // 中国出海标杆：快反破壁与品控大考</text>
+  <text x="404" y="353" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">Anker 年报 305 亿（线下 29.8%）· Shokz 开放式全球第一</text>
+  <text x="404" y="371" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">Momcozy 孕产工具 + 医保 POP 破局（15.9% 一星品控警示）</text>
+
+  <!-- Bottom Evidence Strip -->
+  <rect x="48" y="398" width="704" height="38" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="421" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">2026 AI 补丁：品牌搜索量是 AI 引用首要因子 (r=0.334) · 附中小卖家零百万预算 4 步实操与 14 天 MVT</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · M1 消费者心智诊断层</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">COVER M1-CBBE // ZH</text>
+</svg>
