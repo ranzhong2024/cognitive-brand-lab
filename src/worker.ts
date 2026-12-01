@@ -18,6 +18,43 @@ export const LANG_COOKIE_NAME = 'ranbrandos_lang';
 const COOKIE_MAX_AGE_SECONDS = 31536000; // 1 year
 
 const STATIC_PREFIXES = ['/_astro/', '/images/', '/logo/', '/cdn-cgi/'];
+const IMMUTABLE_ASSET_CACHE = 'public, max-age=31536000, immutable';
+const MEDIA_ASSET_CACHE = 'public, max-age=604800, stale-while-revalidate=86400';
+const HTML_BROWSER_CACHE = 'private, max-age=120, stale-while-revalidate=600';
+
+function getStaticCacheControl(pathname: string): string | null {
+  if (pathname.startsWith('/_astro/')) {
+    return IMMUTABLE_ASSET_CACHE;
+  }
+  if (
+    pathname.startsWith('/images/') ||
+    pathname.startsWith('/logo/') ||
+    /^\/(favicon[^/]*|apple-touch-icon\.png|brandos-[^/]+\.svg)$/i.test(pathname)
+  ) {
+    return MEDIA_ASSET_CACHE;
+  }
+  return null;
+}
+
+function withCacheHeaders(
+  response: Response,
+  cacheControl: string,
+  varyHeader?: string
+): Response {
+  if (response.status !== 200 && response.status !== 304) {
+    return response;
+  }
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', cacheControl);
+  if (varyHeader) {
+    headers.set('Vary', varyHeader);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
 /**
  * Search engine crawlers, AI answer engines, and link previewers must receive
@@ -131,8 +168,14 @@ export async function handleGeoLanguageRequest(
   env: WorkerEnv
 ): Promise<Response> {
   const url = new URL(request.url);
+  const staticCache = getStaticCacheControl(url.pathname);
 
-  if (!isHtmlPageRequest(request, url.pathname) || isCrawlerRequest(request)) {
+  if (!isHtmlPageRequest(request, url.pathname)) {
+    const assetRes = await env.ASSETS.fetch(request);
+    return staticCache ? withCacheHeaders(assetRes, staticCache) : assetRes;
+  }
+
+  if (isCrawlerRequest(request)) {
     return env.ASSETS.fetch(request);
   }
 
@@ -156,17 +199,20 @@ export async function handleGeoLanguageRequest(
   const preferredLang = resolvePreferredLang(cookieLang, request.cf?.country);
 
   if (!preferredLang) {
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return withCacheHeaders(res, HTML_BROWSER_CACHE, 'Cookie');
   }
 
   const currentLang = getRouteLang(normalizedPath);
   if (preferredLang === currentLang) {
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return withCacheHeaders(res, HTML_BROWSER_CACHE, 'Cookie');
   }
 
   const targetPath = getLocalizedPath(normalizedPath, preferredLang);
   if (targetPath === url.pathname || !(await targetRouteExists(env, url.origin, targetPath))) {
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return withCacheHeaders(res, HTML_BROWSER_CACHE, 'Cookie');
   }
 
   const targetUrl = new URL(url.toString());

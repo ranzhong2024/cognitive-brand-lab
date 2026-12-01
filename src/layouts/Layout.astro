@@ -4,6 +4,11 @@ import Footer from '../components/Footer.astro';
 import MobileDrawer from '../components/MobileDrawer.astro';
 import AeoKnowledgeGraph from '../components/AeoKnowledgeGraph.astro';
 import { getAlternateUrls, type Lang } from '../utils/i18n';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import plusJakartaLatinWoff2 from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -52,6 +57,7 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={plusJakartaLatinWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="zh-CN" href={alternates.zhUrl} />
     <link rel="alternate" hreflang="en" href={alternates.enUrl} />
@@ -82,11 +88,6 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={image} />
 
-    <!-- Modern Typography: Plus Jakarta Sans + JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
-
     <!-- AEO / Semantic Knowledge Graph Injection -->
     <AeoKnowledgeGraph 
       type={type} 
@@ -97,37 +98,59 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
       lang={lang}
     />
 
-    {enableGa && (
-      <>
-        <!-- Google Analytics 4 (gtag.js) -->
-        <script
-          is:inline
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-        ></script>
-        <script is:inline define:vars={{ gaMeasurementId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            window.dataLayer.push(arguments);
+    {(enableGa || enableClarity) && (
+      <script
+        is:inline
+        define:vars={{ enableGa, gaMeasurementId, enableClarity, clarityProjectId }}
+      >
+        (function () {
+          if (enableGa && gaMeasurementId) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag('js', new Date());
+            window.gtag('config', gaMeasurementId, { transport_type: 'beacon' });
           }
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', gaMeasurementId);
-        </script>
-      </>
-    )}
 
-    {enableClarity && (
-      <>
-        <!-- Microsoft Clarity -->
-        <script is:inline define:vars={{ clarityProjectId }}>
-          (function(c,l,a,r,i,t,y){
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", clarityProjectId);
-        </script>
-      </>
+          function loadAnalytics() {
+            if (enableClarity && clarityProjectId) {
+              window.clarity =
+                window.clarity ||
+                function () {
+                  (window.clarity.q = window.clarity.q || []).push(arguments);
+                };
+              var cScript = document.createElement('script');
+              cScript.async = true;
+              cScript.src = 'https://www.clarity.ms/tag/' + clarityProjectId;
+              document.head.appendChild(cScript);
+            }
+
+            if (enableGa && gaMeasurementId) {
+              var gScript = document.createElement('script');
+              gScript.async = true;
+              gScript.src =
+                'https://www.googletagmanager.com/gtag/js?id=' +
+                encodeURIComponent(gaMeasurementId);
+              document.head.appendChild(gScript);
+            }
+          }
+
+          function scheduleAnalytics() {
+            if ('requestIdleCallback' in window) {
+              window.requestIdleCallback(loadAnalytics, { timeout: 1500 });
+            } else {
+              setTimeout(loadAnalytics, 150);
+            }
+          }
+
+          if (document.readyState === 'complete') {
+            scheduleAnalytics();
+          } else {
+            window.addEventListener('load', scheduleAnalytics, { once: true });
+          }
+        })();
+      </script>
     )}
   </head>
   <body class="bg-[#09090B] text-[#F8FAFC] font-sans antialiased min-h-screen flex flex-col selection:bg-[#00F2FE] selection:text-[#030712] relative overflow-x-hidden">
@@ -168,6 +191,39 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
         }
         document.addEventListener('click', persistLangChoice);
         document.addEventListener('auxclick', persistLangChoice);
+      })();
+    </script>
+
+    <!-- Smart same-origin prefetch on hover/touch to mask cross-border RTT -->
+    <script is:inline>
+      (function () {
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+        var prefetched = new Set();
+
+        function maybePrefetch(e) {
+          var target = e.target;
+          var link = target && target.closest ? target.closest('a[href]') : null;
+          if (!link || link.hasAttribute('data-set-lang') || link.target === '_blank' || link.hasAttribute('download')) return;
+          var rawHref = link.getAttribute('href') || '';
+          if (!rawHref || rawHref.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(rawHref)) return;
+          try {
+            var url = new URL(link.href, window.location.origin);
+            if (url.origin !== window.location.origin) return;
+            if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+            var key = url.pathname + url.search;
+            if (prefetched.has(key)) return;
+            prefetched.add(key);
+            var hint = document.createElement('link');
+            hint.rel = 'prefetch';
+            hint.href = key;
+            hint.as = 'document';
+            document.head.appendChild(hint);
+          } catch (_) {}
+        }
+
+        document.addEventListener('pointerenter', maybePrefetch, { capture: true, passive: true });
+        document.addEventListener('touchstart', maybePrefetch, { passive: true });
       })();
     </script>
   </body>
