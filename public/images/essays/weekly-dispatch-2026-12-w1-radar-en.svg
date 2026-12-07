@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid4raden" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid4raden)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">BIFURCATION &amp; MID-MARKET CASH ENGINE // DEC 07, 2026</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="11">BRANDOS LAB™</text>
+  <text x="48" y="94" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="17.5" font-weight="800">2026 BFCM Split: Block Unit Illusion × Compound Mid-Market Cash</text>
+
+  <rect x="48" y="122" width="338" height="176" rx="10" fill="#181116" stroke="#F43F5E" stroke-opacity="0.55"/>
+  <text x="64" y="148" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">TRAP // UNIT ILLUSION &amp; INVENTORY BLOAT</text>
+  <text x="64" y="176" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700">1. Sales +11% vs. Ordered Units +1.5%</text>
+  <text x="64" y="196" fill="#FDA4AF" font-family="'Inter', sans-serif" font-size="10.5">CM units -5% · dollar-based reorders stall in Q1</text>
+  <text x="64" y="226" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700">2. Heavy Stock &amp; One-Hit SKU Bets</text>
+  <text x="64" y="246" fill="#FDA4AF" font-family="'Inter', sans-serif" font-size="10.5">271-day overseas turn · hype drop -45% to -50%</text>
+  <text x="64" y="278" fill="#F43F5E" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="700">OUTCOME: Storage fees &amp; PPC drain cash fast</text>
+
+  <path d="M 390 210 L 408 210" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="408,205 416,210 408,215" fill="#2DD4BF"/>
+
+  <rect x="418" y="122" width="334" height="176" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="434" y="148" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">WIN // AGENTIC ENTRY × SECOND-ORDER LOOP</text>
+  <text x="434" y="176" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700">1. Sharp Contexts Capture 6.6x AI Orders</text>
+  <text x="434" y="196" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="10.5">Banff 2-staff shop · Shop Pay takes 46% volume</text>
+  <text x="434" y="226" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700">2. Hardware Wedge → SaaS / Refill / Kits</text>
+  <text x="434" y="246" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="10.5">Plaud $100M ARR · SwitchBot · Klaviyo +12.3%</text>
+  <text x="434" y="278" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="700">OUTCOME: Lean CAC + repeat pocket margin</text>
+
+  <rect x="48" y="316" width="704" height="118" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="342" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">DECEMBER GUARDRAILS // FOUR MANDATES FOR LEAN CROSS-BORDER TEAMS</text>
+  <text x="66" y="370" fill="#2DD4BF" font-family="'Inter', sans-serif" font-size="10.8" font-weight="700">• Split Sales vs. Units: Freeze Q1 over-ordering; enforce Dec 10-25 cutoff &amp; pivot Dec 26+ to gift-card buyers</text>
+  <text x="66" y="394" fill="#38BDF8" font-family="'Inter', sans-serif" font-size="10.8" font-weight="700">• Wire Amazon MCP: Claim free 12-mo AWS Quick Plus (10 seats) by Dec 31 &amp; tie Days of Cover to ad bids</text>
+  <text x="66" y="418" fill="#34D399" font-family="'Inter', sans-serif" font-size="10.8" font-weight="700">• Clean Entry Rails: Audit forced PMax page-image grabs, test Meta 5-post mixes &amp; delete fake countdowns</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.5">BRANDOS LAB™ // BRAND × AI DISPATCH</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', monospace" font-size="10.5">MID-MARKET UNIT MATH // EN</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid4radzh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid4radzh)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">BIFURCATION &amp; MID-MARKET CASH ENGINE // 2026.12.07</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="11">BRANDOS LAB™</text>
+  <text x="48" y="94" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="800">2026 黑五双速撕裂账本：拆穿虚胖补货 × 中型团队复利路径</text>
+
+  <rect x="48" y="122" width="338" height="176" rx="10" fill="#181116" stroke="#F43F5E" stroke-opacity="0.55"/>
+  <text x="64" y="148" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">TRAP // 销量错觉与无缓冲压货</text>
+  <text x="64" y="176" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">1. 营收涨 11% 但真实件数仅 +1.5%</text>
+  <text x="64" y="196" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">网一单日件数 -5% · 按美元扩产必在 Q1 爆仓</text>
+  <text x="64" y="226" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">2. 照搬重资产囤货与单一爆品赌局</text>
+  <text x="64" y="246" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">海外周转 271 天 · 单爆品退潮季跌 45–50%</text>
+  <text x="64" y="278" fill="#F43F5E" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">后果：滞销罚金与高 CPC 迅速抽干中型现金流</text>
+
+  <path d="M 390 210 L 408 210" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="408,205 416,210 408,215" fill="#2DD4BF"/>
+
+  <rect x="418" y="122" width="334" height="176" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="434" y="148" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">WIN // 精准场景接单 × 二次收租闭环</text>
+  <text x="434" y="176" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">1. 写透生活场景接住 AI 6.6 倍导单</text>
+  <text x="434" y="196" fill="#A7F3D0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">班夫 2 人专卖店破局 · Shop Pay 吃走 46%</text>
+  <text x="434" y="226" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">2. 硬件进门 + 订阅 / 耗材 / 套件复利</text>
+  <text x="434" y="246" fill="#A7F3D0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">Plaud $1 亿 ARR · 卧安 9 亿盘 · Klaviyo +12.3%</text>
+  <text x="434" y="278" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">结果：无摩擦首单 + 低折高复购沉淀现金流</text>
+
+  <rect x="48" y="316" width="704" height="118" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="342" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">12 月四道保命风控阀门 // 严控 Q1 补货节奏与 AI 入口防线</text>
+  <text x="66" y="370" fill="#2DD4BF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">• 量价拆账：黑五 SKU 必拆“营收 vs 件数”，卡死 12.10–25 截单并于 12.26 切换礼品卡自购流</text>
+  <text x="66" y="394" fill="#38BDF8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">• 官方风控：12.31 前领免费 1 年 AWS Quick Plus（含 10 席位），MCP 将可售天数直连广告暂停</text>
+  <text x="66" y="418" fill="#34D399" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">• 入口清洁：排雷新 PMax 强抓 PDP 丑图，Meta 混投 5 条自然贴并删光骗不过 Dots 的假倒计时</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', monospace" font-size="10.5">MID-MARKET UNIT MATH // ZH</text>
+</svg>

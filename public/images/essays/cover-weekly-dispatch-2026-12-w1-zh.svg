@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid4zh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow4zh" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid4zh)"/>
+  <rect width="800" height="500" fill="url(#glow4zh)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">BRANDOS LAB™ WEEKLY // 品牌出海 AI 观察 · ISSUE #04</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">2026.12.07</text>
+
+  <text x="48" y="98" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="800">AI 订单翻 6.6 倍，真实件数只涨 1.5%？中型出海赢家账本</text>
+  <text x="48" y="122" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">Shopify 181 亿 &amp; Klaviyo 中小队列 vs 亚马逊 +1.5% 件数 × Plaud 1 亿订阅 × Google/Meta/Ergo</text>
+
+  <rect x="48" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="64" y="176" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">01 // 销量错觉与 AI 接单</text>
+  <text x="64" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">亚马逊实销仅 +1.5%</text>
+  <text x="64" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">营收 +11% 靠涨价 · 网一件数 -5%</text>
+  <line x1="64" y1="240" x2="256" y2="240" stroke="#1E293B"/>
+  <text x="64" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">AI 订单翻 6.6 倍</text>
+  <text x="64" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">班夫 2 人小店接单 · Shop Pay 46%</text>
+  <line x1="64" y1="298" x2="256" y2="298" stroke="#1E293B"/>
+  <text x="64" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">Dots 下放 $20 套餐</text>
+  <text x="64" y="340" fill="#5EEAD4" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">全网盯价买 · 终结假倒计时套路</text>
+  <text x="64" y="366" fill="#5EEAD4" font-family="'JetBrains Mono', monospace" font-size="9.5">UNIT VOLUME &amp; AGENTIC CHECKOUT</text>
+
+  <rect x="288" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#00F2FE" stroke-opacity="0.45"/>
+  <text x="304" y="176" fill="#00F2FE" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">02 // 中型出海盈利样本</text>
+  <text x="304" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">Klaviyo 中小独立队</text>
+  <text x="304" y="224" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">低折 +12.1% · 复购 +12.3% · 1/9 成单</text>
+  <line x1="304" y1="240" x2="496" y2="240" stroke="#1E293B"/>
+  <text x="304" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">Plaud 硬件滚 $1 亿 ARR</text>
+  <text x="304" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">200 万台转化订阅 · 零补贴跑通复利</text>
+  <line x1="304" y1="298" x2="496" y2="298" stroke="#1E293B"/>
+  <text x="304" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">卧安 × Comfrt &amp; 耗材</text>
+  <text x="304" y="340" fill="#67E8F9" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8">轻改造套件稳扩 · 警惕 271 天呆货</text>
+  <text x="304" y="366" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="9.5">MID-MARKET RECURRING &amp; CASH FLOW</text>
+
+  <rect x="528" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="544" y="176" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">03 // 12 月新规与算力</text>
+  <text x="544" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">Google 精确词进 AI</text>
+  <text x="544" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">仅限强买意 · 新 PMax 强抓 PDP 图</text>
+  <line x1="544" y1="240" x2="736" y2="240" stroke="#1E293B"/>
+  <text x="544" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">Meta 混投 5 条贴文</text>
+  <text x="544" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">创意多样性评分 · 对话直付 + CAPI</text>
+  <line x1="544" y1="298" x2="736" y2="298" stroke="#1E293B"/>
+  <text x="544" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700">Ergo 降本九成 × MCP</text>
+  <text x="544" y="340" fill="#6EE7B7" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8">12.31 前领免费 1 年 Quick Plus</text>
+  <text x="544" y="366" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="9.5">AD INFRASTRUCTURE &amp; AWS ERGO</text>
+
+  <rect x="48" y="396" width="704" height="42" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="421" fill="#E2E8F0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">核心纪律：严禁按营收虚增拍板 Q1 扩产；用细分场景与硬件配订阅/耗材，12.31 前用 MCP 锁死周转与现金流</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · 品牌出海 AI 观察第 4 期</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">DISPATCH #04 // ZH</text>
+</svg>

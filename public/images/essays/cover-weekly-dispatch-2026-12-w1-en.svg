@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid4en" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow4en" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid4en)"/>
+  <rect width="800" height="500" fill="url(#glow4en)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">BRANDOS LAB™ WEEKLY // BRAND × AI DISPATCH · ISSUE #04</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">DEC 07, 2026</text>
+
+  <text x="48" y="98" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="18.5" font-weight="800">AI Orders 6.6x vs. Amazon Units +1.5%: Mid-Market Playbook</text>
+  <text x="48" y="122" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="11.5">Shopify $18.1B &amp; Klaviyo Indie Cohort vs. Amazon +1.5% Units · Plaud $100M ARR · Google/Meta/Ergo</text>
+
+  <rect x="48" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="64" y="176" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">01 // VOLUME ILLUSION</text>
+  <text x="64" y="204" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">Amazon Units +1.5%</text>
+  <text x="64" y="224" fill="#FCA5A5" font-family="'Inter', sans-serif" font-size="10.8">+11% sales via price · CM -5%</text>
+  <line x1="64" y1="240" x2="256" y2="240" stroke="#1E293B"/>
+  <text x="64" y="262" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">AI Orders Surge 6.6x</text>
+  <text x="64" y="282" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="10.8">2-staff Banff shop · Shop Pay 46%</text>
+  <line x1="64" y1="298" x2="256" y2="298" stroke="#1E293B"/>
+  <text x="64" y="320" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">OpenAI Dots at $20/mo</text>
+  <text x="64" y="340" fill="#5EEAD4" font-family="'Inter', sans-serif" font-size="10.8">24/7 price tracking kills fake timers</text>
+  <text x="64" y="366" fill="#5EEAD4" font-family="'JetBrains Mono', monospace" font-size="9.5">UNIT MATH &amp; AGENTIC PAY</text>
+
+  <rect x="288" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#00F2FE" stroke-opacity="0.45"/>
+  <text x="304" y="176" fill="#00F2FE" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">02 // MID-MARKET WINNERS</text>
+  <text x="304" y="204" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">Klaviyo Indie Cohort</text>
+  <text x="304" y="224" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="10.2">Low disc. +12.1% · Repeat +12.3%</text>
+  <line x1="304" y1="240" x2="496" y2="240" stroke="#1E293B"/>
+  <text x="304" y="262" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">Plaud $100M Software ARR</text>
+  <text x="304" y="282" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="10.2">2M+ devices → ~50% SaaS attach</text>
+  <line x1="304" y1="298" x2="496" y2="298" stroke="#1E293B"/>
+  <text x="304" y="320" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">SwitchBot × Comfrt &amp; Refill</text>
+  <text x="304" y="340" fill="#67E8F9" font-family="'Inter', sans-serif" font-size="10.8">Kits &amp; refills beat 271d bloat</text>
+  <text x="304" y="366" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="9.5">RECURRING VALUE &amp; VELOCITY</text>
+
+  <rect x="528" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="544" y="176" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">03 // DEC INFRA &amp; OPS</text>
+  <text x="544" y="204" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">Google Exact in AI Mode</text>
+  <text x="544" y="224" fill="#FCA5A5" font-family="'Inter', sans-serif" font-size="10.8">Commercial intent + PMax img grab</text>
+  <line x1="544" y1="240" x2="736" y2="240" stroke="#1E293B"/>
+  <text x="544" y="262" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">Meta 5-Post Ad Mix</text>
+  <text x="544" y="282" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="10.8">Diversity score · in-chat checkout</text>
+  <line x1="544" y1="298" x2="736" y2="298" stroke="#1E293B"/>
+  <text x="544" y="320" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="13" font-weight="700">AWS Ergo &amp; Seller MCP</text>
+  <text x="544" y="340" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="10.8">90% cheaper · free Quick Plus 12.31</text>
+  <text x="544" y="366" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="9.5">AD TECH &amp; AGENTIC STACK</text>
+
+  <rect x="48" y="396" width="704" height="42" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="421" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700">Rule: Freeze dollar-inflated Q1 POs; win AI picks with sharp triggers &amp; recurring rails, then wire MCP by Dec 31.</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.5">BRANDOS LAB™ // BRAND × AI DISPATCH · ISSUE #04</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">DISPATCH #04 // EN</text>
+</svg>
