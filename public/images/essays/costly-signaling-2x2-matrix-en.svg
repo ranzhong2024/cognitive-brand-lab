@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowCenter" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowCenter)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700">KIRMANI &amp; RAO (2000) 2×2 // SIGNALING UNOBSERVABLE QUALITY</text>
+  <text x="752" y="56" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">JOURNAL OF MARKETING 64(2)</text>
+
+  <text x="48" y="86" fill="#F8FAFC" font-family="'Inter', -apple-system, sans-serif" font-size="17.2" font-weight="800">No Pain, No Gain: Upfront Sunk Bonds vs. Default-Contingent Hostages</text>
+  <text x="48" y="107" fill="#94A3B8" font-family="'Inter', -apple-system, sans-serif" font-size="11.2">Why "Default" means breaching a quality claim—and which quadrant unlocks durable hardware margins</text>
+
+  <!-- Quadrant 1: Top Left (x=48..392, inner x=62..380, max w=318) -->
+  <rect x="48" y="124" width="344" height="126" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.6" stroke-width="1.3"/>
+  <text x="62" y="147" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.5" font-weight="800">Q1 // DEFAULT-INDEPENDENT × SALE-INDEPENDENT</text>
+  <text x="62" y="168" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11.2" font-weight="800">UL/ETL Quarterly Audits · Retail Vetting · R&amp;D</text>
+  <text x="62" y="188" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.6">Bond: Fixed cash burned before a single unit sells</text>
+  <text x="62" y="206" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.2">Caveat: Pure ad burn needs repeat buys (Pets.com)</text>
+  <text x="62" y="234" fill="#67E8F9" font-family="'Inter', sans-serif" font-size="9.6" font-weight="700">★ Entry Base (Clears Amazon TIC &amp; Retail Vetoes)</text>
+
+  <!-- Quadrant 2: Top Right (x=408..752, inner x=422..740, max w=318) -->
+  <rect x="408" y="124" width="344" height="126" rx="8" fill="#111622" stroke="#64748B" stroke-opacity="0.5"/>
+  <text x="422" y="147" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.5" font-weight="800">Q2 // DEFAULT-INDEPENDENT × SALE-CONTINGENT</text>
+  <text x="422" y="168" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="11.2" font-weight="800">Intro Discounts · Coupons · Slotting Allowances</text>
+  <text x="422" y="188" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.6">Bond: Margin sacrificed at point of transaction</text>
+  <text x="422" y="206" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.2">Flaw: Demands CPG repeat frequency; lures deal hunters</text>
+  <text x="422" y="234" fill="#FCA5A5" font-family="'Inter', sans-serif" font-size="9.6" font-weight="700">⚠ Low Fit for Durables: Erodes price anchor</text>
+
+  <!-- Quadrant 3: Bottom Left -->
+  <rect x="48" y="262" width="344" height="126" rx="8" fill="#111622" stroke="#818CF8" stroke-opacity="0.6" stroke-width="1.3"/>
+  <text x="62" y="285" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.5" font-weight="800">Q3 // DEFAULT-CONTINGENT × REVENUE-RISKING</text>
+  <text x="62" y="306" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11.2" font-weight="800">High Price Anchor · Umbrella Brand (Anker→eufy)</text>
+  <text x="62" y="326" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.6">Bond: Cheating once forfeits future price rents</text>
+  <text x="62" y="344" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.2">Klein &amp; Leffler (1981): Future rent acts as self-bond</text>
+  <text x="62" y="372" fill="#C7D2FE" font-family="'Inter', sans-serif" font-size="9.6" font-weight="700">★ Scale Multiplier (Weak alone for unknowns)</text>
+
+  <!-- Quadrant 4: Bottom Right -->
+  <rect x="408" y="262" width="344" height="126" rx="8" fill="#064E3B" fill-opacity="0.32" stroke="#10B981" stroke-width="1.5"/>
+  <text x="422" y="285" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.5" font-weight="800">Q4 // DEFAULT-CONTINGENT × COST-RISKING</text>
+  <text x="422" y="306" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11.2" font-weight="800">U.S.-Backed 3–5 Yr Warranty · CPSC Recalls</text>
+  <text x="422" y="326" fill="#D1FAE5" font-family="'Inter', sans-serif" font-size="9.6">Bond: No repeat buy needed; defect rate multiplies cost</text>
+  <text x="422" y="344" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="9.2">Boulding &amp; Kirmani (1993): Needs U.S. legal entity</text>
+  <text x="422" y="372" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="9.6" font-weight="800">★ Durable Hardware Ace (Pair Q1 Entry + Q4 Bond)</text>
+
+  <!-- 2026 AI Footer Warning -->
+  <rect x="48" y="400" width="704" height="36" rx="6" fill="#18181B" stroke="#27272A"/>
+  <text x="62" y="422" fill="#FDE68A" font-family="'Inter', sans-serif" font-size="10.4" font-weight="700">2026 AI Rule (Cowgill et al., Management Science): Copy &amp; renders fell to $0 Cheap Talk—fund Q1 + Q4</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.2">BRANDOS LAB™ // Costly Signaling 2×2 Strategic Fit Matrix</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2">FIG. M2-SIGNAL-01 // EN</text>
+</svg>

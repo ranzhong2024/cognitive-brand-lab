@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowEmerald" cx="62%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowEmerald)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700">CFO SEPARATING LEDGER // $15M BRAND (75K UNITS × $200) 5-YR WARRANTY</text>
+  <text x="752" y="56" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">2% VS. 10% ANNUAL HAZARD</text>
+
+  <text x="48" y="86" fill="#F8FAFC" font-family="'Inter', -apple-system, sans-serif" font-size="16.2" font-weight="800">Shave $14 on BOM, Lose $31+ on Claims: How Warranties Price Clones Out</text>
+  <text x="48" y="107" fill="#94A3B8" font-family="'Inter', -apple-system, sans-serif" font-size="11.2">Pairing separating-equilibrium P&amp;L math with U.S. anti-abuse guardrails &amp; 5 challenger upgrades</text>
+
+  <!-- Left Column: Payoff Bars Comparison (x=48..428, inner cards x=60..416, width=356, max right=408) -->
+  <rect x="48" y="124" width="380" height="264" rx="8" fill="#111622" stroke="#1E293B"/>
+  <text x="60" y="148" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="11.8" font-weight="800">2×2 Annual Operating Profit (75,000 Units / Yr)</text>
+
+  <!-- Cell A -->
+  <rect x="60" y="162" width="356" height="48" rx="6" fill="#064E3B" fill-opacity="0.5" stroke="#10B981"/>
+  <text x="70" y="181" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="10.3" font-weight="800">Cell A | High-Quality Signals (2% Hazard · $200)</text>
+  <text x="70" y="199" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.3" font-weight="700">COGS $72 · 5-Yr Drag -4.15pp → EBIT +6.59% (+$989K)</text>
+
+  <!-- Cell B -->
+  <rect x="60" y="217" width="356" height="48" rx="6" fill="#18181B" stroke="#3F3F46"/>
+  <text x="70" y="236" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="10.3" font-weight="700">Cell B | High-Quality Skips Signal ($165 Lemon)</text>
+  <text x="70" y="254" fill="#FCA5A5" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.3">Unrecovered $72 BOM → EBIT -1.51% (-$187K Loss)</text>
+
+  <!-- Cell C -->
+  <rect x="60" y="272" width="356" height="52" rx="6" fill="#450A0A" fill-opacity="0.6" stroke="#EF4444" stroke-width="1.4"/>
+  <text x="70" y="291" fill="#FCA5A5" font-family="'Inter', sans-serif" font-size="10.3" font-weight="800">Cell C | Low-Quality Copies Bond (10% · $200)</text>
+  <text x="70" y="311" fill="#FECACA" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.3" font-weight="700">$14 BOM cut → $30.8/unit claims → EBIT -4.50% (-$674K)</text>
+
+  <!-- Cell D -->
+  <rect x="60" y="331" width="356" height="46" rx="6" fill="#18181B" stroke="#3F3F46"/>
+  <text x="70" y="349" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="10.3" font-weight="700">Cell D | Low-Quality Stays No-Name ($165)</text>
+  <text x="70" y="366" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.3">30-day return only → EBIT +4.75% (+$588K profit)</text>
+
+  <!-- Right Column (x=444..752, inner x=456..744, max right=740) -->
+  <rect x="444" y="124" width="308" height="126" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.5"/>
+  <text x="456" y="147" fill="#00F2FE" font-family="'Inter', sans-serif" font-size="11.2" font-weight="800">U.S. Anti-Moral-Hazard Guardrails</text>
+  <text x="456" y="169" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.4">1. Screw-in modularity (Briggs/Patagonia repair)</text>
+  <text x="456" y="189" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.4">2. Buyer-paid inbound freight (filters 9%–15% fraud)</text>
+  <text x="456" y="209" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.4">3. Non-transferable first-owner cap (Hyundai cut)</text>
+  <text x="456" y="232" fill="#67E8F9" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.2" font-weight="700">YETI FY25 10-K: Reserve 0.40% of sales ($7.55M)</text>
+
+  <rect x="444" y="262" width="308" height="126" rx="8" fill="#111622" stroke="#818CF8" stroke-opacity="0.55"/>
+  <text x="456" y="285" fill="#A5B4FC" font-family="'Inter', sans-serif" font-size="11.2" font-weight="800">5 Engineering Fixes for Challengers</text>
+  <text x="456" y="306" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.4">• Freeze safety BOM + OTA thermal derating</text>
+  <text x="456" y="324" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.4">• Swap FBA whole-unit loss for $10 DIY kits</text>
+  <text x="456" y="342" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.4">• U.S. entity + Magnuson-Moss Limited terms</text>
+  <text x="456" y="360" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.4">• Live UL/ETL/HVI IDs within 100px of CTA</text>
+  <text x="456" y="378" fill="#FDE68A" font-family="'Inter', sans-serif" font-size="9.2" font-weight="700">• Price for big-box cut (Anker 49.7% vs 34.3%)</text>
+
+  <!-- Bottom Scale Strip -->
+  <rect x="48" y="400" width="704" height="36" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="62" y="422" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="10.4" font-weight="700">Compliance Scale: $5M Brand = $3.75/unit (1.87%) → $15M = $2.58/unit (1.29%) → $50M = $1.78/unit (0.89%)</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.2">BRANDOS LAB™ // Warranty Separating Equilibrium &amp; Cross-Pacific Teardown</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2">FIG. M2-SIGNAL-02 // EN</text>
+</svg>

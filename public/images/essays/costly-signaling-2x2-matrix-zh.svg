@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowCenter" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowCenter)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">KIRMANI &amp; RAO (2000) 2×2 // 不可观测品质的“痛感四象限”</text>
+  <text x="752" y="56" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">JOURNAL OF MARKETING 64(2)</text>
+
+  <text x="48" y="86" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5" font-weight="800">没有痛感就没有信任：违约无关型前置沉没 vs. 违约惩罚型后置抵押</text>
+  <text x="48" y="107" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8">澄清中文高频误译：Default 指“违约未兑现承诺”，唯有烂货跟进即流血的机制才能锁定分离均衡</text>
+
+  <!-- Quadrant 1: Top Left (x=48..392, inner x=62..380) -->
+  <rect x="48" y="124" width="344" height="126" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.6" stroke-width="1.3"/>
+  <text x="62" y="147" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">Q1 // 违约无关 × 销售无关（前置固定沉没）</text>
+  <text x="62" y="168" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="800">UL/ETL 认证季审 · 商超验厂 · 持续研发广告</text>
+  <text x="62" y="188" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">押注筹码：不论卖不卖得出，先拍在桌上的真金白银</text>
+  <text x="62" y="206" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.6">注意：纯烧广告需靠高频复购回本（Pets.com 负毛利必死）</text>
+  <text x="62" y="234" fill="#67E8F9" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700">★ 耐用品首购准入硬基座（过亚马逊 TIC 与商超门）</text>
+
+  <!-- Quadrant 2: Top Right (x=408..752, inner x=422..740) -->
+  <rect x="408" y="124" width="344" height="126" rx="8" fill="#111622" stroke="#64748B" stroke-opacity="0.5"/>
+  <text x="422" y="147" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">Q2 // 违约无关 × 销售相关（成交让利成本）</text>
+  <text x="422" y="168" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="800">首发低价补贴 · 大额优惠券 · 零售商进场费</text>
+  <text x="422" y="188" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">押注筹码：每成交一单当场让渡的毛利与货架买路钱</text>
+  <text x="422" y="206" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.6">缺陷：极度依赖快消式高频复购，易招一次性羊毛猎人</text>
+  <text x="422" y="234" fill="#FCA5A5" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700">⚠ 低频耐用品慎用：实证不支持打折传递高品质</text>
+
+  <!-- Quadrant 3: Bottom Left -->
+  <rect x="48" y="262" width="344" height="126" rx="8" fill="#111622" stroke="#818CF8" stroke-opacity="0.6" stroke-width="1.3"/>
+  <text x="62" y="285" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">Q3 // 违约惩罚 × 营收抵押（未来租金质押）</text>
+  <text x="62" y="306" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="800">高锚定售价 · 母品牌伞状背书（Anker → eufy）</text>
+  <text x="62" y="326" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">押注筹码：一旦偷工减料败露，未来溢价与复购全灭</text>
+  <text x="62" y="344" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">Klein &amp; Leffler (1981)：未来溢价流即自我执行保证金</text>
+  <text x="62" y="372" fill="#C7D2FE" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700">★ 成长期与“主机+耗材”放大器（新牌单用易失效）</text>
+
+  <!-- Quadrant 4: Bottom Right -->
+  <rect x="408" y="262" width="344" height="126" rx="8" fill="#064E3B" fill-opacity="0.32" stroke="#10B981" stroke-width="1.5"/>
+  <text x="422" y="285" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">Q4 // 违约惩罚 × 成本抵押（售后赔付人质）</text>
+  <text x="422" y="306" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="800">绑定美国实体 3–5 年换修质保 · 主动召回</text>
+  <text x="422" y="326" fill="#D1FAE5" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">押注筹码：不依赖复购，故障率决定售后出血倍数</text>
+  <text x="422" y="344" fill="#A7F3D0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">Boulding &amp; Kirmani (1993)：须配美实体防跑路折价</text>
+  <text x="422" y="372" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="800">★ 陌生耐用硬件破局王牌（Q1 准入 + Q4 质保）</text>
+
+  <!-- 2026 AI Footer Warning -->
+  <rect x="48" y="400" width="704" height="36" rx="6" fill="#18181B" stroke="#27272A"/>
+  <text x="64" y="422" fill="#FDE68A" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">2026 AI 铁律（Cowgill 等 Management Science）：文案与渲染已归零为廉价空谈，预算向 Q1+Q4 集中</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · 昂贵信号 2×2 战略适配矩阵</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">FIG. M2-SIGNAL-01 // ZH</text>
+</svg>

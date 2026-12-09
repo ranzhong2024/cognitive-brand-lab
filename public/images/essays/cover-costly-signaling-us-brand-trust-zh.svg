@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowIndigo" cx="32%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowIndigo)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="58" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">BRANDOS™ M2 // 不可伪造信任引擎 · 诺奖信息经济学</text>
+  <text x="752" y="58" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">AKERLOF 1970 × SPENCE 1973</text>
+
+  <text x="48" y="92" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20.5" font-weight="800">吹牛不用交税：出海硬件如何构建“信任抵押品”？</text>
+  <text x="48" y="116" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5">从“High Quality”廉价空谈到分离均衡：深度拆解 YETI、Patagonia 与 Anker 跨洋攻防账本</text>
+
+  <!-- Left Visual: Separating Equilibrium Engine -->
+  <rect x="48" y="136" width="322" height="248" rx="10" fill="#111622" stroke="#1E293B"/>
+  <text x="209" y="159" text-anchor="middle" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5" font-weight="700">SEPARATING EQUILIBRIUM // 分离均衡双铁律</text>
+
+  <!-- Cheap Talk Trap Box -->
+  <rect x="60" y="172" width="298" height="84" rx="7" fill="#450A0A" fill-opacity="0.45" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="72" y="193" fill="#FCA5A5" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="800">× 混同泥潭（Cheap Talk 零违约成本）</text>
+  <text x="72" y="213" fill="#FECACA" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">AI 精美文案 · 3D 渲染 · 自绘图标 · 刷五星评</text>
+  <text x="72" y="231" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">白牌数小时零成本克隆 → 触发柠檬折价（困死 $165）</text>
+  <text x="72" y="247" fill="#F87171" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.2" font-weight="700">FTC 假评罚 $53,088/次 · 2026 CPSC 胜诉亚马逊</text>
+
+  <!-- Arrow Divider -->
+  <text x="209" y="274" text-anchor="middle" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2" font-weight="800">▼ 痛感不对称筛选：A &gt; B 且 D &gt; C ▼</text>
+
+  <!-- Costly Signal Fortress Box -->
+  <rect x="60" y="284" width="298" height="86" rx="7" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-width="1.4"/>
+  <text x="72" y="305" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="800">✓ 分离均衡（可核验 · 可追责硬抵押）</text>
+  <text x="72" y="324" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">NRTL(UL/ETL)季审 + 商超背书 + 美国实体 5 年保</text>
+  <text x="72" y="342" fill="#A7F3D0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">2% 故障率品牌稳赚 +$98.9 万（站稳 $200 溢价）</text>
+  <text x="72" y="359" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.2" font-weight="700">10% 故障偷料者硬抄即巨亏 -$67.4 万自动出局</text>
+
+  <!-- Right 3 Tactical Cards -->
+  <rect x="386" y="136" width="366" height="76" rx="8" fill="#111622" stroke="#818CF8" stroke-opacity="0.5"/>
+  <text x="404" y="159" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="800">01 // 2026 信任休克：原产地内缩与平台铁闸</text>
+  <text x="404" y="180" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">美本土信任优势 +16pt · 中国企业跨国信任均值 44%</text>
+  <text x="404" y="198" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">亚马逊 TIC 实验室直传验真 + 零销量强制 $100 万责任险</text>
+
+  <rect x="386" y="222" width="366" height="76" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.5"/>
+  <text x="404" y="245" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="800">02 // 美系标杆精算术：敢押重注且防羊毛反噬</text>
+  <text x="404" y="266" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">YETI 准备金仅 0.40% vs 主动召回核销 $1.29 亿护声誉</text>
+  <text x="404" y="284" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">Patagonia 年修 17.5 万件 · Briggs 螺丝快拆+去程运费筛子</text>
+
+  <rect x="386" y="308" width="366" height="76" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="404" y="331" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="800">03 // 中国品牌大考：五大短板与改造处方</text>
+  <text x="404" y="352" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">Anker 海外毛利 45.6%（警惕线下 34.3% 毛利剪刀差）</text>
+  <text x="404" y="370" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">终结“以换代修” · 二级 BOM 锁死 · 官网 Proof Center</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="48" y="398" width="704" height="38" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="421" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">CFO 杠杆：全套北美硬核认证+百万保险摊销不足营收 1.87% · 附结账区 100px 证据链 14 天 MVT</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · M2 不可伪造信任引擎</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">COVER M2-SIGNAL // ZH</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowIndigo" cx="32%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowIndigo)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="58" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700">BRANDOS™ M2 // UNFAKEABLE TRUST · SIGNALING ECONOMICS</text>
+  <text x="752" y="58" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">AKERLOF 1970 × SPENCE 1973</text>
+
+  <text x="48" y="92" fill="#F8FAFC" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18.5" font-weight="800">Cheap Talk Carries Zero Tax: Engineering Costly Trust Collateral</text>
+  <text x="48" y="115" fill="#94A3B8" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.8">Breaking the U.S. Lemons Discount: YETI &amp; Patagonia Risk Math vs. Anker &amp; Global Challengers</text>
+
+  <!-- Left Visual: Separating Equilibrium Engine (x=48..370, inner boxes x=60..358, width=298) -->
+  <rect x="48" y="136" width="322" height="248" rx="10" fill="#111622" stroke="#1E293B"/>
+  <text x="209" y="159" text-anchor="middle" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="700">SEPARATING EQUILIBRIUM // DUAL LOCK</text>
+
+  <!-- Cheap Talk Trap Box -->
+  <rect x="60" y="172" width="298" height="84" rx="7" fill="#450A0A" fill-opacity="0.45" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="72" y="192" fill="#FCA5A5" font-family="'Inter', sans-serif" font-size="11" font-weight="800">× Pooling Trap (Zero-Penalty Cheap Talk)</text>
+  <text x="72" y="211" fill="#FECACA" font-family="'Inter', sans-serif" font-size="9.5">AI Copy · 3D Renders · Fake Badges · Bought Reviews</text>
+  <text x="72" y="229" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.3">Cloned in hours at ~$0 → Trapped at $165 Lemon</text>
+  <text x="72" y="246" fill="#F87171" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="8.8" font-weight="700">FTC $53,088/violation · Nov 2026 CPSC v. Amazon</text>
+
+  <!-- Arrow Divider -->
+  <text x="209" y="274" text-anchor="middle" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="800">▼ ASYMMETRIC PAIN: A &gt; B &amp; D &gt; C ▼</text>
+
+  <!-- Costly Signal Fortress Box -->
+  <rect x="60" y="284" width="298" height="86" rx="7" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-width="1.4"/>
+  <text x="72" y="304" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="11" font-weight="800">✓ Separating Equilibrium (Enforceable Bond)</text>
+  <text x="72" y="323" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.5">NRTL Audits + Big-Box Ally + U.S. 5-Yr Warranty</text>
+  <text x="72" y="341" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="9.3">2% Failure Nets +$989K/yr (Holds $200 Premium)</text>
+  <text x="72" y="358" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="8.8" font-weight="700">10% Failure Clone Bleeds -$674K/yr if It Copies</text>
+
+  <!-- Right 3 Tactical Cards (x=384..752, inner x=398..740) -->
+  <rect x="384" y="136" width="368" height="76" rx="8" fill="#111622" stroke="#818CF8" stroke-opacity="0.5"/>
+  <text x="398" y="159" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2" font-weight="800">01 // 2026 SHOCK: INSULARITY &amp; HARD GATES</text>
+  <text x="398" y="180" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="11" font-weight="700">U.S. +16pt Domestic Edge · China HQ 44% Abroad</text>
+  <text x="398" y="198" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.8">Amazon TIC Lab Direct + $0-Sale $1M Liability Mandate</text>
+
+  <rect x="384" y="222" width="368" height="76" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.5"/>
+  <text x="398" y="245" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2" font-weight="800">02 // U.S. BENCHMARKS: HIGH BOND, LOW ABUSE</text>
+  <text x="398" y="266" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="11" font-weight="700">YETI 0.40% Reserve vs. $128.9M Recall Bond</text>
+  <text x="398" y="284" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.8">Patagonia 174,799 Repairs · Briggs Buyer-Paid Ship</text>
+
+  <rect x="384" y="308" width="368" height="76" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="398" y="331" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2" font-weight="800">03 // CHALLENGERS: 5 BOTTLENECKS &amp; FIXES</text>
+  <text x="398" y="352" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="11" font-weight="700">Anker 45.6% Overseas vs. 34.3% Offline Margin</text>
+  <text x="398" y="370" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.8">End FBA Whole Swaps · Freeze BOM · Proof Center</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="48" y="398" width="704" height="38" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="64" y="421" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.8" font-weight="700">CFO Leverage: Full NRTL Certs + Quarterly Audits + $2M–$5M Liability Amortize to &lt;1.87% of Sales</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.2">BRANDOS LAB™ // M2 Unfakeable Trust &amp; Costly Signaling Architecture</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2">COVER M2-SIGNAL // EN</text>
+</svg>

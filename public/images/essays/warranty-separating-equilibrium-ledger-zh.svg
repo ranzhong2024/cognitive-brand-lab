@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowEmerald" cx="62%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowEmerald)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">CFO SEPARATING LEDGER // $15M 规模（7.5 万台 × $200）5 年质保博弈沙盘</text>
+  <text x="752" y="56" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">2% VS. 10% ANNUAL HAZARD</text>
+
+  <text x="48" y="86" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.2" font-weight="800">偷料省下 $14，售后赔掉 $31+：为什么优质品牌越保越赚，模仿者硬抄即破产？</text>
+  <text x="48" y="107" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8">对照美系防羊毛精算护栏（模块化+去程运费筛子）与中国品牌五大改造处方的底层财务算式</text>
+
+  <!-- Left Column: Payoff Bars Comparison (x=48..428, inner cards x=62..414, max right=404) -->
+  <rect x="48" y="124" width="380" height="264" rx="8" fill="#111622" stroke="#1E293B"/>
+  <text x="62" y="148" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="800">四格博弈年化经营净利对比（75,000 台/年）</text>
+
+  <!-- Cell A -->
+  <rect x="62" y="162" width="352" height="48" rx="6" fill="#064E3B" fill-opacity="0.5" stroke="#10B981"/>
+  <text x="72" y="181" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="800">Cell A｜优质品牌发硬核信号（2% 故障 · 卖 $200）</text>
+  <text x="72" y="199" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="700">COGS $72 · 5年质保侵蚀 -4.15pp → EBIT +6.59% (+$98.9万)</text>
+
+  <!-- Cell B -->
+  <rect x="62" y="217" width="352" height="48" rx="6" fill="#18181B" stroke="#3F3F46"/>
+  <text x="72" y="236" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700">Cell B｜优质品牌不发信号卷低价（2% 故障 · 困于 $165）</text>
+  <text x="72" y="254" fill="#FCA5A5" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8">高品控成本无溢价补偿 → EBIT -1.51% (-$18.7万亏损)</text>
+
+  <!-- Cell C -->
+  <rect x="62" y="272" width="352" height="52" rx="6" fill="#450A0A" fill-opacity="0.6" stroke="#EF4444" stroke-width="1.4"/>
+  <text x="72" y="291" fill="#FCA5A5" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="800">Cell C｜低质模仿者硬抄 5 年保（10% 故障 · 卖 $200）</text>
+  <text x="72" y="311" fill="#FECACA" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.6" font-weight="700">偷料省$14却赔$30.8/台(-15.4pp) → EBIT -4.50% (-$67.4万)</text>
+
+  <!-- Cell D -->
+  <rect x="62" y="331" width="352" height="46" rx="6" fill="#18181B" stroke="#3F3F46"/>
+  <text x="72" y="349" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700">Cell D｜低质卖家放弃信号安分卖白牌（30 天退 · $165）</text>
+  <text x="72" y="366" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8">避开长期赔付炸弹 → EBIT +4.75% (+$58.8万，锁死白牌池)</text>
+
+  <!-- Right Column: US Anti-Abuse Engineering and China 5 Fixes -->
+  <rect x="444" y="124" width="308" height="126" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.5"/>
+  <text x="458" y="147" fill="#00F2FE" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="800">美系标杆“防羊毛破产”三大精算暗门</text>
+  <text x="458" y="169" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">1. 螺丝模块化快拆（Briggs/Patagonia 修而不换）</text>
+  <text x="458" y="189" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">2. 买方付去程运费筛子（滤掉 9%–15% 欺诈党）</text>
+  <text x="458" y="209" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">3. 首任买家不可过户截尾（现代汽车砍尾端风险）</text>
+  <text x="458" y="232" fill="#67E8F9" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.6" font-weight="700">YETI 实证：质保准备金仅占营收 0.40% ($754.5万)</text>
+
+  <rect x="444" y="262" width="308" height="126" rx="8" fill="#111622" stroke="#818CF8" stroke-opacity="0.55"/>
+  <text x="458" y="285" fill="#A5B4FC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="800">中国出海硬件必补的五道工程改造</text>
+  <text x="458" y="306" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">• 二级安全件 BOM 冻结 + OTA 远程热保护降级</text>
+  <text x="458" y="324" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">• 终结 FBA 粗放发新机 → $10 自助配件包+本地修</text>
+  <text x="458" y="342" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">• 美国法人主体 + Magnuson-Moss 规范有限质保</text>
+  <text x="458" y="360" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">• 结账 100px 贴官方证书核验号（Proof Center）</text>
+  <text x="458" y="378" fill="#FDE68A" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="700">• 算清商超毛利差（安克线上 49.7% vs 线下 34.3%）</text>
+
+  <!-- Bottom Scale Strip -->
+  <rect x="48" y="400" width="704" height="36" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="64" y="422" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700">前置合规摊销杠杆：$5M 规模仅 $3.75/台 (1.87%) → $15M 规模 $2.58/台 (1.29%) → $50M 规模 $1.78/台 (0.89%)</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · 质保分离均衡与跨洋工程对标</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">FIG. M2-SIGNAL-02 // ZH</text>
+</svg>
