@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowIndigo" cx="30%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowIndigo)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.2" font-weight="700">BRANDOS™ M2 // 不可伪造信任引擎 · BOTHISM 双轮体系</text>
+  <text x="752" y="56" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">EBI × KANTAR × RITSON</text>
+
+  <text x="48" y="90" fill="#F8FAFC" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19.5" font-weight="800">别再争差异化还是独特性：150px 识别与 94% 定价权的双轮账本</text>
+  <text x="48" y="114" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">横跨 Ehrenberg-Bass 1,162 资产审计与 Kantar 65 亿数据点，复盘 Tropicana、Owala 与傲雷打法</text>
+
+  <!-- Left Visual: Dual-Engine Stack (x=48..372, inner boxes x=60..360, width=300) -->
+  <rect x="48" y="134" width="324" height="252" rx="10" fill="#111622" stroke="#1E293B"/>
+  <text x="210" y="157" text-anchor="middle" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2" font-weight="700">BOTHISM ENGINE // 消费者决策双齿轮</text>
+
+  <!-- Top Box: Recognition Engine -->
+  <rect x="60" y="170" width="300" height="84" rx="7" fill="#082F49" fill-opacity="0.48" stroke="#00F2FE" stroke-width="1.2"/>
+  <text x="72" y="191" fill="#67E8F9" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="800">轴 1｜独特性 DBA 引擎（负责“一眼认出你是谁”）</text>
+  <text x="72" y="211" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">Phua 2026：形状 40%/71% 碾压单一色彩 12%/39%</text>
+  <text x="72" y="229" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">Ipsos：产品本体 Gold 31% · 声音 8.53x · Logo 仅 1.17x</text>
+  <text x="72" y="245" fill="#22D3EE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.2" font-weight="700">守住 150px 缩略图 300ms 与 TikTok 前 2 秒归因</text>
+
+  <!-- Divider -->
+  <text x="210" y="272" text-anchor="middle" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">▼ 双轮咬合：先被认出（74% 品牌）再赚溢价 ▼</text>
+
+  <!-- Bottom Box: Pricing Engine -->
+  <rect x="60" y="282" width="300" height="88" rx="7" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-width="1.3"/>
+  <text x="72" y="303" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="800">轴 2｜有意义差异化（负责“凭什么多付钱”）</text>
+  <text x="72" y="323" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">Kantar 65 亿数据：Meaningful Difference 占 94%</text>
+  <text x="72" y="341" fill="#A7F3D0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">49% 差异感 + 45% 有意义 vs. 单纯眼熟显著性仅 6%</text>
+  <text x="72" y="359" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.2" font-weight="700">Binet &amp; Field 电商铁律：74% 品牌资产 / 26% 转化</text>
+
+  <!-- Right 3 Tactical Cards (x=386..752, w=366) -->
+  <rect x="386" y="134" width="366" height="78" rx="8" fill="#111622" stroke="#EF4444" stroke-opacity="0.55"/>
+  <text x="404" y="157" fill="#FCA5A5" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.8" font-weight="800">01 // 极简失忆反噬：1.9 秒货架死刑与 67% 视觉忽略</text>
+  <text x="404" y="178" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">Tropicana 2009 删橙子销量 -20%（-$33M）2024 再跌 19%</text>
+  <text x="404" y="196" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">Cracker Barrel 删老翁市值蒸发超 $1.4 亿 · Q2 客流 -10%</text>
+
+  <rect x="386" y="221" width="366" height="78" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.5"/>
+  <text x="404" y="244" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.8" font-weight="800">02 // 产品本体即 DBA：无需大预算的跨洋物理指纹</text>
+  <text x="404" y="265" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">Owala 防漏双吸盖+撞色 +60% 搜反超 Stanley（-50%）</text>
+  <text x="404" y="283" fill="#94A3B8" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">傲雷 Olight 蓝圈切入黑圆柱工具红海：海外占 99% 年收 12-16 亿+</text>
+
+  <rect x="386" y="308" width="366" height="78" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="404" y="331" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.8" font-weight="800">03 // 信息流与低成本审计：砸穿 0.2% 点赞假象</text>
+  <text x="404" y="352" fill="#6EE7B7" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">TikTok 点赞解释力仅 0.2% vs. 创意+前 2 秒 54.6%</text>
+  <text x="404" y="370" fill="#CBD5E1" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">仅需 $300–$2,000 无标盲测 + 150px 剥离压测 + 14 天 MVT</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="48" y="400" width="704" height="36" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="64" y="422" fill="#E2E8F0" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="700">BrandOS™ Bothism 法则：定死 1–2 个痛点相对差异化 + 焊死 2–3 个十年不改物理感官 DBA</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · M2 不可伪造信任与感官资产</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">COVER M2-DBA // ZH</text>
+</svg>

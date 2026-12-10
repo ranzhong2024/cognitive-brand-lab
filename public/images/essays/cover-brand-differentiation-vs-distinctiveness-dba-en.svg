@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowIndigo" cx="30%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowIndigo)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700">BRANDOS™ M2 // UNFAKEABLE TRUST · BOTHISM ARCHITECTURE</text>
+  <text x="752" y="56" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">EBI × KANTAR × RITSON</text>
+
+  <text x="48" y="89" fill="#F8FAFC" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17.5" font-weight="800">Stop Debating Differentiation vs. Distinctiveness: The Dual Engine</text>
+  <text x="48" y="112" fill="#94A3B8" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4">Uniting Ehrenberg-Bass's 1,162 DBAs &amp; Kantar's 94% Pricing Power across Tropicana, Owala &amp; Olight</text>
+
+  <!-- Left Visual: Dual Engine Stack (x=48..372, inner x=60..360, max right ~352) -->
+  <rect x="48" y="134" width="324" height="252" rx="10" fill="#111622" stroke="#1E293B"/>
+  <text x="210" y="157" text-anchor="middle" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="700">BOTHISM ENGINE // DUAL NEURAL GEAR</text>
+
+  <!-- Top Box: Recognition Engine -->
+  <rect x="60" y="170" width="300" height="84" rx="7" fill="#082F49" fill-opacity="0.48" stroke="#00F2FE" stroke-width="1.2"/>
+  <text x="72" y="190" fill="#67E8F9" font-family="'Inter', sans-serif" font-size="10.6" font-weight="800">GEAR 1 | Distinctiveness (Fast Attribution)</text>
+  <text x="72" y="210" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.5">Phua 2026: Shape 40%/71% vs. Colour 12%/39%</text>
+  <text x="72" y="228" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.3">Ipsos: Product 31% Gold · Sonic 8.53x · Logo 1.17x</text>
+  <text x="72" y="245" fill="#22D3EE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="8.8" font-weight="700">Wins 150px 300ms Grid &amp; First 2s Video Attribution</text>
+
+  <!-- Divider -->
+  <text x="210" y="272" text-anchor="middle" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.5" font-weight="800">▼ LOCK BOTH: BE RECOGNIZED FIRST, THEN PRICE UP ▼</text>
+
+  <!-- Bottom Box: Pricing Engine -->
+  <rect x="60" y="282" width="300" height="88" rx="7" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-width="1.3"/>
+  <text x="72" y="302" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="10.6" font-weight="800">GEAR 2 | Meaningful Difference (Pricing Power)</text>
+  <text x="72" y="322" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="9.5">Kantar 6.5B Points: 94% Pricing Power Contribution</text>
+  <text x="72" y="340" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="9.3">49% Different + 45% Meaningful vs. 6% Salience</text>
+  <text x="72" y="358" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="8.8" font-weight="700">Binet &amp; Field E-Commerce Benchmark: 74:26 Split</text>
+
+  <!-- Right 3 Tactical Cards (x=386..752, inner x=402..740) -->
+  <rect x="386" y="134" width="366" height="78" rx="8" fill="#111622" stroke="#EF4444" stroke-opacity="0.55"/>
+  <text x="402" y="157" fill="#FCA5A5" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">01 // BLANDING AMNESIA: 1.9s WINDOW &amp; 67% IGNORED</text>
+  <text x="402" y="178" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.6" font-weight="700">Tropicana 2009 -20% Units (-$33M) &amp; 2024 -19% Oct</text>
+  <text x="402" y="196" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.6">Cracker Barrel mascot cut: -$140M cap · -10% Q2 traffic</text>
+
+  <rect x="386" y="221" width="366" height="78" rx="8" fill="#111622" stroke="#00F2FE" stroke-opacity="0.5"/>
+  <text x="402" y="244" fill="#00F2FE" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">02 // PRODUCT-AS-DBA: TAX-FREE PHYSICAL FINGERPRINTS</text>
+  <text x="402" y="265" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.6" font-weight="700">Owala Dual-Lid + Colorblock +60% vs. Stanley -50%</text>
+  <text x="402" y="283" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9.6">Olight Blue Bezel Ring: RMB 1.2B–1.6B+ &amp; 99% Overseas</text>
+
+  <rect x="386" y="308" width="366" height="78" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="402" y="331" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="800">03 // FEED &amp; LEAN AUDIT: EXPOSE THE 0.2% ENGAGEMENT MYTH</text>
+  <text x="402" y="352" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="10.6" font-weight="700">TikTok Engagement = 0.2% vs. Creative + 2s = 54.6%</text>
+  <text x="402" y="370" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.6">USD 300–2,000 Blind Test + 150px Blur + 14-Day MVT</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="48" y="400" width="704" height="36" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="64" y="422" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.8" font-weight="700">BrandOS™ Bothism Playbook: Lock 1–2 Relative Differentiators + Weld 2–3 Physical/Sensory DBAs</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.2">BRANDOS LAB™ // M2 Unfakeable Trust &amp; DBA Architecture</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2">COVER M2-DBA // EN</text>
+</svg>
