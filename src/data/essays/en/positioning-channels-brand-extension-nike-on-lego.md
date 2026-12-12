@@ -1,6 +1,8 @@
 ---
 title: "Same Running Shoes, 24-Point Margin Gap: Why Nike Slipped Direct While On Running Held Wholesale Back"
 description: "Nike kept 42.8% gross margin while On Running hit 66.9%. Using 2026 Nike, On, and LEGO earnings, here is where brands should expand—and where to hold the line."
+seoTitle: "Nike vs On Running: 24-Point Margin Gap & Channel Limits"
+seoDescription: "Nike slipped to 42.8% gross margin while On Running hit 66.9% ex-tariff. Using 2026 Nike, On & LEGO filings, see when to expand reach vs. throttle wholesale."
 module: "Growth"
 moduleName: "Marketing & Growth"
 pubDate: 2026-11-25
@@ -25,6 +27,11 @@ faqs:
     answer: "Use selective wholesale to drive discovery, try-ons, and mainstream credibility while throttling supply tightly enough to prevent clearance discounting. Reserve your own site and flagship stores to tell the full product story, launch hero items first, and build full-price repeat buyers."
   - question: "How did LEGO launch 330+ new sets in H1 2026 without diluting its brand like it did in 2003?"
     answer: "In 2003 LEGO chased unrelated products like watches and non-interlocking action figures, bloating parts to 13,000–14,000 and losing roughly $1 million a day. In H1 2026 it kept the classic interlocking brick non-negotiable while expanding occasions—Botanicals, F1, World Cup 2026, and Pokémon—lifting revenue 21% to DKK 41.9 billion."
+relatedSlugs:
+  - "five-gears-of-brand-growth"
+  - "amazon-dtc-big-box-transaction-cost-economics"
+  - "customer-value-tiered-pricing-costco-duolingo-apple"
+  - "demand-radar-ceps-jtbd-mental-availability"
 ---
 
 ## Same Running Shoes, 24-Point Margin Gap
@@ -191,3 +198,10 @@ Nike paid billions in market-value whiplash to relearn respect for physical shel
 Strip away the noise, and every durable brand draws its discipline from the exact same place: **knowing which dollar belongs to you—and having the backbone to walk away from the quick dollar that doesn't.**
 
 Next up, we open the second gear: **customers and pricing**. In retail, why does Costco sell merchandise barely above cost while Duolingo deliberately holds back short-term monetization to expand its audience? How do the smartest brands actually run the math on repeat customers?
+
+---
+
+## Primary Sources & Connected BrandOS™ Reading
+
+- **Empirical Research & Filings**: [Ehrenberg-Bass Institute (Physical Availability & Penetration)](https://www.marketingscience.info/), [Kantar BrandZ Pricing Power Research](https://www.kantar.com/inspiration/brands/the-unseen-armour-how-pricing-power-shields-brands-in-trade-wars), and [SEC EDGAR Company Filings](https://www.sec.gov/edgar/searchedgar/companysearch).
+- **Connected Essays**: [Part 1: The 5 Gears Behind Real Growth](/en/essays/five-gears-of-brand-growth/), [Part 3: Costco, Duolingo & Apple Tiered Pricing](/en/essays/customer-value-tiered-pricing-costco-duolingo-apple/), [M3 Omni-Channel Transaction Cost Economics](/en/essays/amazon-dtc-big-box-transaction-cost-economics/), and [M1 Demand Radar (CEPs & JTBD)](/en/essays/demand-radar-ceps-jtbd-mental-availability/).
