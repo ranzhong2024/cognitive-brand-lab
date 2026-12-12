@@ -4,7 +4,8 @@ import ModuleSectionCard from '../ModuleSectionCard.astro';
 import EssayCard from '../EssayCard.astro';
 import { getCollection } from 'astro:content';
 import type { ModuleDefinition } from '../../data/modules';
-import { getLocalizedPath, sortEssaysByModule, type Lang } from '../../utils/i18n';
+import { MODULE_AEO_MAP } from '../../data/aeoTheoryMap';
+import { getEssaySlug, getLocalizedPath, sortEssaysByModule, type Lang } from '../../utils/i18n';
 
 interface Props {
   module: ModuleDefinition;
@@ -13,7 +14,8 @@ interface Props {
 
 const { module, lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
-const { id, title, description, systemContext, nextModule, prevModule, sections, slug } = module;
+const { id, title, description, seoTitle, seoDescription, systemContext, nextModule, prevModule, sections, slug, faqs } = module;
+const aeoProfile = MODULE_AEO_MAP[id] || MODULE_AEO_MAP.BrandOS;
 
 const allEssays = sortEssaysByModule(
   (await getCollection('essays')).filter((e) => e.data.lang === lang)
@@ -24,14 +26,19 @@ const homeUrl = `https://ranbrandos.com${getLocalizedPath('/', lang)}`;
 const matrixUrl = `https://ranbrandos.com${getLocalizedPath('/#brandos-matrix', lang)}`;
 const moduleUrl = `https://ranbrandos.com${getLocalizedPath(`/modules/${slug}`, lang)}`;
 
-const moduleSchema = {
+const moduleSchema: Record<string, any> = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Course",
       "@id": `${moduleUrl}#course`,
       "name": title,
-      "description": description,
+      "description": seoDescription || description,
+      "url": moduleUrl,
+      "inLanguage": isEn ? "en" : "zh-CN",
+      "isAccessibleForFree": true,
+      "courseCode": id,
+      "educationalLevel": "Executive",
       "provider": {
         "@type": "Organization",
         "@id": "https://ranbrandos.com/#organization",
@@ -41,6 +48,50 @@ const moduleSchema = {
         "@type": "Person",
         "@id": "https://ranbrandos.com/#founder"
       },
+      "teaches": sections.map((sec) => `${sec.number}. ${sec.title}: ${sec.desc}`),
+      "syllabusSections": sections.map((sec) => ({
+        "@type": "Syllabus",
+        "position": Number(sec.number),
+        "name": sec.title,
+        "description": sec.desc
+      })),
+      "about": [
+        {
+          "@id": `https://ranbrandos.com/#term-${id.toLowerCase()}`
+        },
+        ...aeoProfile.theories.map((t) => ({
+          "@type": "DefinedTerm",
+          "name": isEn ? t.nameEn : t.nameZh,
+          ...(t.sameAs ? { "sameAs": t.sameAs } : {}),
+          ...(t.originator
+            ? {
+                "description": isEn
+                  ? `Canonical theory originated by ${t.originator}`
+                  : `理论原典提出者：${t.originator}`
+              }
+            : {})
+        }))
+      ],
+      "citation": aeoProfile.citations.map((c) => ({
+        "@type": "CreativeWork",
+        "name": c.name,
+        ...(c.author ? { "author": { "@type": "Person", "name": c.author } } : {}),
+        ...(c.year ? { "datePublished": c.year } : {}),
+        "url": c.url
+      })),
+      ...(essays.length > 0
+        ? {
+            "hasPart": essays.map((e) => {
+              const eUrl = `https://ranbrandos.com${getLocalizedPath(`/essays/${getEssaySlug(e)}`, lang)}`;
+              return {
+                "@type": "CreativeWork",
+                "@id": `${eUrl}#article`,
+                "name": e.data.title,
+                "url": eUrl
+              };
+            })
+          }
+        : {}),
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": "online",
@@ -73,12 +124,29 @@ const moduleSchema = {
     }
   ]
 };
+
+if (faqs && faqs.length > 0) {
+  (moduleSchema["@graph"] as any[]).push({
+    "@type": "FAQPage",
+    "@id": `${moduleUrl}#faq`,
+    "inLanguage": isEn ? "en" : "zh-CN",
+    "name": isEn ? `${id} Core Engineering FAQ` : `${id} 核心工程常见问答`,
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  });
+}
 ---
 
 <Layout
   lang={lang}
-  title={`${title} | ${isEn ? 'BrandOS Lab™' : '品牌科学实验室 (BRANDOS LAB)'}`}
-  description={description}
+  title={seoTitle || `${title} | ${isEn ? 'BrandOS Lab™' : '品牌科学实验室™'}`}
+  description={seoDescription || description}
   customSchema={moduleSchema}
 >
   <div class="max-w-6xl mx-auto px-5 md:px-8 py-16 sm:py-24">
