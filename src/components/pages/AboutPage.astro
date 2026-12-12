@@ -11,6 +11,13 @@ const isEn = lang === 'en';
 
 const aboutUrl = `https://ranbrandos.com${getLocalizedPath('/about', lang)}`;
 const homeUrl = `https://ranbrandos.com${getLocalizedPath('/', lang)}`;
+const siteUrl = 'https://ranbrandos.com';
+const pageTitle = isEn
+  ? 'About Ran Zhong & BrandOS Lab™ | CBAP DTC Brand Architect'
+  : '关于钟然 (Ran) 与品牌科学实验室™ | CBAP 品牌架构师';
+const pageDescription = isEn
+  ? 'Meet Ran Zhong (CBAP), founder of BrandOS Lab™: 10+ years scaling global DTC brands via behavioral economics, value pricing, and Rubin causal inference.'
+  : '关于品牌科学实验室™与发起人钟然 (Ran)：10 余年出海一线操盘，融合 CBAP 商业分析、行为经济学与因果推断，构建全球高溢价 DTC 品牌操作系统。';
 
 const aboutSchema = {
   "@context": "https://schema.org",
@@ -19,23 +26,66 @@ const aboutSchema = {
       "@type": "ProfilePage",
       "@id": `${aboutUrl}#profile`,
       "inLanguage": isEn ? "en" : "zh-CN",
-      "name": isEn
-        ? "About BrandOS Lab™ & Founder | Ran Zhong"
-        : "关于实验室与发起人 | 品牌科学实验室™ • BRANDOS LAB™",
+      "name": pageTitle,
+      "description": pageDescription,
       "url": aboutUrl,
       "mainEntity": {
         "@type": "Person",
-        "@id": "https://ranbrandos.com/#founder",
+        "@id": `${siteUrl}/#founder`,
         "name": isEn ? "Ran Zhong" : "钟然",
+        "alternateName": ["Ran Zhong", "Ran", "钟然", "Ran (然)"],
         "jobTitle": "Principal BrandOS Architect & Founder",
         "url": aboutUrl,
+        "knowsLanguage": ["zh-CN", "en"],
+        "worksFor": { "@id": `${siteUrl}/#organization` },
         "description": isEn
           ? "Founder and Principal Architect of BrandOS Lab™. M.S. in Digital Marketing (North America), IIBA CBAP Certified Business Analysis Professional, and Google Data Analytics & Digital Marketing certified operator."
           : "品牌科学实验室™ 发起人兼首席架构师。北美数字营销硕士，IIBA CBAP 国际注册商业分析师，谷歌数据分析与数字营销认证操盘手。",
         "sameAs": [
           "https://www.linkedin.com/in/zhongran/",
-          "https://www.credly.com/badges/8c8d8b9e-648b-4b2a-89aa-5527ba5139fb/linked_in_profile",
+          "https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile",
           "https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": isEn ? "M.S. in Digital Marketing (North America)" : "北美数字营销硕士 (M.S. in Digital Marketing)",
+            "credentialCategory": "degree"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CBAP (Certified Business Analysis Professional)",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "IIBA (International Institute of Business Analysis)" },
+            "url": `${siteUrl}/images/cbap_certificate.jpg`
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Google Digital Marketing & E-Commerce Professional Certificate",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Google" },
+            "url": "https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Google Data Analytics Professional Certificate",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Google" },
+            "url": "https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile"
+          }
+        ],
+        "knowsAbout": [
+          "BrandOS™ Operating System",
+          "CBAP Business Analysis & Commercial Unit Economics",
+          "Behavioral Economics & Cognitive Psychology",
+          "Ehrenberg-Bass Marketing Science & Category Entry Points (CEPs)",
+          "Michael Spence Costly Signaling Theory",
+          "Distinctive Brand Assets (DBAs)",
+          "BCG Strategic Value Pricing & Good-Better-Best Ladders",
+          "Meta DLRM Algorithmic Media Buying",
+          "MECLABS Conversion Engineering",
+          "Donald Rubin Causal Inference & Geo-Lift Experimentation",
+          "BG/NBD Customer Lifetime Value Models"
         ]
       }
     },
@@ -62,17 +112,13 @@ const aboutSchema = {
 
 const mailtoHref = isEn
   ? 'mailto:ranzhongus@icloud.com?subject=BrandOS%20Architecture%20Inquiry&body=Hi%20Ran%2C%20I%27m%20building%20a%20global%20DTC%20brand%20and%20would%20like%20to%20discuss%20BrandOS.'
-  : 'mailto:ranzhongus@icloud.com?subject=BrandOS%20%E5%93%81%E7%89%8C%E7%B3%BB%E7%BB%9F%E5%92%A8%E8%AF%A2&body=%E6%82%A8%E5%A5%BD%20Ran%EF%BC%8C%E6%88%91%E6%AD%A3%E5%9C%A8%E5%81%9A%E5%87%BA%E6%B5%B7%E4%B8%9A%E5%8A%A1%EF%BC%8C%E5%B8%8C%E6%9C%9B%E6%8E%A2%E8%AE%A8%E5%A6%82%E4%BD%95%E4%B8%BA%E6%88%91%E4%BB%AC%E7%9A%84%E4%BA%A7%E5%93%81%E6%90%AD%E5%BB%BA%20BrandOS%20%E5%93%81%E7%89%8C%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%BB%E7%BB%9F%E3%80%82'.replace('%E7%BB%BB', '');
+  : 'mailto:ranzhongus@icloud.com?subject=BrandOS%20%E5%93%81%E7%89%8C%E7%B3%BB%E7%BB%9F%E5%92%A8%E8%AF%A2&body=%E6%82%A8%E5%A5%BD%20Ran%EF%BC%8C%E6%88%91%E6%AD%A3%E5%9C%A8%E5%81%9A%E5%87%BA%E6%B5%B7%E4%B8%9A%E5%8A%A1%EF%BC%8C%E5%B8%8C%E6%9C%9B%E6%8E%A2%E8%AE%A8%E5%A6%82%E4%BD%95%E4%B8%BA%E6%88%91%E4%BB%AC%E7%9A%84%E4%BA%A7%E5%93%81%E6%90%AD%E5%BB%BA%20BrandOS%20%E5%93%81%E7%89%8C%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E3%80%82';
 ---
 
 <Layout
   lang={lang}
-  title={isEn
-    ? 'About BrandOS Lab™ & Founder | Ran Zhong'
-    : '关于实验室与发起人 | 品牌科学实验室™ • BRANDOS LAB™'}
-  description={isEn
-    ? 'About BrandOS Lab™ and founder Ran Zhong: uniting CBAP business analysis, behavioral economics, causal statistics, and cognitive psychology into an engineering brand operating system.'
-    : '关于品牌科学实验室™（BRANDOS LAB™）与发起人钟然。融合商业分析（CBAP）、行为经济学、因果统计与认知心理学，为中国跨境出海构建不可动摇的品牌操作系统。'}
+  title={pageTitle}
+  description={pageDescription}
   customSchema={aboutSchema}
 >
   <div class="max-w-6xl mx-auto w-full px-5 md:px-8 py-16 sm:py-24 flex flex-col gap-20 sm:gap-28">
