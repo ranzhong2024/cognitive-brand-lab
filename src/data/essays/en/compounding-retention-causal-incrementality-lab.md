@@ -1,6 +1,8 @@
 ---
 title: "Stop Mistaking Repeat-Buyer Cannibalization for Ad ROAS: Causal Lift via GeoLift, BG/NBD, and Adaptive Retention"
 description: "Exposing fake ROAS via eBay (-63% causal), Airbnb, and Uber—uniting Rubin GeoLift (iROAS >= 1.20, MER 3.5–5.0), BG/NBD, Klaviyo Flows, Chewy, and Peloton."
+seoTitle: "Fake ROAS vs. GeoLift Incrementality: True iROAS Playbook"
+seoDescription: "eBay saw -63% causal ROI despite 4,000% ROAS. Learn Meta GeoLift holdout tests (iROAS >= 1.20), Wharton BG/NBD scoring, and Klaviyo flows driving 41% revenue."
 module: "M6"
 moduleName: "Compounding Retention"
 pubDate: 2026-11-16
@@ -37,6 +39,11 @@ faqs:
     answer: "Klaviyo benchmarks show event-triggered automated flows generate 41% of total email revenue from just 5.3% of send volume, with abandoned-cart flows averaging $3.65 to $6.77 revenue per recipient (RPR) versus just $0.11 RPR for manual broadcast campaigns. Under 2024–2025 Gmail and Yahoo bulk-sender mandates for domains exceeding 5,000 daily messages, operators must enforce SPF, DKIM, and DMARC authentication, implement RFC 8058 one-click unsubscribe headers, and cap spam complaint rates strictly under 0.3%. Adopting Flow-First lifecycle triggers paired with 90-day Sunset suppression protects primary-domain inbox placement."
   - question: "What do Chewy's Autoship engine and Peloton's FY25 Form 10-K reveal about designing compounding DTC retention?"
     answer: "Replenishable categories thrive when convenience replaces constant re-acquisition: Chewy expanded Autoship customer sales from 76.2% in FY2024 to 83.3%–84.4% of net sales across FY2025–2026, locking in predictable recurring cash flow. Conversely, durable hardware brands must balance recurring value against subscription fatigue: Peloton's FY25 Form 10-K reported $817.1M in connected-fitness hardware versus $1,673.7M in subscription revenue (~67% of total) alongside 1.6% average monthly net churn. High-ticket cross-border brands should anchor M6 retention on consumables, software telemetry, or warranty membership—not coerced lock-in."
+relatedSlugs:
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
+  - "customer-value-tiered-pricing-costco-duolingo-apple"
+  - "algorithmic-resonance-creative-targeting-whitelisting"
+  - "experience-inventory-cash-flow-starbucks-amazon-walmart"
 ---
 
 Two shiny trophies sit on almost every DTC founder's Monday scorecard: an ad dashboard flashing a 4.0 ROAS, and a Friday email blast promising 20% off sitewide that spikes single-day revenue. Then year-end cash reconciliation lands on the CFO's desk, and the numbers tell a colder story: the business spent twelve months subsidizing ad platforms, click-fraud networks, and deal hunters.
@@ -249,3 +256,10 @@ Just as [M3 Strategic Value Pricing](/en/essays/strategic-value-pricing-pocket-m
 Step back across the full [BrandOS™ Operating System](/en/essays/zero-to-one-brand-framework-architecture/): M1 maps real Category Entry Points, M2 stakes unfakeable costly proof, M3 guards **65%+ pocket gross margin** across the Price Waterfall and GBB tiers, M4 pairs Meta Andromeda with creator whitelisting at positive POAS, and M5 clears cognitive sludge out of checkout. Here in M6, every front-end promise faces cold counterfactual verification and compounding repeat discipline.
 
 Stop letting ad platforms claim credit for customers your brand already earned in memory, and stop slicing open your own margin moat with reflexive discount blasts. Replace phantom attribution with geo-holdout water meters, replace batch spamming with cadence-calibrated retention loops—and put [BrandOS Lab™](/en/) to work defending your brand's final line of cash flow.
+
+---
+
+## 8. Academic Papers, Open-Source Tools & Connected Reading
+
+- **Causal Inference & Valuation Primary Sources**: [Blake, Nosko & Tadelis (2015) *Econometrica* eBay Paid Search Experiment](https://doi.org/10.3982/ecta12423), [Meta Open Source *GeoLift* Documentation](https://facebookincubator.github.io/GeoLift/), [Fader, Hardie & Lee (2005) *Marketing Science* BG/NBD Model](https://doi.org/10.1287/mksc.1040.0098), and [Harvard Business Review: Reichheld Retention Leverage](https://hbr.org/2003/12/the-one-number-you-need-to-grow).
+- **Connected BrandOS™ Playbooks**: [Exposing Digital Marketing's ROAS Illusion & Retail Media](/en/essays/roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy/), [Costco, Duolingo & Apple Customer Stratification](/en/essays/customer-value-tiered-pricing-costco-duolingo-apple/), [M4 Meta Andromeda & Creator Whitelisting](/en/essays/algorithmic-resonance-creative-targeting-whitelisting/), and [Back-End Experience & Cash Flow Truth](/en/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/).

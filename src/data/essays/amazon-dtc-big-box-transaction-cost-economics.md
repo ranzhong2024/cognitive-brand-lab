@@ -1,6 +1,8 @@
 ---
 title: "别再迷信“砍掉中间商赚差价”：拆解 Amazon、DTC 独立站到美国线下商超的交易成本与毛利生死账"
 description: "BrandOS™ M3 拆解 Coase 与 Williamson 交易成本及美国零售 82% 实体底座；对比 Warby Parker、Allbirds、Poppi、Govee 与 BESQI；精算 USD 100 三渠道毛利瀑布、OTIF、Saks Global 防线与 14 天 MVT。"
+seoTitle: "独立站 vs 亚马逊 vs 商超：用交易成本算清 3 渠道生死账"
+seoDescription: "美国 82% 零售仍在线下。基于 Coase 交易成本经济学，对比 Warby Parker、Allbirds、Poppi 与 Govee，精算 USD 100 三渠道单件净利瀑布与 Walmart OTIF 罚款防线。"
 module: "M3"
 moduleName: "价值定价与毛利工程"
 pubDate: 2026-12-12
@@ -34,6 +36,11 @@ faqs:
     answer: "按标准化单件瀑布算，Amazon 净剩 USD 28.00，Shopify 因 USD 30 买量剩 USD 22.80，Big-Box 剩 USD 15.00，但破亿美元总净利反超。"
   - question: "为什么年销 USD 10M 的品牌盲目冲进美国 Big-Box 线下商超容易资金链断裂？进场红线是什么？"
     answer: "备货至回款藏 5–7 个月现金黑洞与 20%–35% 冗余，叠加 Walmart 3% OTIF 罚单及 Saks Global 破产，须守 65%–70% 毛利五道红线。"
+relatedSlugs:
+  - "strategic-value-pricing-pocket-margin-engineering"
+  - "positioning-channels-brand-extension-nike-on-lego"
+  - "experience-inventory-cash-flow-starbucks-amazon-walmart"
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
 ---
 
 ## 砍掉中间商却越卖越亏：为什么纯 DTC 正在被全渠道交易成本反噬？

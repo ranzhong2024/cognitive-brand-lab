@@ -1,6 +1,8 @@
 ---
 title: "Your Ad ROAS Doubled, Yet Bank Cash Stayed Flat: Exposing Digital Marketing's Biggest Illusion"
 description: "eBay, Uber, and Airbnb slashed ad spend with barely a dent, while 2026 US retail media hits $71B at Amazon, Walmart, and Best Buy. Learn how to test real sales lift."
+seoTitle: "ROAS Illusion Exposed: eBay, Uber & $71B Retail Media Math"
+seoDescription: "eBay, Uber & Airbnb cut ads with barely a dent while 2026 US retail media hits $71B (Amazon $56.7B, Walmart, Best Buy). Run this test to find true sales lift."
 module: "Growth"
 moduleName: "Marketing & Growth"
 pubDate: 2026-11-25T18:00:00Z
@@ -25,6 +27,11 @@ faqs:
     answer: "Traditional retail merchandising clears only 3%–4% operating margins, whereas onsite ad networks carry 70%–80%+ gross margins. With 2026 US retail media reaching ~$71 billion (+18%), Amazon collected $56.7 billion through Q3, Walmart Connect grew 36% in FY27 Q3, Best Buy Ads cushioned hardware margin pressure, and seller CPCs rose 10%–15%."
   - question: "How can a consumer brand test whether ads generate real incremental profit without complex statistical software?"
     answer: "Track all-in ad spend divided by total store revenue alongside net gross profit after ads instead of platform-reported ROAS. Then run a two-week branded-search pause or matched-region ad-pause test. With 2026 Amazon blended CPCs at $1.07–$1.26 ($2.10–$2.47 in beauty; $2.47–$2.89+ in supplements), cut any spend whose pause barely dents total orders."
+relatedSlugs:
+  - "compounding-retention-causal-incrementality-lab"
+  - "algorithmic-resonance-creative-targeting-whitelisting"
+  - "experience-inventory-cash-flow-starbucks-amazon-walmart"
+  - "five-gears-of-brand-growth"
 ---
 
 ## Glowing Dashboards on Friday, a Thinner Bank Balance on the 31st
@@ -134,3 +141,10 @@ Inside rising-cost channels like Amazon and Walmart, put a hard monthly ceiling 
 ---
 
 Drain the mirage out of your ad reports, and front-end acquisition finally runs on honest math. Yet every seasoned brand operator knows two even deadlier silent killers wait right behind the buy button: why can't even disciplined ad buying save repeat orders once delivery and customer experience stumble? And why do fast-growing brands with packed order queues and profitable-looking P&Ls suddenly run out of cash in the bank? In the next essay, we open the back-end ledger and unpack the survival line of **experience, inventory, and cash flow**.
+
+---
+
+## Primary Sources & Connected Reading
+
+- **Causal Studies & Filings**: [Blake, Nosko & Tadelis (2015) *Econometrica* eBay Paid Search Experiment](https://doi.org/10.3982/ecta12423), [Meta Open Source *GeoLift*](https://facebookincubator.github.io/GeoLift/), and [SEC EDGAR Public Filings (Amazon / Walmart / Best Buy)](https://www.sec.gov/edgar/searchedgar/companysearch).
+- **Connected Essays**: [M6 GeoLift Causal Incrementality & BG/NBD](/en/essays/compounding-retention-causal-incrementality-lab/), [M4 Meta Andromeda & Creator Whitelisting](/en/essays/algorithmic-resonance-creative-targeting-whitelisting/), [Part 5: Back-End Experience, Inventory & Cash Flow](/en/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/), and [Part 3: Costco, Duolingo & Apple Pricing](/en/essays/customer-value-tiered-pricing-costco-duolingo-apple/).

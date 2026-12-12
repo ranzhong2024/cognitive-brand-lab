@@ -1,6 +1,8 @@
 ---
 title: "凯勒 CBBE 品牌资产模型深度拆解：从可口可乐、Stanley 到 Momcozy、Anker，为什么 80% 的品牌只是贴牌货？"
 description: "拆解凯勒 CBBE 品牌资产模型、营收溢价公式与 2026 AI 引用规则：逆向诊断可口可乐、Stanley、Patagonia、Sonos 与 Momcozy、Anker、Shokz 中美标杆，打通 CEPs 心智融合路径，附零百万预算实操与 14 天 MVT。"
+seoTitle: "凯勒 CBBE 模型实战拆解：为什么 80% 品牌没有溢价权？"
+seoDescription: "实证表明约 80% 的品牌赚不到净营收溢价。深度拆解凯勒 CBBE 金字塔、CEPs 场景与 2026 AI 引用规则，复盘可口可乐、Stanley、Momcozy 与 Anker 实战与 14 天测试。"
 module: "M1"
 moduleName: "勘测心智"
 pubDate: 2026-12-01
@@ -34,6 +36,11 @@ faqs:
     answer: "美国老牌胜在滤镜与右翼重构（Stanley 4 年涨至 7.5 亿美元）；中国标杆赢在快反与渠道：Anker 2025 营收 305.14 亿元（线下 29.78%），Momcozy 借医保与工具破壁，但 15.9% 一星差评警示品控容错归零。"
   - question: "中小出海团队没有百万美元调研和广告预算，如何用 14 天最小可行测试（MVT）落地 CBBE 并提升溢价？"
     answer: "先用 SQP 筛出高曝光低点击场景词，靠高级 A+（最高提销 20%）与品牌定制促销护价；14 天内对 30–50 人做有标/无标盲测，并在亚马逊实验管理跑 10 天场景主张 A/B，加购转化增超 10% 再全渠道扩量。"
+relatedSlugs:
+  - "demand-radar-ceps-jtbd-mental-availability"
+  - "brand-differentiation-vs-distinctiveness-dba-science"
+  - "zero-to-one-brand-framework-architecture"
+  - "information-asymmetry-costly-signaling-us-brand-trust"
 ---
 
 ## 别再把 VI 手册当品牌了：大多数出海团队都在“给漏水的管子加压”

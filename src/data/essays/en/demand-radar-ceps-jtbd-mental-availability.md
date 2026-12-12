@@ -1,10 +1,12 @@
 ---
 title: "Stop Betting Brands on Demographics: BrandOS™ M1 Demand Radar Uses CEPs & JTBD to Win Mental Availability"
 description: "Beyond demographic personas: BrandOS™ M1 pairs Romaniuk's 4 CEP metrics, JTBD Four Forces, and 58.5% zero-click search with Stanley, Owala, EcoFlow & a 14-day MVT."
+seoTitle: "Category Entry Points & JTBD: Win 58.5% Zero-Click Demand"
+seoDescription: "58.5% of Google searches end without a click. Use Romaniuk's 4 CEP metrics, Christensen's JTBD, and Stanley/Owala/EcoFlow ($1B+) cases to win recall—14-day MVT."
 lang: "en"
 module: "M1"
 moduleName: "Demand Radar"
-pubDate: 2026-11-16
+pubDate: 2026-09-07
 readingTime: "16 min read"
 featured: false
 author: "Ran"
@@ -38,6 +40,11 @@ faqs:
     answer: "Empirical failures show the cost of missing or diluting CEPs: Humane AI Pin lacked real Push against smartphone Habit and triggered severe Anxiety ($699 plus $24/month, overheating, latency), causing May–August 2024 daily returns to outpace sales (~7,000 active units) before selling assets to HP for $116M and shutting down servers on February 28, 2025; Allbirds diluted its minimalist wool commuter CEP into leggings and performance running shoes, driving SEC 10-K net revenue down three consecutive years from $297.8M (FY2022) to $254.1M (FY2023) and $189.8M (FY2024). Conversely, Stanley Quencher pivoted to female car-cupholder cold hydration and surged from ~$70M to $750M (2023), before Owala FreeSip attacked exposed-straw leak and hygiene Anxiety to surge +400% online (Jan–Aug 2024, Particl) and +60% in 2025 search growth while Stanley's searches halved. Likewise, EcoFlow ($1B+ global scale) and Anker SOLIX escaped wattage spec wars by splitting 3-day blackout backup and off-grid camping CEPs to dominate AI recommendations."
   - question: "How can a cross-border team validate real CEPs and buyer anxieties in 14 days without burning ad spend?"
     answer: "Run BrandOS™ M1's zero/low-spend 14-Day Minimum Viable Test (MVT): Days 1–3 cluster 200–300 Amazon 1–3 star reviews and Reddit complaints across top three rivals and your own SKU via NLP to rank Top 5 Push triggers and Top 5 Anxieties; Days 4–7 interview 5–8 recent 90-day switchers along Moesta's four Switch Timeline anchors (First Thought, Passive Looking, Active Looking, Deciding) to capture verbatim language; Days 8–10 lock three non-overlapping Tier-1 CEPs using Reforge's JTBD syntax and run 10 constrained CEP prompts in ChatGPT and Perplexity to benchmark AI visibility; Days 11–14 split-test one hero landing page or email (spec-led A vs. CEP-trigger plus de-risking B), gating M2/M4 scale strictly on a clear CTR win and falling skeptical inquiries."
+relatedSlugs:
+  - "cbbe-brand-equity-model-us-legacy-vs-china-global-brands"
+  - "zero-to-one-brand-framework-architecture"
+  - "brand-differentiation-vs-distinctiveness-dba-science"
+  - "algorithmic-resonance-creative-targeting-whitelisting"
 ---
 
 Too many product and DTC teams kick off a launch the exact same way: they wire tens of thousands of dollars to a research agency for a 60-page consumer deck stamped *"Core Target: Urban North American Women, 25–38, Loves Coffee & the Outdoors,"* then pin a quarterly OKR to lift "Brand Awareness to 35%." The product hits Shopify, paid ads go live, and conversion rates crater. Every dollar poured into Meta buys idle window-shoppers who browse, bounce, and never touch the checkout button.
@@ -246,3 +253,10 @@ Do not walk out of this essay and wire $50,000 to an agency for a storefront red
 > 5. **Lock the 14-Day MVT Budget Gate / Paid Acquisition & Web Leads**: *"Freeze all pure 'brand awareness' anthem video spend until Steps 1–4 clear. Next Monday, split-test one SKU landing page or non-buyer email sequence: Spec Sheet vs. CEP Trigger + Anxiety Killer. Only scale acquisition once high-intent conversion lifts and sustains the [BrandOS™ Matrix](/en/#brandos-matrix) M3 65%+ pocket margin floor."*
 
 Inside the BrandOS™ operating system, M1 Demand Radar is never a framed mission statement hanging over a coffee machine. It is the targeting computer deciding whether every dollar of R&D and every cent poured into Meta auctions disappears into thin air—or hits the exact raw nerve that drives a buyer to pull out their card. Lock the demand radar and map every hidden anxiety first; only then do you pull the triggers on [M2 Costly Trust](/en/essays/brave-brand-framework-modern-cases/), [M3 Value Pricing](/en/essays/strategic-value-pricing-pocket-margin-engineering/), and [M6 Compounding Retention](/en/modules/m6-compounding-retention/) to start compounding brand equity.
+
+---
+
+## 7. Primary Sources & Related BrandOS™ Playbooks
+
+- **Peer-Reviewed & Industry Benchmarks**: [Ehrenberg-Bass Institute (*How Brands Grow*)](https://www.marketingscience.info/), [Jenni Romaniuk Mental Availability & CEPs](https://www.jenniromaniuk.com/), [Harvard Business Review: Christensen *Jobs to Be Done* (2016)](https://hbr.org/2016/09/know-your-customers-jobs-to-be-done), and [SparkToro Zero-Click Search Study (58.5% U.S. baseline)](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/).
+- **Related BrandOS™ Deep Dives**: [Zero-to-One Brand Architecture Blueprint](/en/essays/zero-to-one-brand-framework-architecture/), [Keller's CBBE Model & Revenue Premium](/en/essays/cbbe-brand-equity-model-us-legacy-vs-china-global-brands/), [Distinctive Brand Assets & 94% Pricing Power](/en/essays/brand-differentiation-vs-distinctiveness-dba-science/), and [M4 Meta Andromeda Creative Targeting](/en/essays/algorithmic-resonance-creative-targeting-whitelisting/).

@@ -1,6 +1,8 @@
 ---
 title: "Stop 20%-Off Clearance: Full-Price Discipline, Agentic Access & the Double-Gate Paradox (Issue 2)"
 description: "Double-Gate Paradox: Amer Sports 59.3%, Williams-Sonoma 46.2% ex-refund GM, Celsius, XPENG, Stripe WebMCP (-42% tokens/-38% calls), 61.7% ghost citations, Amazon 63% viewability reset."
+seoTitle: "Full-Price Discipline & Stripe WebMCP for AI Agents (W4)"
+seoDescription: "Brand x AI Weekly #2: Stop discounting to humans while blocking AI agents. Unpack Amer Sports (59.3% GM), Stripe WebMCP (-42% tokens) & 61.7% ghost citations."
 module: "Dispatch"
 moduleName: "Brand × AI Dispatch"
 pubDate: 2026-11-23
@@ -40,6 +42,11 @@ faqs:
     answer: "Kevin Indig's Q4 AI Search Meta-Analysis across 52 studies and Semrush tracking (3,981 domain appearances) found that 61.7% of LLM source citations are ghost citations that attach a footnote link without ever naming the brand in the answer; only 13.2% are both cited and named, while 25.1% are named without a link. Telemetry from Profound's opt-in panel cited in the meta-analysis shows explicit named ChatGPT mentions correlate with a +2.07 percentage point lift in 7-day site visit share (rising from roughly 4.33% baseline to 6.4%), though Indig notes this reflects observational correlation rather than pure causal proof. Because SparkToro found only 6.9% of 118,000 US ChatGPT prompts carry buying intent and DEJAN showed live Google Search retrieval reshapes 45% of Gemini's brand shortlists, brands must pair strong Google Search authority with scenario-constrained engineering proof rather than generic encyclopedia posts."
   - question: "How should operators adapt media measurement and PMax budgets for Amazon's 63% viewability reset, Google's Promo Mode, and Microsoft Copilot ads?"
     answer: "On January 1, 2027 (with Google following on February 17, 2027), Amazon Display Ads switches from count-on-download to count-on-render, cutting reported display impressions by an average 63%. Teams should migrate display scorecards immediately toward viewable CTR (vCTR) and causal incrementality while piloting Twitch desktop Shoppable Ads and December self-serve Skippable Ads. Inside Google Ads PMax, avoid flipping Promo Mode on sitewide—restrict it via Channel Prioritization to pre-engineered bundles or clearance windows, and lock all three Visual Guidelines reference images plus the 300-character prompt to prevent generative brand drift. Simultaneously, allocate small test budgets to Microsoft Ads' Bing AI Overviews and Copilot placements (+21% post-interaction purchase rate) and track ChatGPT Business Hub self-serve ad access."
+relatedSlugs:
+  - "weekly-dispatch-2026-11-w5-ai-pricing-conversion-margin"
+  - "weekly-dispatch-2026-12-w1-ai-orders-unit-economics"
+  - "weekly-dispatch-2026-11-w3-brand-ai-commerce"
+  - "strategic-value-pricing-pocket-margin-engineering"
 ---
 
 ## A Peak-Season Campaign Wired Backward: The Double-Gate Paradox
