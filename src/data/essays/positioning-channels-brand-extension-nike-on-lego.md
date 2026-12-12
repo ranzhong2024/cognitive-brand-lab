@@ -1,6 +1,8 @@
 ---
 title: "同样卖跑鞋，为什么 Nike 直营下滑，On Running 却敢主动拦着渠道不让多卖？"
 description: "同样面对美国消费者，On Running 真实毛利率高达 66.9%，比 Nike 高出二十多个点。本文结合 2026 年 Nike、On Running 与乐高最新财报，用大白话拆透三个最让品牌头疼的问题：摊子该铺大还是收紧？独立站和线下批发怎么配不伤价格？怎么扩新品才不把品牌做杂？"
+seoTitle: "Nike vs On Running 24 个点毛利差：渠道克制与品牌边界"
+seoDescription: "同样卖跑鞋，On Running 剔除关税毛利高达 66.9%，Nike 却跌到 42.8%。结合 2026 Nike、On 与 LEGO 财报，讲透全渠道摊子什么时候该扩、什么时候必须主动收缩。"
 module: "Growth"
 moduleName: "营销增长"
 pubDate: 2026-11-25
@@ -25,6 +27,11 @@ faqs:
     answer: "把线下优质零售当成让顾客顺手试穿、建立信任的体验场和露出位，严格筛选不乱打折的合作伙伴并控制供货量；把独立站和旗舰店留给最新旗舰款、全系列体验和老客复购，绝不为冲季度业绩往折扣渠道塞货。"
   - question: "品牌拓展新品类时，怎样才能越扩越强而不是把品牌做杂？"
     answer: "关键是把扩什么和守什么分清楚：对外大胆拓展新的使用场景和购买理由（例如乐高把积木拓展到成年人送礼和家居花束），对内死守让人一眼认出的核心产品语言和体验标准，绝不做脱离老本行的跨界贴牌。"
+relatedSlugs:
+  - "five-gears-of-brand-growth"
+  - "amazon-dtc-big-box-transaction-cost-economics"
+  - "customer-value-tiered-pricing-costco-duolingo-apple"
+  - "demand-radar-ceps-jtbd-mental-availability"
 ---
 
 ## 同样卖跑鞋，为什么两家公司的毛利率差了 24 个点？
@@ -188,3 +195,10 @@ Nike 用几十亿美元的市值波动重新学会了尊重线下货架与经典
 你会发现，所有顶级品牌的定力，都来自同一件事：**清楚知道自己要赚哪一笔钱，更清楚哪一笔快钱绝不能碰。**
 
 下一篇，我们拆开第二个齿轮——**客户与定价**。同样是做零售，为什么 Costco 敢把商品几乎贴着成本卖，Duolingo 敢为了用户增长主动压住短期变现？真正会赚钱的品牌，到底是怎么算“老客账”的？
+
+---
+
+## 权威信源与站内关联深读
+
+- **一手文献与财报来源**：[Ehrenberg-Bass 营销科学研究所（物理可得性与渗透率定律）](https://www.marketingscience.info/)、[Kantar BrandZ 定价权与品牌边界研究](https://www.kantar.com/inspiration/brands/the-unseen-armour-how-pricing-power-shields-brands-in-trade-wars)、[SEC EDGAR 公开财报库（Nike / On Holding）](https://www.sec.gov/edgar/searchedgar/companysearch)。
+- **站内上下游文章**：[第 1 篇：品牌增长背后的 5 个齿轮](/essays/five-gears-of-brand-growth/)、[第 3 篇：Costco、Duolingo 与 Apple 阶梯定价](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)、[M3 全渠道交易成本生死账（Amazon、DTC 到商超）](/essays/amazon-dtc-big-box-transaction-cost-economics/)、[M1 CEPs 场景需求雷达](/essays/demand-radar-ceps-jtbd-mental-availability/)。

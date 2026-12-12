@@ -1,6 +1,8 @@
 ---
 title: "广告后台 ROAS 翻倍，为什么公司账上没多一分钱？拆穿数字营销最大的幻觉"
 description: "eBay 停投品牌词 99.5% 流量照常进站，Uber 砍 1 亿美元拉新广告安装量不变。2026 年美国零售媒体飙至 710 亿美元，Amazon 前三季收走 567 亿，Walmart 与 Best Buy 靠广告撑起利润。本文拆穿 ROAS 幻觉，教你用简单停投测试算清真增量。"
+seoTitle: "ROAS 翻倍账上却没钱？拆穿数字广告归因幻觉与零售媒体"
+seoDescription: "eBay 停投品牌词 99.5% 流量照常进站，2026 美国零售媒体冲上 710 亿美元，Amazon 前三季收走 567 亿。用大白话拆穿 ROAS 幻觉，附品牌词停投对比测试实操法。"
 module: "Growth"
 moduleName: "营销增长"
 pubDate: 2026-11-25T18:00:00Z
@@ -25,6 +27,11 @@ faqs:
     answer: "传统零售卖货营业利润率仅 3%–4%，站内广告毛利却高达 70%–80%+。2026 年美国零售媒体约 710 亿美元，推高卖家 CPC 年涨 10%–15%。"
   - question: "中小企业不用复杂统计工具，怎么用简单办法测出广告有没有真正多赚钱？"
     answer: "改盯全盘广告费占比与扣完广告后的净毛利，再做两周品牌词减半或地区停投对照。2026 年 Amazon 综合 CPC 达 1.07–1.26 美元，停投不掉单的预算立刻砍。"
+relatedSlugs:
+  - "compounding-retention-causal-incrementality-lab"
+  - "algorithmic-resonance-creative-targeting-whitelisting"
+  - "experience-inventory-cash-flow-starbucks-amazon-walmart"
+  - "five-gears-of-brand-growth"
 ---
 
 ## 月底看战报笑开花，查对公账户心凉半截
@@ -134,3 +141,10 @@ faqs:
 ---
 
 把广告里的水分挤干，前端拉新总算看清了真账。可一线品牌操盘手心里都清楚，好不容易花钱拉来的真新客，后面还蹲着两个更狠的隐形杀手：为什么一旦交付和体验拉胯，再牛的广告投放也救不活复购？又为什么明明天天爆单、账面看着一直在赚钱，公司账户却突然断了现金流？下一篇，我们翻开品牌的后端底账，拆解**体验、库存与现金流**的生死线。
+
+---
+
+## 权威信源与延展阅读
+
+- **因果实验与财报依据**：[Blake, Nosko & Tadelis (2015) *Econometrica* eBay 付费搜索停投实验](https://doi.org/10.3982/ecta12423)、[Meta Open Source *GeoLift* 因果实验工具](https://facebookincubator.github.io/GeoLift/)、[SEC EDGAR 公开财报（Amazon / Walmart / Best Buy）](https://www.sec.gov/edgar/searchedgar/companysearch)。
+- **站内关联**：[M6 深度工程篇：GeoLift 因果实验与 iROAS](/essays/compounding-retention-causal-incrementality-lab/)、[M4 Meta Andromeda 投流与白标授权](/essays/algorithmic-resonance-creative-targeting-whitelisting/)、[第 5 篇：体验、库存与现金流后端真相](/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/)、[第 3 篇：Costco 到 Apple 老客分层账](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)。
