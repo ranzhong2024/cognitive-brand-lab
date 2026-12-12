@@ -68,24 +68,34 @@ const organizationNode = {
     "jobTitle": "Principal BrandOS Architect & Founder",
     "url": `${siteUrl}${getLocalizedPath('/about', lang)}`,
     "sameAs": [
-      "https://www.linkedin.com/in/zhongran/"
+      "https://www.linkedin.com/in/zhongran/",
+      "https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile",
+      "https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
     ],
+    "knowsLanguage": ["zh-CN", "en"],
+    "worksFor": { "@id": orgId },
     "description": isEn
       ? "Founder and Principal Architect of BrandOS Lab™. M.S. in Digital Marketing (US), IIBA CBAP Certified Business Analysis Professional, and holder of Google Data Analytics and Digital Marketing & E-commerce Professional Certificates."
       : "品牌科学实验室™ 发起人兼首席架构师。北美数字营销硕士，持有 IIBA CBAP 国际注册商业分析师资质与 Google 顶尖数据分析/数字营销专业认证体系。",
     "hasCredential": [
       {
         "@type": "EducationalOccupationalCredential",
+        "name": isEn ? "M.S. in Digital Marketing (North America)" : "北美数字营销硕士 (M.S. in Digital Marketing)",
+        "credentialCategory": "degree"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
         "name": "CBAP (Certified Business Analysis Professional)",
         "credentialCategory": "certification",
-        "recognizedBy": { "@type": "Organization", "name": "IIBA (International Institute of Business Analysis)" }
+        "recognizedBy": { "@type": "Organization", "name": "IIBA (International Institute of Business Analysis)" },
+        "url": `${siteUrl}/images/cbap_certificate.jpg`
       },
       {
         "@type": "EducationalOccupationalCredential",
         "name": "Google Data Analytics Professional Certificate",
         "credentialCategory": "certification",
         "recognizedBy": { "@type": "Organization", "name": "Google" },
-        "url": "https://www.credly.com/badges/8c8d8b9e-648b-4b2a-89aa-5527ba5139fb/linked_in_profile"
+        "url": "https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile"
       },
       {
         "@type": "EducationalOccupationalCredential",
@@ -97,13 +107,18 @@ const organizationNode = {
     ],
     "knowsAbout": [
       "Brand Operating Systems",
-      "Spence Costly Signaling Theory",
-      "Strategic Value Pricing & Price Waterfall",
+      "Customer-Based Brand Equity (CBBE)",
       "Byron Sharp Distinctive Brand Assets (DBAs)",
       "Category Entry Points (CEPs)",
       "Clayton Christensen Jobs-To-Be-Done (JTBD)",
+      "Spence Costly Signaling Theory",
+      "Transaction Cost Economics (TCE)",
+      "Strategic Value Pricing & Price Waterfall",
+      "Prospect Theory & Behavioral Economics",
+      "Meta Andromeda Algorithmic Ads Retrieval",
       "Meta DLRM Algorithmic Recommendation Auctions",
       "MECLABS Conversion Heuristic",
+      "Answer Engine Optimization (AEO)",
       "Donald Rubin Causal Inference & Geo-Lift Experimentation",
       "BG/NBD Customer Lifetime Value Models"
     ]
@@ -177,8 +192,8 @@ const definedTermSetNode = {
       "termCode": "M4-ALGO-RESONANCE",
       "name": isEn ? "M4 Algorithmic Resonance (Broad 1-CBO & Whitelisting)" : "M4 Algorithmic Resonance (算法共振 - 素材即定向与创作者信誉套利)",
       "description": isEn
-        ? "Replaces fragile ad-set micro-targeting with simplified Broad 1-CBO Meta DLRM creative probes and local creator whitelisting to reduce CPA by 35%."
-        : "基于 Meta DLRM 算法与说服知识模型 (PKM)，采用 Broad 1-CBO 极简架构，以强冲突 Hook 实拍素材为探针，结合创作者白标授权降低 35% CPA。",
+        ? "Replaces fragile ad-set micro-targeting with simplified Broad 1-CBO Meta Andromeda and DLRM creative probes plus local creator whitelisting to reduce CPA by 35%."
+        : "基于 Meta Andromeda 与 DLRM 算法及说服知识模型 (PKM)，采用 Broad 1-CBO 极简架构，以强冲突 Hook 实拍素材为探针，结合创作者白标授权降低 35% CPA。",
       "url": moduleUrl('m4-algorithmic-resonance')
     },
     {
@@ -197,7 +212,7 @@ const definedTermSetNode = {
       "termCode": "M6-COMPOUND-RETENTION",
       "name": isEn ? "M6 Compounding Retention (6 Lifecycle Flows & Geo-Lift)" : "M6 Compounding Retention (复利留存 - 自适应行为流与因果增量度量)",
       "description": isEn
-        ? "Deploys six event-driven lifecycle email flows generating 50%-70% of CRM profit while verifying true incremental ROAS (iROAS >= 1.20) and MER (3.5-5.0) via Holdout Geo-Lift tests."
+        ? "Deploys six event-driven lifecycle email flows generating 50%-70% of CRM profit alongside Wharton BG/NBD scoring while verifying true incremental ROAS (iROAS >= 1.20) and MER (3.5-5.0) via Holdout Geo-Lift tests."
         : "基于 Reforge 留存曲线、BG/NBD 模型与 Rubin 潜在因果推断，以 6 大自适应流贡献 50%~70% CRM 利润，通过 Holdout 实验算清真 iROAS (≥1.20) 与全店 MER (3.5~5.0)。",
       "url": moduleUrl('m6-compounding-retention')
     },
@@ -220,6 +235,116 @@ const definedTermSetNode = {
         ? "Practical business fundamentals and marketing growth essays translating economics, channel strategy, pricing, operations, cash flow, and team incentives into plain-spoken U.S. market case studies."
         : "聚焦营销增长与商业底层逻辑的实证专栏，结合美国一线上市公司最新财报案例，用通俗语言拆解渠道、定价、体验交付、现金流与团队激励等核心增长命题。",
       "url": `${siteUrl}${getLocalizedPath('/essays', lang)}#Growth`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-cbbe-revenue-premium`,
+      "termCode": "CBBE-REVENUE-PREMIUM",
+      "name": isEn ? "CBBE Brand Resonance & Revenue Premium" : "CBBE 品牌资产金字塔与营收溢价",
+      "sameAs": "https://en.wikipedia.org/wiki/Brand_equity",
+      "description": isEn
+        ? "Operationalizes Kevin Lane Keller's CBBE pyramid and Ailawadi et al.'s Revenue Premium formula alongside Ehrenberg-Bass Category Entry Points to separate ~20% premium earners from ~80% commodity sellers."
+        : "将凯勒 CBBE 品牌共鸣金字塔与 Ailawadi 营收溢价模型融入 BrandOS™ M1 需求雷达，精准区分全球约 20% 真正赚取溢价的品牌与 80% 贴牌白牌。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/cbbe-brand-equity-model-us-legacy-vs-china-global-brands', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-cep-jtbd`,
+      "termCode": "CEP-JTBD-DEMAND-RADAR",
+      "name": isEn ? "Category Entry Points (CEPs) & Jobs-to-be-Done (JTBD)" : "品类进入点 (CEPs) 与待办任务四力模型 (JTBD)",
+      "sameAs": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done",
+      "description": isEn
+        ? "Pairs Ehrenberg-Bass binary CEP diagnostics (MMS, MPen, Network Size, SoM) with Clayton Christensen and Bob Moesta's JTBD Four Switching Forces and 1-3 star VoC review clustering to capture Tier-1 buying moments."
+        : "结合 Ehrenberg-Bass 品类进入点四项指标（MMS/MPen/NS/SoM）与克里斯坦森 JTBD 转换四力模型及 1–3 星差评 NLP 聚类，锁定真实购买触发时刻。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/demand-radar-ceps-jtbd-mental-availability', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-costly-signaling`,
+      "termCode": "COSTLY-SIGNALING-COLLATERAL",
+      "name": isEn ? "Costly Signaling & Trust Collateral" : "昂贵信号与信任抵押品工程",
+      "sameAs": "https://en.wikipedia.org/wiki/Signalling_(economics)",
+      "description": isEn
+        ? "Applies Michael Spence's Separating Equilibrium and Kirmani & Rao's signal matrix using NRTL lab certifications, modular repairability, and multi-year warranties to defeat AI-inflated cheap talk."
+        : "将诺奖得主斯宾塞分离均衡模型转化为可核算的 NRTL 实验室直连认证、可拆卸保修与质保准备金账本，击穿美国买家对出海新品牌的防备心。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/information-asymmetry-costly-signaling-us-brand-trust', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-dba-bothism`,
+      "termCode": "DBA-MEANINGFUL-DIFFERENCE",
+      "name": isEn ? "Distinctive Brand Assets (DBAs) & Bothism" : "DBA 独特品牌资产与 94% 定价权双轮模型",
+      "sameAs": "https://www.jenniromaniuk.com/",
+      "description": isEn
+        ? "Synthesizes Ehrenberg-Bass Fame x Uniqueness DBA audits (2-second shelf and TikTok recall) with Kantar BrandZ Meaningful Difference (explaining 94% of pricing power)."
+        : "融合 Ehrenberg-Bass 独特品牌资产声名/独特性审计（2 秒心智识别）与 Kantar BrandZ 解释 94% 定价权的“有意义的差异化”双轮工程。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/brand-differentiation-vs-distinctiveness-dba-science', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-price-waterfall`,
+      "termCode": "PRICE-WATERFALL-GBB",
+      "name": isEn ? "Pocket Price Waterfall & Good-Better-Best Value Pricing" : "口袋价格瀑布与 GBB 三档价值定价工程",
+      "sameAs": "https://hbr.org/1992/09/managing-price-gaining-profit",
+      "description": isEn
+        ? "Operationalizes Marn & Rosiello's 10-stage Price Waterfall (1% price realization lifting operating profit ~11.1%) and Rafi Mohammed's Good-Better-Best ladders to cap leakage <=15% and defend >=65% pocket gross margin."
+        : "落地麦肯锡 10 阶价格瀑布（1% 实收价格改善带来 11.1% 营业利润杠杆）与 Good-Better-Best 三档阶梯定价，将价格漏损锁在 15% 以内并保卫 65%+ 口袋毛利率。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/strategic-value-pricing-pocket-margin-engineering', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-tce-omnichannel`,
+      "termCode": "TCE-OMNICHANNEL-WATERFALL",
+      "name": isEn ? "Transaction Cost Omni-Channel Economics" : "全渠道交易成本与毛利瀑布核算",
+      "sameAs": "https://en.wikipedia.org/wiki/Transaction_cost",
+      "description": isEn
+        ? "Applies Coase and Williamson's Transaction Cost Economics across Amazon FBA, Shopify DTC, and U.S. big-box wholesale to prove why skipping wholesale cuts simply shifts friction into ad CAC and 3PL costs."
+        : "基于科斯与威廉姆森交易成本经济学，对比 Amazon FBA、Shopify 独立站与美国线下商超的 USD 100 单件毛利瀑布与现金周转生死线。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/amazon-dtc-big-box-transaction-cost-economics', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-prospect-choice-architecture`,
+      "termCode": "PROSPECT-CHOICE-ARCHITECTURE",
+      "name": isEn ? "Prospect Theory, Behavioral Nudge & Choice Architecture" : "前景理论与去淤泥选择架构 (Nudge vs. Sludge)",
+      "sameAs": "https://en.wikipedia.org/wiki/Prospect_theory",
+      "description": isEn
+        ? "Replaces manipulative dark-pattern sludge with Kahneman's Prospect Theory loss-aversion framing, Thaler's transparent Nudge architecture, and 100px near-CTA evidence to overcome 70.22% cart abandonment."
+        : "以卡尼曼前景理论损失厌恶、塞勒透明助推与结账按钮 100px 近地证据链取代暗黑淤泥套路，系统破解 70.22% 独立站弃购率。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/behavioral-economics-choice-architecture-modern-cases', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-meta-andromeda-pkm`,
+      "termCode": "META-ANDROMEDA-PKM",
+      "name": isEn ? "Meta Andromeda Creative Retrieval & Creator Whitelisting" : "Meta Andromeda 算法检索与创作者白标授权 (PKM/PSI)",
+      "sameAs": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+      "description": isEn
+        ? "Replaces fragmented interest ad sets with Broad 1-CBO liquidity for Meta Andromeda retrieval while leveraging Friestad & Wright's Persuasion Knowledge Model via whitelisted creator Partnership Ads."
+        : "告别人工碎片化兴趣组，用 Broad 1-CBO 与 1:3:6 高唤醒创意矩阵喂养 Meta Andromeda 检索引擎，并借说服知识模型与白标 Partnership Ads 压低增量获客成本。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/algorithmic-resonance-creative-targeting-whitelisting', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-causal-geolift-bgnbd`,
+      "termCode": "CAUSAL-GEOLIFT-BGNBD",
+      "name": isEn ? "Rubin Causal GeoLift & Wharton BG/NBD Retention" : "鲁宾因果增量 GeoLift 与沃顿 BG/NBD 复利留存模型",
+      "sameAs": "https://facebookincubator.github.io/GeoLift/",
+      "description": isEn
+        ? "Unites Donald Rubin's Potential Outcomes and Meta GeoLift Synthetic Control holdouts (iROAS >= 1.20) with Fader & Hardie's BG/NBD P(Alive) scoring and Flow-First retention economics."
+        : "结合哈佛 Rubin 潜在因果推断、Meta GeoLift 合成控制区域停投实验（iROAS >= 1.20）与沃顿商学院 BG/NBD P(Alive) 存活概率分层，算清复利留存真净利。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/compounding-retention-causal-incrementality-lab', lang)}`
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${siteUrl}/#term-aeo-agentic-commerce`,
+      "termCode": "AEO-AGENTIC-COMMERCE",
+      "name": isEn ? "Answer Engine Optimization (AEO) & Agentic Commerce" : "AI 答案引擎优化 (AEO) 与代理式商业基建",
+      "sameAs": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data",
+      "description": isEn
+        ? "Structures primary-source Schema.org graphs, llms.txt manifests, WebMCP machine checkouts, and verifiable spec guardrails so AI search engines and shopping agents cite and transact accurately."
+        : "通过原典 Schema.org 知识图谱、llms.txt 索引、WebMCP 代理结账协议与硬性规格护栏，解决品牌只顾人类折扣却拦住 AI 购物代理的双门禁悖论。",
+      "url": `${siteUrl}${getLocalizedPath('/essays/weekly-dispatch-2026-11-w4-full-price-agentic-access', lang)}`
     }
   ]
 };

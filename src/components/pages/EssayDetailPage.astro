@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { getEssaySlug, getLocalizedPath, sortEssaysByModule, type Lang } from '../../utils/i18n';
+import { MODULE_AEO_MAP, MODULE_ROUTE_META } from '../../data/aeoTheoryMap';
 
 interface Props {
   essay: CollectionEntry<'essays'>;
@@ -18,10 +19,42 @@ const essaysHomePath = getLocalizedPath('/essays', lang);
 const homePath = getLocalizedPath('/', lang);
 const aboutPath = getLocalizedPath('/about', lang);
 
+const aeoProfile = MODULE_AEO_MAP[essay.data.module] || MODULE_AEO_MAP.BrandOS;
+const parentModuleMeta = MODULE_ROUTE_META[essay.data.module];
+const parentModuleHref = parentModuleMeta ? getLocalizedPath(`/modules/${parentModuleMeta.slug}`, lang) : null;
+
 const allEssays = sortEssaysByModule(
   (await getCollection('essays')).filter((e) => e.data.lang === lang)
 );
-const relatedEssays = allEssays.filter((e) => e.id !== essay.id).slice(0, 2);
+const currentTagsLower = new Set((essay.data.tags || []).map((t) => t.toLowerCase()));
+const explicitRelOrder = new Map((essay.data.relatedSlugs || []).map((s, idx) => [s, idx]));
+
+const relatedEssays = allEssays
+  .filter((e) => e.id !== essay.id)
+  .map((candidate) => {
+    const candSlug = getEssaySlug(candidate);
+    let score = 0;
+    if (explicitRelOrder.has(candSlug)) {
+      score += 1000 - (explicitRelOrder.get(candSlug) || 0);
+    }
+    if (candidate.data.module === essay.data.module) {
+      score += 12;
+    } else if (aeoProfile.complementaryModules.includes(candidate.data.module)) {
+      score += 5;
+    }
+    for (const tag of candidate.data.tags || []) {
+      if (currentTagsLower.has(tag.toLowerCase())) {
+        score += 3;
+      }
+    }
+    return { candidate, score };
+  })
+  .sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return new Date(b.candidate.data.pubDate).getTime() - new Date(a.candidate.data.pubDate).getTime();
+  })
+  .slice(0, 4)
+  .map((item) => item.candidate);
 
 const moduleColors: Record<string, { badge: string; border: string; accent: string }> = {
   BrandOS: { badge: 'text-sky-300 bg-sky-950/70 border-sky-500/50', border: 'border-sky-500/40', accent: '#38BDF8' },
@@ -45,6 +78,17 @@ const publishDateIso = essay.data.pubDate ? new Date(essay.data.pubDate).toISOSt
 
 const essayUrl = `https://ranbrandos.com${essayPath}`;
 const articleSections = headings ? headings.map((h) => h.text) : [];
+const headTitle =
+  essay.data.seoTitle ||
+  `${essay.data.title} | ${isEn ? 'Brand Notes • BrandOS Lab™' : '品牌笔记 • 品牌科学实验室™'}`;
+const headDescription = essay.data.seoDescription || essay.data.description;
+const rawWordCount = (essay.body || '').replace(/```[\s\S]*?```/g, '').trim().length;
+const mergedCitations = [
+  ...(essay.data.citations || []),
+  ...aeoProfile.citations.filter(
+    (c) => !(essay.data.citations || []).some((existing) => existing.url === c.url)
+  ),
+].slice(0, 6);
 
 const articleSchema: Record<string, any> = {
   "@context": "https://schema.org",
@@ -53,16 +97,24 @@ const articleSchema: Record<string, any> = {
       "@type": ["TechArticle", "ScholarlyArticle", "BlogPosting"],
       "@id": `${essayUrl}#article`,
       "headline": essay.data.title,
-      "description": essay.data.description,
+      ...(essay.data.seoTitle ? { "alternativeHeadline": essay.data.seoTitle } : {}),
+      "description": headDescription,
       "image": essay.data.coverImage ? `https://ranbrandos.com${essay.data.coverImage}` : "https://ranbrandos.com/brandos-logo.svg",
       "datePublished": publishDateIso,
       "dateModified": publishDateIso,
       "mainEntityOfPage": essayUrl,
       "inLanguage": isEn ? "en" : "zh-CN",
+      "isAccessibleForFree": true,
+      "proficiencyLevel": "Expert",
+      "wordCount": rawWordCount,
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["article h1", "[data-aeo-brief]"]
+      },
       "author": {
         "@type": "Person",
         "@id": "https://ranbrandos.com/#founder",
-        "name": isEn ? "Ran" : "Ran (然)",
+        "name": isEn ? "Ran Zhong" : "钟然 (Ran)",
         "jobTitle": "Principal BrandOS Architect & Founder",
         "url": `https://ranbrandos.com${aboutPath}`
       },
@@ -75,9 +127,23 @@ const articleSchema: Record<string, any> = {
           "url": "https://ranbrandos.com/brandos-logo.svg"
         }
       },
-      "about": {
-        "@id": `https://ranbrandos.com/#term-${essay.data.module.toLowerCase()}`
-      },
+      "about": [
+        {
+          "@id": `https://ranbrandos.com/#term-${essay.data.module.toLowerCase()}`
+        },
+        ...aeoProfile.theories.map((t) => ({
+          "@type": "Thing",
+          "name": isEn ? t.nameEn : t.nameZh,
+          ...(t.sameAs ? { "sameAs": t.sameAs } : {})
+        }))
+      ],
+      "citation": mergedCitations.map((c) => ({
+        "@type": "CreativeWork",
+        "name": c.name,
+        ...(c.author ? { "author": { "@type": "Person", "name": c.author } } : {}),
+        ...(c.year ? { "datePublished": c.year } : {}),
+        "url": c.url
+      })),
       "articleSection": articleSections,
       "keywords": [
         essay.data.module,
@@ -134,8 +200,8 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
 
 <Layout
   lang={lang}
-  title={`${essay.data.title} | ${isEn ? 'Brand Notes • BrandOS Lab™' : '品牌笔记 • 品牌科学实验室™'}`}
-  description={essay.data.description}
+  title={headTitle}
+  description={headDescription}
   image={essay.data.coverImage}
   type="article"
   publishDate={publishDateIso}
@@ -174,7 +240,7 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
         {essay.data.title}
       </h1>
 
-      <div class="bg-[#111622] border-l-4 border-cyan-400 p-5 sm:p-6 rounded-r-2xl border-y border-r border-[#232B3E] shadow-xl">
+      <div data-aeo-brief class="bg-[#111622] border-l-4 border-cyan-400 p-5 sm:p-6 rounded-r-2xl border-y border-r border-[#232B3E] shadow-xl">
         <div class="font-mono text-xs text-cyan-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
           <span>{isEn ? '💡 EXECUTIVE BRIEF' : '💡 本篇核心导读'}</span>
         </div>
@@ -263,9 +329,19 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
 
         {relatedEssays && relatedEssays.length > 0 && (
           <div class="mt-14 pt-8 border-t border-[#232B3E]">
-            <h4 class="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">
-              {isEn ? '📚 RECOMMENDED READING' : '📚 延伸研读 (RECOMMENDED ESSAYS)'}
-            </h4>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <h4 class="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest">
+                {isEn ? '📚 RECOMMENDED READING' : '📚 延伸研读 (RECOMMENDED ESSAYS)'}
+              </h4>
+              {parentModuleHref && parentModuleMeta && (
+                <a
+                  href={parentModuleHref}
+                  class="font-mono text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                >
+                  {isEn ? `Explore ${parentModuleMeta.titleEn} →` : `查看 ${parentModuleMeta.titleZh} →`}
+                </a>
+              )}
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {relatedEssays.map((rel) => (
                 <a
