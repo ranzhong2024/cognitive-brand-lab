@@ -1,14 +1,82 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getModules } from '../../data/modules';
+import { getLocalizedPath } from '../../utils/i18n';
+
+const lang = 'zh' as const;
+const modules = getModules(lang);
+const siteUrl = 'https://ranbrandos.com';
+const pageUrl = `${siteUrl}/modules/`;
+const homeUrl = `${siteUrl}/`;
+const pageTitle = 'BrandOS™ 六大工程模块总览 (M1–M6) | 品牌科学实验室™';
+const pageDescription =
+  '系统查阅 BrandOS™ M1–M6 六大品牌工程模块：从心智勘测、昂贵信号、65%+ 定价、算法共振、极速转化到因果复利留存。';
+
+const modulesIndexSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#collection`,
+      "inLanguage": "zh-CN",
+      "name": pageTitle,
+      "description": pageDescription,
+      "url": pageUrl,
+      "author": { "@id": `${siteUrl}/#founder` },
+      "publisher": { "@id": `${siteUrl}/#organization` },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": modules.length,
+        "itemListElement": modules.map((mod, idx) => ({
+          "@type": "ListItem",
+          "position": idx + 1,
+          "name": mod.title,
+          "description": mod.description,
+          "url": `${siteUrl}${getLocalizedPath(`/modules/${mod.slug}`, lang)}`
+        }))
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": homeUrl },
+        { "@type": "ListItem", "position": 2, "name": "BrandOS™ 模块架构 (M1–M6)", "item": pageUrl }
+      ]
+    }
+  ]
+};
 ---
 
-<script>
+<script is:inline>
   window.location.replace('/#brandos-matrix');
 </script>
 
-<Layout title="BRAND OS Architecture | Cognitive Brand Lab">
-  <div class="max-w-6xl mx-auto px-4 py-20 text-center">
-    <p>正在跳转至 BRAND OS 核心架构地图...</p>
-    <a href="/#brandos-matrix" class="underline text-cyan-400 font-bold hover:underline">点击此处直达</a>
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDescription}
+  customSchema={modulesIndexSchema}
+>
+  <div class="max-w-4xl mx-auto px-5 py-20 text-center">
+    <h1 class="font-sans text-2xl font-bold text-slate-100 mb-4">
+      BrandOS™ 六大工程模块架构 (M1–M6)
+    </h1>
+    <p class="text-slate-300 mb-6">正在跳转至品牌科学实验室™ 核心架构控制台...</p>
+    <a href="/#brandos-matrix" class="underline text-cyan-400 font-bold hover:text-cyan-300">
+      点击此处直达 BrandOS™ 交互架构图
+    </a>
+    <ul class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left font-mono text-xs">
+      {modules.map((mod) => (
+        <li>
+          <a
+            href={getLocalizedPath(`/modules/${mod.slug}`, lang)}
+            class="block p-3 rounded-lg bg-[#111622] border border-[#232B3E] text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-colors"
+          >
+            {mod.title}
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </Layout>

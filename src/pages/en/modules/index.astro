@@ -1,14 +1,82 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { getModules } from '../../../data/modules';
+import { getLocalizedPath } from '../../../utils/i18n';
+
+const lang = 'en' as const;
+const modules = getModules(lang);
+const siteUrl = 'https://ranbrandos.com';
+const pageUrl = `${siteUrl}/en/modules/`;
+const homeUrl = `${siteUrl}/en/`;
+const pageTitle = 'BrandOS™ M1–M6 Engineering Modules | BrandOS Lab™';
+const pageDescription =
+  'Explore the six BrandOS™ modules (M1–M6): Demand Radar, Costly Signaling, 65%+ Value Pricing, Algorithmic Resonance, CRO & GeoLift Retention.';
+
+const modulesIndexSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#collection`,
+      "inLanguage": "en",
+      "name": pageTitle,
+      "description": pageDescription,
+      "url": pageUrl,
+      "author": { "@id": `${siteUrl}/#founder` },
+      "publisher": { "@id": `${siteUrl}/#organization` },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": modules.length,
+        "itemListElement": modules.map((mod, idx) => ({
+          "@type": "ListItem",
+          "position": idx + 1,
+          "name": mod.title,
+          "description": mod.description,
+          "url": `${siteUrl}${getLocalizedPath(`/modules/${mod.slug}`, lang)}`
+        }))
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": homeUrl },
+        { "@type": "ListItem", "position": 2, "name": "BrandOS™ Modules (M1–M6)", "item": pageUrl }
+      ]
+    }
+  ]
+};
 ---
 
-<script>
+<script is:inline>
   window.location.replace('/en/#brandos-matrix');
 </script>
 
-<Layout lang="en" title="BrandOS Architecture | BrandOS Lab™">
-  <div class="max-w-6xl mx-auto px-4 py-20 text-center">
-    <p>Redirecting to the BrandOS™ 6-Module Architecture...</p>
-    <a href="/en/#brandos-matrix" class="underline text-cyan-400 font-bold hover:underline">Click here to jump directly</a>
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDescription}
+  customSchema={modulesIndexSchema}
+>
+  <div class="max-w-4xl mx-auto px-5 py-20 text-center">
+    <h1 class="font-sans text-2xl font-bold text-slate-100 mb-4">
+      BrandOS™ Six Engineering Modules (M1–M6)
+    </h1>
+    <p class="text-slate-300 mb-6">Redirecting to the BrandOS™ 6-Module Architecture...</p>
+    <a href="/en/#brandos-matrix" class="underline text-cyan-400 font-bold hover:text-cyan-300">
+      Click here to jump directly
+    </a>
+    <ul class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left font-mono text-xs">
+      {modules.map((mod) => (
+        <li>
+          <a
+            href={getLocalizedPath(`/modules/${mod.slug}`, lang)}
+            class="block p-3 rounded-lg bg-[#111622] border border-[#232B3E] text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-colors"
+          >
+            {mod.title}
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </Layout>
