@@ -81,7 +81,7 @@ const archiveSchema = {
       "name": isEn ? "Brand Notes & Case Studies | BrandOS Lab™" : "品牌笔记与实例观察 | 品牌科学实验室™",
       "description": isEn
         ? "Field notes, empirical case studies, pricing playbooks, and marketing growth breakdowns authored by Ran."
-        : "收录 Ran (然) 的 BrandOS 深度专栏、出海 AI 周报与营销增长实证案例。置顶必读导论，最新文章按时间倒序排列。",
+        : "收录 Ran (然) 的 BrandOS 深度专栏、周刊观察与营销增长实证案例。置顶必读导论，最新文章按时间倒序排列。",
       "url": archiveUrl,
       "author": { "@type": "Person", "@id": "https://ranbrandos.com/#founder" },
       "publisher": { "@type": "Organization", "@id": "https://ranbrandos.com/#organization" },
@@ -118,10 +118,12 @@ const mailtoHref = isEn
 
 <Layout
   lang={lang}
-  title={isEn ? 'Brand Notes & Case Studies | BrandOS Lab™' : '品牌笔记与实例观察 | 品牌科学实验室™ • BRANDOS LAB™'}
+  title={isEn
+    ? 'DTC Brand Strategy & Growth Case Studies (2026) | BrandOS'
+    : '出海品牌战略与独立站增长笔记：21 篇实战拆解 | BrandOS'}
   description={isEn
-    ? 'Field notes, empirical case studies, pricing playbooks, and marketing growth breakdowns authored by Ran.'
-    : '收录 Ran (然) 的 BrandOS 深度专栏、出海 AI 周报与营销增长实证案例。拒绝营销玄学，输出一线可验证的商业洞察。'}
+    ? '21 evidence-based playbooks on DTC brand strategy, 65%+ margin pricing, Meta Andromeda ads, and GeoLift incrementality—backed by 2026 SEC & brand data.'
+    : '拒绝营销玄学与白牌内卷。21 篇出海品牌实战笔记，覆盖 65%+ 价值定价、Meta 投流、CRO 转化与因果归因，附真实财报拆解与 14 天可验证测试清单。'}
   customSchema={archiveSchema}
 >
   <div class="max-w-5xl mx-auto px-5 md:px-8 pt-14 sm:pt-20 pb-20 relative z-10">
@@ -142,8 +144,8 @@ const mailtoHref = isEn
       </h1>
       <p class="font-sans text-[15px] sm:text-[16.5px] text-slate-400 leading-relaxed max-w-2xl">
         {isEn
-          ? 'Field-tested essays on BrandOS systems, Global AI Weekly briefings, and marketing growth—grounded in real earnings and first-principles logic.'
-          : '聚焦 BrandOS 品牌体系、出海 AI 周报与营销增长实战案例。拒绝空洞口号，只写经得起财报与一线市场检验的硬核笔记。'}
+        ? 'Field-tested essays on BrandOS systems, Global AI Weekly briefings, and marketing growth—grounded in real earnings and first-principles logic.'
+        : '聚焦 BrandOS 品牌体系、出海 AI 周报与营销增长实战案例。拒绝空洞口号，只写经得起财报与一线市场检验的硬核笔记。'}
       </p>
     </header>
 
