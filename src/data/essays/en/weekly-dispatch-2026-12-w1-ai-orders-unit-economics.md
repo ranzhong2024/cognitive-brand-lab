@@ -1,6 +1,8 @@
 ---
 title: "Shopify Hit $18.1B and 6.6x AI Orders While Amazon Units Rose Only 1.5%: The Mid-Market Ledger (Issue 4)"
 description: "BFCM unit illusion (Amazon +1.5%, Shopify $18.1B/6.6x AI); Klaviyo/PLAUD/SwitchBot/Comfrt/Medicube vs 271d bloat; Dec Google/Meta/Dots/Ergo/MCP."
+seoTitle: "Shopify 6.6x AI Orders vs Amazon +1.5% Units: BFCM Math (W1)"
+seoDescription: "Brand x AI #4: Amazon's +11% rev / +1.5% unit illusion vs. Shopify's $18.1B & 6.6x AI orders, PLAUD $100M ARR, Medicube & Dec Google/Meta/MCP rules."
 module: "Dispatch"
 moduleName: "Brand × AI Dispatch"
 pubDate: 2026-12-07
@@ -47,6 +49,11 @@ faqs:
     answer: "Mid-market winners stack repeat rails onto sharp acquisition rather than subsidizing clearance: Klaviyo's 2026 BFCM indie cohort ($4.5 billion KAV, +16% YoY) showed low-discount brands growing online spend +12.1%, repeat revenue (+12.3%) outpacing new buyers (+10.8%), Composer driving $50M+, and Customer Agent converting 1 in 9 chats into orders within 24 hours. Bootstrapped PLAUD shipped 2M+ devices and converted roughly 50% of buyers into software plans to pass $100M ARR in June 2026, while SwitchBot grew 2025 revenue +47.7% to RMB 900.6 million (and H1 2026 +31.8% to RMB 522 million) via multi-SKU kits. On TikTok Shop, Comfrt reached $18.8M, while #1 Medicube paired its $230 device with PDRN refills to hit $4.3M on Black Friday and $51.8M over 18 days (2.8x #2). By contrast, MINISO's 271-day overseas inventory turn (-34.4% net profit) and Pop Mart's -45% to -50% Q3 drop prove mid-market brands cannot overstock slow SKUs or gamble on one-hit crazes."
   - question: "What December updates across Google Ads, Meta, OpenAI Dots, Amazon Ergo, and Amazon MCP require immediate action?"
     answer: "Five rules apply immediately: First, Google Ads Exact and Phrase Match now qualify for AI Overviews and AI Mode only on explicit commercial-intent queries, while new PMax campaigns force landing-page Image Extraction even when account-level Dynamic Images are turned off—so scrub low-grade page images now. Second, Meta launched Creative Diversity scoring, one-click CAPI, in-chat Direct Checkout, an MCP connector, and mixing up to 5 organic posts inside a single ad. Third, OpenAI brought 24/7 price-tracking agent Dots to $20/month ChatGPT Plus (paired with ChatGPT Wallet in the US), rendering fake countdown timers toxic. Fourth, AWS re:Invent unveiled open-weight MoE model Amazon Ergo (1.1T total / 55B active parameters, 1M context, ~90% lower inference cost), making always-on VoC mining and localization cheap for lean teams. Fifth, claim 12 months of free AWS Quick Plus (10 seats) by December 31, 2026 and connect Days of Cover to ad throttles via Amazon's Selling Partner Plugin and Ads MCP."
+relatedSlugs:
+  - "weekly-dispatch-2026-11-w5-ai-pricing-conversion-margin"
+  - "weekly-dispatch-2026-11-w4-full-price-agentic-access"
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
+  - "compounding-retention-causal-incrementality-lab"
 ---
 
 ## Look Past the $18.1B Headlines: 2026 BFCM Exposed a Two-Speed Ledger of Unit Illusions and Agentic Orders
