@@ -1,6 +1,8 @@
 ---
 title: "为什么很多品牌广告越投越猛，生意却越做越累？看懂品牌增长背后的 5 个齿轮"
 description: "广告投产比越来越漂亮，年底算总账却没剩下多少钱？问题往往不出在文案和投放技巧，而出在把品牌当成了孤立的流量游戏。本文用 2026 年 Nike、On Running、Costco、Starbucks 与 Amazon 的真实财报，拆解撑起一个好品牌的 5 个底层齿轮与 5 个常见误区。"
+seoTitle: "为什么广告越投越猛却越赚越少？看懂品牌增长 5 颗齿轮"
+seoDescription: "广告后台 ROAS 漂亮，年底账上却没留住现金？基于 2026 年 Nike、On Running、Costco（会费占净利 64%）、Starbucks 与 Amazon 财报，拆解品牌增长 5 颗齿轮与 5 大误区。"
 module: "Growth"
 moduleName: "营销增长"
 pubDate: 2026-11-24
@@ -25,6 +27,11 @@ faqs:
     answer: "营销负责把人引来，运营决定顾客愿不愿意再来，财务决定赚到的钱有没有真正落袋，考核决定团队是在攒长期口碑还是在透支未来。五个环节卡死任何一个，品牌都会失速。"
   - question: "品牌负责人如何快速排查公司当前最卡顿的增长环节？"
     answer: "从五个朴实问题入手：不打折还有没有自然销量、哪 20% 顾客贡献核心利润、近三月退货差评前三大原因、主力爆品扣尽费用后的真实净利，以及现有绩效是否在逼团队透支长期口碑。"
+relatedSlugs:
+  - "positioning-channels-brand-extension-nike-on-lego"
+  - "customer-value-tiered-pricing-costco-duolingo-apple"
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
+  - "zero-to-one-brand-framework-architecture"
 ---
 
 ## 广告后台一片飘红，年底盘账却没剩多少钱
@@ -175,3 +182,10 @@ Nike 2026 财年全年财报显示：它的批发业务收入达到 **275 亿美
 很多时候，把这 5 个问题想明白，你就已经跑赢了市场上九成还在埋头卷文案、卷出价的对手。
 
 下一篇，我们正式拆开第一个齿轮，聊聊美国市场最经典的一场路线之争：**做品牌，到底该拼命把摊子铺大，还是该克制地守住调性？**
+
+---
+
+## 本系列导航与权威信源
+
+- **本系列 5 颗齿轮全集导航**：第 2 篇《[渠道克制与品牌边界：Nike vs. On Running 与 LEGO](/essays/positioning-channels-brand-extension-nike-on-lego/)》 → 第 3 篇《[老客分级与定价：Costco、Duolingo 与 Apple](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)》 → 第 4 篇《[拆穿 ROAS 幻觉与零售媒体真相](/essays/roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy/)》 → 第 5 篇《[体验、库存与现金流后端真相](/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/)》 → 第 6 篇《[团队分工、考核陷阱与 AI 边界](/essays/team-incentives-ai-boundaries-sharkninja-starbucks/)》。
+- **底层工程体系与权威信源**：深入 [BrandOS™ 0 到 1 五层品牌科学蓝图](/essays/zero-to-one-brand-framework-architecture/)；财报数据与理论核验来自 [SEC EDGAR 上市公司财报库](https://www.sec.gov/edgar/searchedgar/companysearch)、[McKinsey 定价杠杆研究](https://hbr.org/1992/09/managing-price-gaining-profit) 与 [Bain 留存利润研究](https://hbr.org/2003/12/the-one-number-you-need-to-grow)。
