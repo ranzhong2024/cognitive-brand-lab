@@ -1,6 +1,8 @@
 ---
 title: "AI Referrals +127%, Agents Fail 42.8%: Cut Discounts, Block Wrong Buys & Protect Margin (Issue 3)"
 description: "Dispatch #3 (Nov 24–30, 2026): AI markdown restraint (ANF 15.5%, Gap +9%/0%), +127% AI traffic vs. 94% check & Visa 42.8% fail, 2027 FBA/Haul, BYD France & Alibaba FCF."
+seoTitle: "AI Traffic +127%, Agents Fail 42.8%: Margin & 2027 FBA (W5)"
+seoDescription: "Brand x AI #3: Why AI referrals jump +127% while agents fail 42.8% of buys, A&F's 15.5% margin without deep promos, 2027 Amazon FBA hikes & Alibaba FCF."
 module: "Dispatch"
 moduleName: "Brand × AI Dispatch"
 pubDate: 2026-11-30
@@ -41,6 +43,11 @@ faqs:
     answer: "Adobe Analytics reported a record $13.1 billion Black Friday (+11.1% YoY) as November AI referrals jumped +127% (doubling on Black Friday) and converted 60%–68% higher—driven by everyday staples like personal care (+40% online sales) and household cleaning (+33% vs. the October baseline). Yet NRF data shows while 59% of shoppers (71% of parents) used AI tools, only ~6% let agents auto-checkout, leaving ~94% clicking into brand sites to verify final details. Visa's benchmark across 22 frontier models, 12 labs, and 15 multi-constraint retail tasks found a 42.8% overall failure rate, and in 54% of failed runs the agent still forced a wrong purchase anyway. Because Shopify Scripts retired on June 30, 2026, lean DTC teams must pair upfront spec guardrails and Constructor's Commerce AEO with Shopify Functions validation—using Anthropic's Claude Ship beta to review and approve guardrail code safely."
   - question: "How do Amazon's 2027 FBA fee hikes and Europe's Haul rollout squeeze compact high-margin SKUs, and what should sellers audit now?"
     answer: "Effective January 15, 2027, US FBA fees rise only $0.19 per unit on average (~0.8% of ASP), masking a sharp squeeze on Small Standard items: +$0.40 per unit at $10–$50 and +$0.70 per unit above $50 (versus +$0.12 and +$0.47 for Large Standard), alongside ending low-price FBA rates across automotive, computers, musical instruments, and media. On February 1, 2027, Amazon merges monthly and aged-inventory storage into unified age-tiered rates, keeps the under-28-day low-inventory penalty, and extends its 3.5% fuel and linehaul surcharge to Multi-Channel Fulfillment (MCF). Across the UK, Germany, France, Italy, and Spain, Amazon Haul automatically surfaces eligible local FBA items under €20 with zero per-SKU exclusion—forcing brands either to tolerate price-anchor erosion or opt the entire account out."
+relatedSlugs:
+  - "weekly-dispatch-2026-12-w1-ai-orders-unit-economics"
+  - "weekly-dispatch-2026-11-w4-full-price-agentic-access"
+  - "behavioral-economics-choice-architecture-modern-cases"
+  - "amazon-dtc-big-box-transaction-cost-economics"
 ---
 
 ## Forget the +127% AI Traffic Spike: 2026 Black Friday Winners Made Money by Cutting Discounts Inward
