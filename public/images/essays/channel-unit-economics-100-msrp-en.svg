@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowCenter" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glowCenter)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700">USD 100 MSRP P&amp;L WATERFALL // STANDARDIZED CHANNEL UNIT ECONOMICS</text>
+  <text x="752" y="56" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">LANDED COGS = USD 24.00</text>
+
+  <text x="48" y="87" fill="#F8FAFC" font-family="'Inter', -apple-system, sans-serif" font-size="17" font-weight="800">Where Every USD 100 Retail Dollar Goes: Unit Margin vs. USD 100M+ Scale</text>
+  <text x="48" y="109" fill="#94A3B8" font-family="'Inter', -apple-system, sans-serif" font-size="10.8">Benchmark model: USD 24 landed COGS; 1P wholesale models standard 50% retail margin (terms vary per contract)</text>
+
+  <!-- Col 1: Amazon FBA (x=48..272, w=224) -->
+  <rect x="48" y="126" width="224" height="260" rx="8" fill="#111622" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="60" y="149" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="800">CH-A // AMAZON FBA</text>
+  <text x="60" y="168" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.2" font-weight="700">USD 100 Billed → USD 28.00 Net</text>
+  <rect x="60" y="179" width="47" height="16" rx="1" fill="#475569"/>
+  <rect x="107" y="179" width="29" height="16" rx="1" fill="#F59E0B"/>
+  <rect x="136" y="179" width="28" height="16" rx="1" fill="#A855F7"/>
+  <rect x="164" y="179" width="37" height="16" rx="1" fill="#EF4444"/>
+  <rect x="201" y="179" width="55" height="16" rx="1" fill="#10B981"/>
+  <text x="60" y="210" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="8.3">COGS 24 | Ref 15 | FBA 14 | Ads 19</text>
+
+  <text x="60" y="234" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Referral: 15% std (8% electronics)</text>
+  <text x="60" y="253" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Jan '26 +USD 0.08 &amp; FNSKU &lt;28d fee</text>
+  <text x="60" y="272" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Apr 17 '26: +3.5% fuel surcharge</text>
+  <text x="60" y="291" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Storage: USD 0.78 off / 2.40 peak</text>
+  <text x="60" y="310" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Ads 15% TACoS + USD 3 returns</text>
+  <text x="60" y="329" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Payout: DD+7 hold + 14-day cycle</text>
+  <rect x="60" y="346" width="198" height="28" rx="5" fill="#064E3B" fill-opacity="0.55" stroke="#10B981"/>
+  <text x="159" y="364" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="800">Unit Margin: USD 28.00 (28.0%)</text>
+
+  <!-- Col 2: Shopify DTC (x=288..512, w=224) -->
+  <rect x="288" y="126" width="224" height="260" rx="8" fill="#111622" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="300" y="149" fill="#FBBF24" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="800">CH-B // SHOPIFY DTC</text>
+  <text x="300" y="168" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.2" font-weight="700">USD 100 Billed → USD 22.80 Net</text>
+  <rect x="300" y="179" width="47" height="16" rx="1" fill="#475569"/>
+  <rect x="347" y="179" width="30" height="16" rx="1" fill="#A855F7"/>
+  <rect x="377" y="179" width="16" height="16" rx="1" fill="#F97316"/>
+  <rect x="393" y="179" width="59" height="16" rx="1" fill="#EF4444"/>
+  <rect x="452" y="179" width="44" height="16" rx="1" fill="#FBBF24"/>
+  <text x="300" y="210" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="8.3">COGS 24 | Pay+3PL 15.2 | Ads 30</text>
+
+  <text x="300" y="234" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Gateway: 2.9%+0.30 (~3.2% w/ BNPL)</text>
+  <text x="300" y="253" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Parcel 3PL: USD 12.00 (USD 10–14)</text>
+  <text x="300" y="272" fill="#FCA5A5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="700">• Auction tax: 70.22% cart drop</text>
+  <text x="300" y="291" fill="#FCA5A5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="700">  3.33x ROAS burns USD 30.00</text>
+  <text x="300" y="310" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Returns + SaaS stack: USD 8.00</text>
+  <text x="300" y="329" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Trap: Marginal CAC spikes at scale</text>
+  <rect x="300" y="346" width="198" height="28" rx="5" fill="#451A03" fill-opacity="0.65" stroke="#F59E0B"/>
+  <text x="399" y="364" text-anchor="middle" fill="#FDE68A" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="800">Unit Margin: USD 22.80 (22.8%)</text>
+
+  <!-- Col 3: Big-Box 1P (x=528..752, w=224) -->
+  <rect x="528" y="126" width="224" height="260" rx="8" fill="#111622" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.3"/>
+  <text x="540" y="149" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.8" font-weight="800">CH-C // BIG-BOX 1P</text>
+  <text x="540" y="168" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="10.2" font-weight="700">USD 50 Billed → USD 15.00 Net</text>
+  <rect x="540" y="179" width="98" height="16" rx="1" fill="#1E293B" stroke="#475569" stroke-dasharray="3,2"/>
+  <rect x="638" y="179" width="47" height="16" rx="1" fill="#475569"/>
+  <rect x="685" y="179" width="6" height="16" rx="1" fill="#00F2FE"/>
+  <rect x="691" y="179" width="16" height="16" rx="1" fill="#EF4444"/>
+  <rect x="707" y="179" width="29" height="16" rx="1" fill="#10B981"/>
+  <text x="540" y="210" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="8.3">Ret 50 | COGS 24 | LTL 3 | Ded 8</text>
+
+  <text x="540" y="234" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="9.2" font-weight="700">• USD 0 paid-ad auction gambling</text>
+  <text x="540" y="253" fill="#6EE7B7" font-family="'Inter', sans-serif" font-size="9.2" font-weight="700">• LTL pallets cut freight by 75%</text>
+  <text x="540" y="272" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• 8% Co-op / MDF promos (USD 4)</text>
+  <text x="540" y="291" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• 3% Defective + 3% Fines (USD 3)</text>
+  <text x="540" y="310" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9.2">• Net 60–90 terms drag: USD 1.00</text>
+  <text x="540" y="329" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">  (Equals 30.0% of wholesale invoice)</text>
+  <rect x="540" y="346" width="198" height="28" rx="5" fill="#064E3B" fill-opacity="0.7" stroke="#34D399"/>
+  <text x="639" y="364" text-anchor="middle" fill="#D1FAE5" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="9.6" font-weight="800">USD 15.00 (30% Invoice)</text>
+
+  <!-- Bottom Scale Reversal Bridge -->
+  <rect x="48" y="400" width="704" height="36" rx="6" fill="#0F172A" stroke="#10B981" stroke-opacity="0.5"/>
+  <text x="64" y="422" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="10.4" font-weight="700">Scale Reversal: Above USD 100M, Big-Box sheds auction tax &amp; ad headcount (Olipop ~110 staff) to win bottom-line EBITDA</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.2">BRANDOS LAB™ // USD 100 MSRP Channel Transaction Cost Waterfall</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.2">FIG. M3-TCE-01 // EN</text>
+</svg>
