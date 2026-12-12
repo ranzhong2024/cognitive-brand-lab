@@ -1,10 +1,12 @@
 ---
 title: "Stop Slicing 20 Interest Ad Sets: Meta Andromeda Creative Targeting & Creator Whitelisting Arbitrage"
 description: "Meta Andromeda (1B+ ads/sec), AL-CAT probes, PKM vs. PSI creator whitelisting (-45% CPA, +35% iROAS), Broad 1-CBO, 1:3:6 hooks, and POAS—verified by HexClad and a 14-day MVT."
+seoTitle: "Meta Andromeda Ads: Cut CPA 45% With Creator Whitelisting"
+seoDescription: "Interest stacking starves Meta Andromeda (1B+ ads/sec). Use Broad 1-CBO, 1:3:6 creative probes, and Partnership Ads (-45% CPA, +35% iROAS) with a 14-day MVT."
 lang: "en"
 module: "M4"
 moduleName: "Algorithmic Resonance & Creator Whitelisting"
-pubDate: 2026-11-15
+pubDate: 2026-10-19
 readingTime: "13 min read"
 featured: false
 author: "Ran"
@@ -42,6 +44,11 @@ faqs:
     answer: "Unwhitelisted product gifting typically yields only 10%–20% organic post rates, and 85% of an organic post's traffic momentum decays within 48 hours. Instead, treat gifting as low-cost creative R&D radar, then license 90+ days of paid amplification and modular whitelisting rights (typically a 20%–30% usage surcharge or flat monthly fee) strictly on proven organic winners. Evaluate every asset weekly against M3's 65%+ pocket gross margin floor and M6 Holdout incrementality using POAS (Profit on Ad Spend), cutting any creative below 1.0 POAS regardless of inflated platform ROAS."
   - question: "How did HexClad, True Classic, and Ridge Wallet scale with M4 mechanics, and what is the 14-day MVT?"
     answer: "HexClad paired Gordon Ramsay equity and Studio Ramsay Global's $100M July 2024 strategic investment with abrasive pan torture tests to hit $500M–$550M annual run-rate revenue and unicorn ($1B+) valuation. True Classic scaled to $250M–$300M+ via relatable comedy skits and rapid UGC hook variants, while Ridge Wallet surpassed $300M+ in cumulative sales across its wallet and everyday-carry lines through creator-led comparison matrices. Brands can validate this in 14 days by licensing 30-day whitelisting rights on 3 top organic creators and running an equal-budget split test against studio brand ads inside one Broad pool—judging strictly on net-new reach, CTR decay past frequency 5, and true POAS."
+relatedSlugs:
+  - "brand-differentiation-vs-distinctiveness-dba-science"
+  - "compounding-retention-causal-incrementality-lab"
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
+  - "behavioral-economics-choice-architecture-modern-cases"
 ---
 
 ## 1. Field Diagnosis: How Splitting 20 Interest Ad Sets Got Me Schooled by the Algorithm
@@ -156,3 +163,10 @@ Do not walk into the office on Monday and nuke profitable legacy campaigns overn
 > 4. **Finance & Growth Lead (Switch the Scorecard to POAS)**: Grounded in M3's 65%+ pocket gross margin floor and M6 holdout logic, replace inflated in-platform ROAS in column one of Monday's scorecard with **POAS** net of COGS, shipping, returns, and whitelisting fees. Any creative under **POAS 1.0** gets pulled on schedule—no matter how flattering Meta's dashboard looks.
 
 Ad algorithms never punish lean teams. They punish operators who bring manual interest spreadsheets to a billion-parameter retrieval engine and expect corporate self-praise to outrun human skepticism. Hand targeting back to high-arousal creative probes inside Andromeda, rent real persuasion through creator parasocial trust, and guard the margin gate with POAS—that is how ad spend stops resetting to zero and starts compounding.
+
+---
+
+## 7. Engineering Sources & Related BrandOS™ Playbooks
+
+- **Engineering & Attribution Primary Sources**: [Meta Engineering: *Meta Andromeda* Next-Gen Personalized Ads Retrieval Engine](https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/), [Meta Open Source *GeoLift* Synthetic Control Package](https://facebookincubator.github.io/GeoLift/), and [Ehrenberg-Bass Institute](https://www.marketingscience.info/).
+- **Connected BrandOS™ Playbooks**: [M2 Distinctive Brand Assets & 2-Second Recall](/en/essays/brand-differentiation-vs-distinctiveness-dba-science/), [M6 GeoLift Causal Incrementality Lab](/en/essays/compounding-retention-causal-incrementality-lab/), [Exposing Digital Marketing's ROAS Illusion](/en/essays/roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy/), and [M5 Behavioral Choice Architecture](/en/essays/behavioral-economics-choice-architecture-modern-cases/).

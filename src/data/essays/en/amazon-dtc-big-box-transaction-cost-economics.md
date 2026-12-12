@@ -1,6 +1,8 @@
 ---
 title: "Stop Believing 'Cut Out the Middleman': Amazon, DTC, and Big-Box Retail Under Transaction Cost Economics"
 description: "Why skipping a 50% wholesale cut only shifts friction into ad CAC and 3PL costs—unpacking 82.1% US retail, Warby Parker vs. Allbirds, USD 100 unit P&Ls, and Big-Box red lines."
+seoTitle: "Amazon vs DTC vs Big-Box Retail: $100 Unit Margin Breakdown"
+seoDescription: "Why skipping a 50% wholesale cut only shifts friction into ad CAC and 3PL costs—unpacking 82.1% US retail, Warby Parker vs. Allbirds, and USD 100 unit P&Ls."
 module: "M3"
 moduleName: "Strategic Pricing & Margins"
 pubDate: 2026-12-12
@@ -33,6 +35,11 @@ faqs:
     answer: "First, a 5–7 month cash hole combining 45–60 days of ocean transit, Free Fills, 20%–35% siloed buffer stock, and Net 60–90 (or Net 120) invoice terms. Second, automatic EDI 820 deductions: Walmart enforces 90% On-Time Prepaid / 98% Collect-Ready / 95% In-Full with 3% COGS OTIF fines (USD 1,200 per USD 40,000 truckload) lagged ~5 weeks in HighRadius plus SQEP fines (USD 200/PO + USD 1/case), draining 1%–5% (USD 15,000–USD 24,000/month at USD 10M scale). Third, counterparty credit risk—illustrated by Saks Global's January 2026 Chapter 11 filing (Case 26-90103) carrying >USD 3.4B in debt and ~48% of payables over 90 days past due."
   - question: "What five entry red lines must a brand clear before signing a Big-Box 1P purchase order?"
     answer: "Before accepting big-box 1P terms, BrandOS M3 underwriting requires: (1) landed gross margin at or above 65%–70% so a ~50% wholesale cut plus ~14%–16% deductions stays profitable; (2) proven organic pull via branded search rather than paid ads; (3) automated EDI 856/810/820 and dispute ops capping deduction leakage under 1%; (4) at least 6 months of liquid cash runway; and (5) strict SKU and pack-count isolation across Amazon, DTC, and big-box shelves."
+relatedSlugs:
+  - "strategic-value-pricing-pocket-margin-engineering"
+  - "positioning-channels-brand-extension-nike-on-lego"
+  - "experience-inventory-cash-flow-starbucks-amazon-walmart"
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
 ---
 
 ## Stop Believing "Cut Out the Middleman": Transaction Costs Never Vanish—They Only Migrate

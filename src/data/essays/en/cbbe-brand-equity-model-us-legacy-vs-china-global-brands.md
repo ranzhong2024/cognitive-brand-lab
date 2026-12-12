@@ -1,6 +1,8 @@
 ---
 title: "Keller's CBBE Model Decoded: Coca-Cola & Stanley vs. Momcozy & Anker—Why 80% of Brands Earn Zero Premium"
 description: "Decode Keller's CBBE model, Revenue Premium, and 2026 AI citations across Coca-Cola, Stanley, Patagonia, Sonos, Momcozy, Anker & Shokz—plus a low-budget playbook and 14-day MVT."
+seoTitle: "Keller CBBE Model Explained: Why 80% of Brands Earn Zero"
+seoDescription: "Only ~20% of brands earn real Revenue Premium. Decode Keller's CBBE pyramid & CEPs across Coca-Cola, Stanley ($750M), Momcozy, and Anker—plus a 14-day test."
 module: "M1"
 moduleName: "Demand Radar"
 pubDate: 2026-12-01
@@ -34,6 +36,11 @@ faqs:
     answer: "U.S. icons compound cultural memory filters (McClure et al.'s 2004 fMRI proved Coca-Cola branding overrides blind taste), right-side imagery pivots (Stanley grew ~10x from ~$73M to ~$750M in four years), and costly signaling (Patagonia channels ~$100M/year to climate work). China challengers win via supply-chain speed, hidden-POP breakthroughs, and omnichannel reach—Anker hit RMB 30.514B in FY2025 with 29.78% offline retail, Shokz led global open-ear shipments 2023–2025 (Omdia), and Momcozy cracked U.S. FSA/HSA insurance while drawing a 15.9% Trustpilot 1-star warning on hardware QC."
   - question: "How can a lean cross-border brand without a million-dollar budget apply CBBE and run a 14-day MVT?"
     answer: "Audit Amazon Search Query Performance (SQP) for high-impression, low-click-share micro-CEPs, protect price anchors with Brand Tailored Promotions plus Basic/Premium A+ (up to 8%/20% benchmark sales lift), and publish one free sizing calculator alongside 10 test-data comparison guides and YouTube demos for AI search. Then run a 14-day MVT: poll 30–50 buyers on branded vs. unbranded willingness-to-pay, and split-test spec copy against CEP-plus-proof messaging in Amazon Manage Your Experiments for 10 days—scaling across channels only if conversion rises over 10%."
+relatedSlugs:
+  - "demand-radar-ceps-jtbd-mental-availability"
+  - "brand-differentiation-vs-distinctiveness-dba-science"
+  - "zero-to-one-brand-framework-architecture"
+  - "information-asymmetry-costly-signaling-us-brand-trust"
 ---
 
 ## Stop Mistaking a Brand Book for a Brand: Why Most Cross-Border Teams Are Just Pressurizing a Leaking Pipe
