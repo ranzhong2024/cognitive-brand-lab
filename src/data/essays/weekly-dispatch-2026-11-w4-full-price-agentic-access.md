@@ -1,6 +1,8 @@
 ---
 title: "黑五网一还在八折清仓？破解品牌出海“双门禁倒挂悖论”：全价纪律与 AI 代理结账（第 2 期）"
 description: "《品牌出海 AI 观察》第 2 期：剖析“对人放水打折、对 AI 封锁”双门禁倒挂悖论；拆解 Amer Sports 59.3% 毛利、Williams-Sonoma 全价纪律、Celsius 与小鹏汽车，实测 Stripe WebMCP、61.7% 幽灵引用与 Amazon 63% 曝光清洗。"
+seoTitle: "全价纪律与 Stripe WebMCP：破解出海双门禁悖论（第 2 期）"
+seoDescription: "黑五还在八折清仓却拿 WAF 封杀 AI 购物代理？拆解 Amer Sports 59.3% 毛利、Williams-Sonoma 全价纪律、Stripe WebMCP（省 42% Token）与 61.7% 幽灵引用真相。"
 module: "Dispatch"
 moduleName: "品牌出海 AI 观察"
 pubDate: 2026-11-23
@@ -43,6 +45,11 @@ faqs:
     answer: "Kevin Indig 汇总 52 项研究的元分析与 Semrush 3,981 次域名展示数据显示，61.7% 的 AI 引用只是顺手挂链却不提品牌名的“幽灵引用”，仅 13.2% 同时引用并点名，25.1% 仅点名未挂链；据元分析引用的 Profound 选择加入面板观测数据，品牌在 ChatGPT 中获得明确点名推荐后，随后 7 天内的品牌官网访问比例较历史基线高出 +2.07 个百分点（由约 4.33% 升至 6.4%），且 Kevin Indig 也理性提示其为观测相关性而非纯因果定论。结合 SparkToro（仅 6.9% 提示词带购买意图、87.9% 不提品牌）与 DEJAN（Google 搜索实时检索重塑 45% 的 Gemini 点名名单），品牌必须以具体场景实证与强劲 Google Search 排位进入点名短名单。"
   - question: "如何应对 Amazon Ads 可见曝光直降 63% 新规，并避免 Google Ads PMax Promo Mode 放大毛利失血？"
     answer: "2027 年 1 月 1 日起 Amazon Display Ads 切换至 count-on-render 可见渲染计费，报表曝光预计平均下降 63%（Google 亦于 2027 年 2 月 17 日跟进），运营必须淘汰虚荣总曝光指标、转向 vCTR 与真实增量审计，同时抢测 Twitch 北美桌面公测 Shoppable Ads 及 12 月自助 Skippable Ads。启用 Google Ads PMax 时，切忌让 Promo Mode 兜售低毛利折扣款加速放血，应将其严格限定在高毛利商品组合与可控周期内，上传至多 3 张 Visual Guidelines 参考图及 300 字符指令锁死品牌视觉，并对照 Google-Agent 技术指南打通官方代理抓取。"
+relatedSlugs:
+  - "weekly-dispatch-2026-11-w5-ai-pricing-conversion-margin"
+  - "weekly-dispatch-2026-12-w1-ai-orders-unit-economics"
+  - "weekly-dispatch-2026-11-w3-brand-ai-commerce"
+  - "strategic-value-pricing-pocket-margin-engineering"
 ---
 
 ## 一场方向焊反的旺季战役：从“双门禁倒挂悖论”说起
