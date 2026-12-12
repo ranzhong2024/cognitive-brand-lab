@@ -1,6 +1,8 @@
 ---
 title: "Why Brands Spend More on Ads Yet Make Less Money: The 5 Gears Behind Real Growth"
 description: "Your ad dashboard is green, yet year-end cash is shrinking. Using 2026 earnings from Nike, Costco, Amazon, and Starbucks, here are the 5 gears of real brand growth."
+seoTitle: "Why Rising Ad Spend Shrinks Cash: 5 Gears of Brand Growth"
+seoDescription: "Green ad dashboards yet shrinking cash? Using 2026 Nike, On Running, Costco, Starbucks & Amazon filings, unpack the 5 gears driving real brand profit."
 module: "Growth"
 moduleName: "Marketing & Growth"
 pubDate: 2026-11-24
@@ -25,6 +27,11 @@ faqs:
     answer: "Fix operations first. Advertising can convince a shopper to try you once, but slow shipping, stockouts, damaged packaging, or poor store service decide whether they come back. Pouring more ad spend into a broken customer experience only pays to accelerate bad reviews."
   - question: "What happens when a marketing leader's bonus is tied strictly to monthly ROAS?"
     answer: "Rational operators shift budget toward branded search terms and loyal repeat buyers because those clicks produce the easiest short-term numbers. Meanwhile, new-customer education, product storytelling, and experience upgrades get starved, hollowing out the brand over time."
+relatedSlugs:
+  - "positioning-channels-brand-extension-nike-on-lego"
+  - "customer-value-tiered-pricing-costco-duolingo-apple"
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
+  - "zero-to-one-brand-framework-architecture"
 ---
 
 ## Your Ad Dashboard Is Green—So Why Is the Bank Account Empty?
@@ -189,3 +196,10 @@ You do not need to tear up your strategy tonight or overhaul every channel befor
 Answer those five questions honestly, and you are already ahead of nine out of ten competitors still fighting over ad copy tweaks and pennies on bid caps.
 
 Next up, we open the first gear and dive into one of the most consequential debates in American retail: **should a growing brand push aggressively for wider reach, or exercise restraint to protect its pricing power?**
+
+---
+
+## Series Roadmap & Primary Sources
+
+- **Read the Complete 6-Part Marketing & Growth Series**: Part 2 [Channel Restraint & Brand Extension: Nike, On Running & LEGO](/en/essays/positioning-channels-brand-extension-nike-on-lego/) -> Part 3 [Customer Stratification & Tiered Pricing: Costco, Duolingo & Apple](/en/essays/customer-value-tiered-pricing-costco-duolingo-apple/) -> Part 4 [The ROAS Illusion & $71B Retail Media](/en/essays/roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy/) -> Part 5 [Back-End Experience, Inventory & Cash Flow](/en/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/) -> Part 6 [Team Roles, Incentive Traps & AI Boundaries](/en/essays/team-incentives-ai-boundaries-sharkninja-starbucks/).
+- **Foundational Engineering & Data Sources**: Pair this overview with the [Zero-to-One Brand Architecture Blueprint](/en/essays/zero-to-one-brand-framework-architecture/), [SEC EDGAR Public Filings](https://www.sec.gov/edgar/searchedgar/companysearch), [Marn & Rosiello Pricing Leverage (HBR)](https://hbr.org/1992/09/managing-price-gaining-profit), and [Bain Retention Economics (HBR)](https://hbr.org/2003/12/the-one-number-you-need-to-grow).
