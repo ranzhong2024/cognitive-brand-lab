@@ -1,6 +1,8 @@
 ---
 title: "Stop Treating Every Customer the Same: How Costco, Duolingo, and Apple Price for Real Profit"
 description: "Costco's top tier drives 75.2% of sales, Duolingo hits 72.9% gross margin with 91%+ free users, and Apple Services earn 40.2% of gross profit—here is their 2026 playbook."
+seoTitle: "Costco, Duolingo & Apple Pricing: Tiered Profit Playbook"
+seoDescription: "Costco's Executive tier drives 75.2% of sales, Duolingo hits 72.9% GM with 91%+ free users & Apple Services earn 40.2% of profit—their 2026 pricing playbook."
 module: "Growth"
 moduleName: "Marketing & Growth"
 pubDate: 2026-11-25T12:00:00Z
@@ -25,6 +27,11 @@ faqs:
     answer: "Its 153.1 million monthly users maintain a 42.4% DAU/MAU ratio and ~84% active-learner retention, creating organic word-of-mouth that powers $78.7 million in Q3 2026 Adjusted EBITDA (25.5% margin). After open-weight models cut AI video-practice costs by over 96% to under $0.01, folding unlimited practice into Super expanded usage roughly 10x."
   - question: "Why does Apple refuse to discount flagship iPhones officially, and how does it still win budget-conscious buyers?"
     answer: "Apple captures heavy users through clean storage-tier jumps—the September 2026 iPhone 18 Pro runs from $1,199 (256GB) to $2,399 (2TB)—while lowering entry friction via older models, trade-ins, carrier subsidies, and 0% installments. Once inside its 2.5B+ device ecosystem, Services at a 76.2% margin supply 40.2% of total gross profit."
+relatedSlugs:
+  - "strategic-value-pricing-pocket-margin-engineering"
+  - "compounding-retention-causal-incrementality-lab"
+  - "positioning-channels-brand-extension-nike-on-lego"
+  - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
 ---
 
 ## You Paid to Get Them in the Door—So Why Is Treating Everyone Equally Draining Your Profit?
@@ -163,3 +170,10 @@ For the next 14 days, take down the "20% Off Sitewide" and "Flash Price Drop" ba
 At next week's performance review, stop pounding the table over first-order margin alone. Put every acquisition channel on one sheet and add three mandatory columns right next to order-one stats: **cumulative repeat revenue per customer group at Day 90, Day 180, and Day 365**, plus net profit after ad spend and fulfillment. Once that sheet sits flat on the table, the mirage disappears—you see immediately which loud, busy channels bleed cash over a year, and which channels look expensive on day one yet quietly keep sending you Executive-grade regulars month after month.
 
 Once you separate your true regulars from bargain browsers and lock down disciplined pricing, an even sneakier trap usually hits next: ad spend climbs, conversion dashboards glow bright green, yet your month-end bank balance hasn't moved an inch. In the next essay, we pull the curtain back on the most expensive mirage in digital marketing: **why your ad-platform ROAS can double—while zero extra cash lands in your bank account.**
+
+---
+
+## Primary Sources & Connected Reading
+
+- **Filings & Pricing Literature**: [SEC EDGAR Public Filings (Costco / Duolingo / Apple)](https://www.sec.gov/edgar/searchedgar/companysearch), [Harvard Business Review: *Managing Price, Gaining Profit*](https://hbr.org/1992/09/managing-price-gaining-profit), and [Fader & Hardie (2005) *Marketing Science* BG/NBD Model](https://doi.org/10.1287/mksc.1040.0098).
+- **Connected Essays**: [Part 2: Nike vs. On Running Channel Strategy](/en/essays/positioning-channels-brand-extension-nike-on-lego/), [M3 Price Waterfall & Good-Better-Best Tiers](/en/essays/strategic-value-pricing-pocket-margin-engineering/), [Part 4: Exposing the ROAS Illusion](/en/essays/roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy/), and [M6 GeoLift Causal Retention](/en/essays/compounding-retention-causal-incrementality-lab/).
