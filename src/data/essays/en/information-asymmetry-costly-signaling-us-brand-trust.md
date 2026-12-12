@@ -1,6 +1,8 @@
 ---
 title: "Cheap Talk Carries Zero Tax—So U.S. Buyers Don't Buy It: Costly Signaling & Trust Collateral Across YETI, Patagonia, and Anker"
 description: "AI turned polished copy into cheap talk. Decode Akerlof, Spence & 2026 CPSC/FTC rules across YETI (0.40% warranty reserve), Patagonia & Anker—plus a 14-day MVT."
+seoTitle: "Costly Signaling in DTC: YETI & Anker Trust Collateral"
+seoDescription: "AI turned polished copy into cheap talk. Decode Akerlof, Spence & 2026 CPSC/FTC rules across YETI (0.40% warranty reserve), Patagonia & Anker—plus a 14-day MVT."
 module: "M2"
 moduleName: "Unfakeable Trust"
 pubDate: 2026-12-08
@@ -34,6 +36,11 @@ faqs:
     answer: "Anker's FY2025 report shows RMB 2.893B R&D and RMB 9.087B offline sales supporting a 45.60% overseas gross margin—yet offline gross margin (34.26%) sits 15.39 percentage points below online (49.65%). Across mid-market brands, five bottlenecks recur: rushed 6-month cycles triggering CPSC recalls, replace-not-repair bleeding 54% of retail price per claim, shell-company 'lifetime warranties' violating Magnuson-Moss rules, hiding UL/ETL file numbers below the fold, and mispricing big-box retail margin haircuts."
   - question: "Does full U.S. NRTL compliance and a 5-year warranty pay off for a 5M–15M USD brand, and how do you run a 14-day MVT?"
     answer: "On a 200 USD hardware SKU, amortizing UL/ETL, performance testing, quarterly factory audits, and 2M–5M USD commercial liability insurance over three years costs just 2.58–3.75 USD per unit (0.89%–1.87% of revenue at 5M–50M USD scale). Once historical annualized failure sits under 3%, run a 14-day 50/50 split test placing verifiable UL/ETL file numbers, a U.S.-entity Magnuson-Moss limited warranty, and domestic service-hub badges within 100 pixels of Add to Cart."
+relatedSlugs:
+  - "brand-differentiation-vs-distinctiveness-dba-science"
+  - "brave-brand-framework-modern-cases"
+  - "behavioral-economics-choice-architecture-modern-cases"
+  - "zero-to-one-brand-framework-architecture"
 ---
 
 ## Why a Six-Figure DTC Storefront Still Leaves You Stuck at White-Label Commodity Prices
@@ -323,3 +330,10 @@ Keep one plain commercial truth taped above your desk: **in an era where AI can 
    - Patagonia Works (Nov 2025). *Work in Progress Report (FY2025)* (174,799 global repairs, Worn Wear USD 13M revenue).
    - Anker Innovations Technology Co., Ltd. (SZSE: 300866). *2025 Annual Report*, *2026 Semi-Annual Report*, and *Q3 2026 Report*.
    - Hyundai Motor America Brand History Archives & J.D. Power Initial Quality Study (IQS) historical archives (1998–2005); *Warranty Week* (2026) *23rd Annual Product Warranty Report*.
+
+---
+
+## Primary Citations & Related BrandOS™ Reading
+
+- **Economic Theory & U.S. Regulation**: [George Akerlof (1970) *The Market for Lemons*](https://doi.org/10.2307/1879431), [Michael Spence (1973) *Job Market Signaling*](https://academic.oup.com/qje/article-abstract/87/3/355/1885035), [U.S. FTC Consumer Reviews Rule 16 CFR Part 465](https://www.ecfr.gov/current/title-16/part-465), [Patagonia Ownership Structure](https://www.patagonia.com/ownership/), and [SEC EDGAR Company Filings](https://www.sec.gov/edgar/searchedgar/companysearch).
+- **Connected BrandOS™ Playbooks**: [Distinctive Brand Assets & 94% Pricing Power](/en/essays/brand-differentiation-vs-distinctiveness-dba-science/), [B.R.A.V.E. Framework Stress Test](/en/essays/brave-brand-framework-modern-cases/), [M5 Behavioral Choice Architecture](/en/essays/behavioral-economics-choice-architecture-modern-cases/), and [Zero-to-One Brand Architecture](/en/essays/zero-to-one-brand-framework-architecture/).
