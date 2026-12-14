@@ -14,6 +14,8 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   image?: string;
   type?: 'website' | 'article';
   publishDate?: string;
@@ -30,12 +32,17 @@ const {
   description = lang === 'en'
     ? 'Ad spend resets to zero every day; mental equity compounds year after year. A scientific brand operating system designed to build high-margin global DTC brands from zero to one.'
     : '广告费是每天归零的消耗，而品牌心智是年年复利的资产。专为中国出海企业打造的、从 0 到 1 科学构建全球高溢价品牌的工程化操作系统。',
+  ogTitle,
+  ogDescription,
   image = '/images/brandos-flywheel.jpg',
   type = 'website',
   publishDate,
   currentPath = Astro.url.pathname,
   customSchema,
 } = Astro.props;
+
+const resolvedOgTitle = ogTitle || title;
+const resolvedOgDescription = ogDescription || description;
 
 const isEn = lang === 'en';
 const siteBase = (Astro.site || 'https://ranbrandos.com').toString();
@@ -73,8 +80,8 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedOgTitle} />
+    <meta property="og:description" content={resolvedOgDescription} />
     <meta property="og:image" content={image} />
     <meta property="og:site_name" content={isEn ? 'BrandOS Lab™' : '品牌科学实验室™ / BRANDOS LAB™'} />
     <meta property="og:locale" content={isEn ? 'en_US' : 'zh_CN'} />
@@ -84,8 +91,8 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
+    <meta property="twitter:title" content={resolvedOgTitle} />
+    <meta property="twitter:description" content={resolvedOgDescription} />
     <meta property="twitter:image" content={image} />
 
     <!-- AEO / Semantic Knowledge Graph Injection -->

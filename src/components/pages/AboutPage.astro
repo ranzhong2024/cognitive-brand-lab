@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getModules } from '../../data/modules';
 import { getLocalizedPath, type Lang } from '../../utils/i18n';
 
 interface Props {
@@ -9,85 +10,650 @@ interface Props {
 const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 
-const aboutUrl = `https://ranbrandos.com${getLocalizedPath('/about', lang)}`;
-const homeUrl = `https://ranbrandos.com${getLocalizedPath('/', lang)}`;
 const siteUrl = 'https://ranbrandos.com';
+const aboutUrl = `${siteUrl}${getLocalizedPath('/about', lang)}`;
+const homeUrl = `${siteUrl}${getLocalizedPath('/', lang)}`;
+const essaysIndexHref = getLocalizedPath('/essays', lang);
+const modules = getModules(lang);
+
 const pageTitle = isEn
-  ? 'About Ran Zhong & BrandOS Lab™ | CBAP DTC Brand Architect'
-  : '关于钟然 (Ran) 与品牌科学实验室™ | CBAP 品牌架构师';
+  ? 'Ran Zhong | BrandOS™ Architect & US Omnichannel Strategist'
+  : '关于钟然 (Ran) 与 BrandOS：美国全渠道品牌增长研究';
+
 const pageDescription = isEn
-  ? 'Meet Ran Zhong (CBAP), founder of BrandOS Lab™: 10+ years scaling global DTC brands via behavioral economics, value pricing, and Rubin causal inference.'
-  : '关于品牌科学实验室™与发起人钟然 (Ran)：10 余年出海一线操盘，融合 CBAP 商业分析、行为经济学与因果推断，构建全球高溢价 DTC 品牌操作系统。';
+  ? "M.S. in Digital Marketing & Media, CBAP & NPDP. 12 years across US–China commerce and Amazon, Home Depot & Lowe's growth; founder of BrandOS Lab™."
+  : "钟然 (Ran Zhong)，BrandOS Lab 发起人，12 年中美跨境与美国全渠道实践（Amazon/Home Depot/Lowe's），融合 CBAP、NPDP 与因果归因。";
+
+const ogTitle = isEn
+  ? 'From Export Supply Chains to U.S. Retail Shelves: Ran Zhong & BrandOS Lab™'
+  : '从中国制造出海到美国全渠道：钟然与 BrandOS 的十二年商业实践';
+
+const ogDescription = isEn
+  ? "How 12 years across Chinese export manufacturing and U.S. omnichannel marketing (Amazon, Home Depot, Lowe's) evolved into BrandOS™—an evidence-based brand growth system."
+  : '一位持续学习的跨学科商业实践者，如何将品牌战略、消费者研究、零售利润分析、因果测量与 AI 工作流连接成一套可验证的品牌增长体系。';
+
+const gaParams = (obj: Record<string, unknown>) => JSON.stringify(obj);
+
+const proofMetrics = isEn
+  ? [
+      {
+        label: 'US–China Commerce',
+        value: '12 Years Execution',
+        detail: 'From export B2B & Amazon cross-border scale to U.S. retail growth',
+        accent: 'text-cyan-400',
+      },
+      {
+        label: 'Academic Foundation',
+        value: 'M.S. Digital Marketing',
+        detail: 'North American M.S. in Digital Marketing & Media + Dual B.S.',
+        accent: 'text-indigo-400',
+      },
+      {
+        label: 'U.S. Omnichannel',
+        value: 'Amazon · THD · Lowe’s',
+        detail: 'Retail media, shelf positioning, and P&L-grounded execution',
+        accent: 'text-emerald-400',
+      },
+      {
+        label: 'Interdisciplinary Stack',
+        value: 'Strategy × Data × AI',
+        detail: 'CBAP & NPDP rigor, causal holdouts, and practical AI workflows',
+        accent: 'text-amber-400',
+      },
+    ]
+  : [
+      {
+        label: 'US–China Commerce',
+        value: '12 年中美市场经验',
+        detail: '横跨中国 B2B 外贸、亚马逊出海与美国本土品牌全渠道增长',
+        accent: 'text-cyan-400',
+      },
+      {
+        label: 'Academic Foundation',
+        value: '北美数字营销与媒体硕士',
+        detail: '叠加计算机网络与国际经济贸易双学士复合底座',
+        accent: 'text-indigo-400',
+      },
+      {
+        label: 'U.S. Omnichannel',
+        value: 'Amazon · Home Depot · Lowe’s',
+        detail: '深耕美国主流零售货架、零售媒体与全渠道增长分析',
+        accent: 'text-emerald-400',
+      },
+      {
+        label: 'Interdisciplinary Stack',
+        value: '品牌战略 × 数据分析 × AI',
+        detail: 'CBAP / NPDP 商业与产品体系 × 因果增量测量 × AI 工作流',
+        accent: 'text-amber-400',
+      },
+    ];
+
+interface StoryChapter {
+  num: string;
+  period: string;
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  insightMyth: string;
+  insightTruth: string;
+  links?: { label: string; slug: string; competency: string }[];
+}
+
+const storyChapters: StoryChapter[] = isEn
+  ? [
+      {
+        num: '01',
+        period: '2014–2022 · From China to the World',
+        eyebrow: 'SUPPLY CHAINS, AMAZON & THE VALUE-CAPTURE QUESTION',
+        title: 'From Manufacturing Exports to Questioning Where Brand Equity Lives',
+        paragraphs: [
+          'After graduating with a Dual B.S. in Computer Networking and International Economics & Trade in 2014, I began in B2B export trade before shifting to Amazon cross-border e-commerce in 2016. Over the next six years, I worked end-to-end across market research, product development, supply-chain coordination, paid search, and marketplace operations—helping push multiple products to category Best Seller ranks.',
+          'Standing on the supply side taught me how to move physical units globally, yet exposed a recurring tension: from factory FOB quotes to American retail shelf prices, a product crosses freight, wholesale distribution, media, and consumer perception. Why could two functionally similar products command radically different prices—and when a SKU hit Best Seller, was the company compounding durable brand equity or merely renting platform rank?',
+        ],
+        insightMyth: 'Having a better-spec product at a 20% lower price naturally secures overseas shelf share.',
+        insightTruth: 'Execution tactics help sell inventory, but pricing power depends on buyer memory structures and verifiable trust signals—not factory cost alone.',
+      },
+      {
+        num: '02',
+        period: '2023 · Learning Beyond Marketing',
+        eyebrow: 'SYSTEMS THINKING ACROSS PRODUCT, ANALYSIS & DATA',
+        title: 'Work Exposed the Questions; Cross-Disciplinary Rigor Exposed the Causes',
+        paragraphs: [
+          'In 2023, my scope expanded from marketplace execution to B2B brand websites, GA4, Google Tag Manager, and market research—tracing how buyers actually discover a company, evaluate value, and build enough confidence to transact.',
+          'At the same time, I deliberately expanded outside pure marketing by earning my NPDP (New Product Development Professional) and CBAP (Certified Business Analysis Professional) credentials alongside Google Digital Marketing, Data Analytics, and AI training. Real commercial bottlenecks rarely arrive neatly sorted by department: low ad CVR often masks undifferentiated product design, while top-line stalls frequently trace back to inventory and working-capital constraints.',
+        ],
+        insightMyth: 'Marketing underperformance is fixed inside ad accounts and landing-page copy alone.',
+        insightTruth: 'Diagnosing growth requires tracing upstream product-market fit (NPDP), structural root causes (CBAP), and unit-level cash constraints together.',
+      },
+      {
+        num: '03',
+        period: '2024–2025 · New York, United States',
+        eyebrow: 'LIVING INSIDE U.S. BUYER CONTEXT',
+        title: 'From Reading U.S. Consumer Spreadsheets to Living Inside U.S. Retail Context',
+        paragraphs: [
+          'In early 2024, I moved to New York to pursue an M.S. in Digital Marketing & Media in North America. Returning to graduate study after nearly a decade of hands-on commerce meant bringing real operational questions into every seminar—while pressure-testing old habits against marketing science.',
+          'During that period, I joined the American Marketing Association (AMA) New York Chapter and interned with a New York-based service enterprise, applying analytics and acquisition strategy inside a domestic American business. Equally instructive was daily life in the U.S.: walking retail aisles, watching how local brands frame guarantees, and experiencing how cultural norms shape value perception. Localization is never mere translation; it is understanding when need arises, how buyers judge risk, and why trust closes the gap.',
+        ],
+        insightMyth: 'Amazon review mining and search-volume sheets capture how American consumers actually decide.',
+        insightTruth: 'Context shapes perceived value—living inside the physical aisles, service expectations, and trust norms of U.S. shoppers reveals frictions data dashboards hide.',
+      },
+      {
+        num: '04',
+        period: '2025–2026 · Washington State, United States',
+        eyebrow: 'OMNICHANNEL SCALE, AI WORKFLOWS & CAUSAL DOUBT',
+        title: 'Competing in Mature U.S. Retail—and Interlocking Brand Strategy With Causal AI',
+        paragraphs: [
+          'After completing my graduate degree in 2025, I relocated to Washington State to lead omnichannel digital marketing and growth analytics for a U.S. home-improvement and building-materials brand across Amazon, Home Depot, and Lowe’s. Facing established incumbents, the central question shifted from traffic tactics to consumer choice: why should a shopper switch away from brands they already know and trust?',
+          'By researching Category Entry Points (CEPs) and Brand Perceptual Mapping, I anchored brand positioning, value messaging, and retail content around underserved buying occasions—helping lift conversion and grow share across competitive retail channels. In parallel, I built custom AI Agent workflows linking market research, consumer VoC synthesis, competitive intelligence, ad diagnostics, and profitability modeling, nearly doubling ROAS on select retail media lines. Yet higher platform ROAS sparked an even harder question: if reported ROAS climbs without true incremental profit, what did we actually optimize? That inquiry drove my 2026 Amazon Sponsored Ads Advanced and Amazon Marketing Cloud (AMC) certifications and deeper work in causal incrementality.',
+        ],
+        insightMyth: 'Higher platform ROAS and isolated AI content tools automatically translate into net business profit.',
+        insightTruth: 'Only when positioning (CEPs), workflow-embedded AI diagnostics, and counterfactual incrementality connect can omnichannel marketing create real bottom-line cash.',
+        links: [
+          {
+            label: 'From Consumer Insights to CEP Positioning →',
+            slug: 'demand-radar-ceps-jtbd-mental-availability',
+            competency: 'M1_CEPs_Insight',
+          },
+          {
+            label: 'Why Doubled Ad ROAS Can Leave Bank Cash Flat →',
+            slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy',
+            competency: 'Causal_Incrementality',
+          },
+        ],
+      },
+    ]
+  : [
+      {
+        num: '01',
+        period: '2014–2022 · From China to the World',
+        eyebrow: '从中国制造，到美国消费',
+        title: '站在全球货架两端之后，我开始追问“价值究竟在哪里被获取”',
+        paragraphs: [
+          '2014 年取得计算机网络与国际经济贸易双学士后，我从阿里巴巴国际站的 B2B 外贸业务入行；2016 年转向亚马逊跨境电商，用六年时间深入参与市场调研、产品开发、供应链协调、广告投放与运营，也曾将多个产品推进至品类畅销榜前列。',
+          '那段经历让我完整走通了“把一件中国产品卖到海外”的链条，却也留下了越来越深的疑问：从工厂出厂报价到美国零售货架上的最终价格，一件商品跨越了运输、分销、营销与消费者认知。为什么不少硬件工程过硬的品牌依然难逃低价竞争，而有些对手面对相似功能却能获得更高溢价？当产品冲上 Best Seller 时，企业沉淀下来的究竟是销量排名，还是属于自己的品牌资产？',
+        ],
+        insightMyth: '只要产品性能更好、价格比海外竞品低一截，市场就会自然奖励“性价比”。',
+        insightTruth: '会卖货不等于拥有定价权。跨洋信息不对称下，真正拉开利润鸿沟的是买家心智中的“想起权”与不可伪造的信任抵押。',
+      },
+      {
+        num: '02',
+        period: '2023 · Learning Beyond Marketing',
+        eyebrow: '工作让我发现问题，学习让我理解问题',
+        title: '现实商业问题从不按学科分类出现，只懂投放解决不了系统断点',
+        paragraphs: [
+          '2023 年，我的工作从第三方电商平台拓展到 B2B 企业官网与数字营销。通过 GA4、Google Tag Manager 与系统市场调研，我第一次完整追踪客户如何发现一家企业、理解产品价值并逐步建立合作信任。',
+          '也是在这一年，我主动把学习版图跳出单一营销，先后取得 NPDP 产品开发与 CBAP 国际商业分析认证，并系统修习 Google 数字营销、数据分析与 AI 课程。产品开发让我看清增长起点早在广告之前就已写定；商业分析训练我从表象中拆解真实瓶颈：转化率低可能源于产品缺乏差异化，增长失速背后往往卡着库存与现金流约束。',
+        ],
+        insightMyth: '广告转化不理想，主要靠调整素材文案、换着陆页设计或加码投放预算来解决。',
+        insightTruth: '带着实际业务痛点跨学科补课，再把产品（NPDP）、商业分析（CBAP）与数据逻辑带回现场，才能看清孤立指标背后的真因。',
+      },
+      {
+        num: '03',
+        period: '2024–2025 · New York, United States',
+        eyebrow: '从研究美国市场，到生活在美国市场',
+        title: '从亚马逊后台的数据表格，走进美国消费者的真实货架与生活场景',
+        paragraphs: [
+          '2024 年 1 月，我来到纽约攻读北美数字营销与媒体硕士。在积累多年一线经验后重新走进课堂，每一堂课都能带着真实商业问题与理论对话，也让我有机会重新审视过去习以为常的操作惯性。',
+          '在纽约期间，我加入美国营销协会（AMA）纽约分会参与全年专业交流，并在一家纽约本土服务企业实习，将数字营销与数据分析应用于美国本地服务业增长。比课堂与办公室更深刻的，是生活在其中的观察：走进商超货架、看本土品牌广告、体会不同人群如何判断性价比与信任承诺。对中国出海企业而言，本地化远不止语言翻译——它意味着理解需求在什么情境被触发，以及信任如何最终成交。',
+        ],
+        insightMyth: '只要读懂亚马逊搜索词报告与评论情绪数据，就已经足够理解美国市场。',
+        insightTruth: '把产品卖到美国与真正理解美国消费者，是两个维度的能力；场景与文化语境决定了同一卖点截然不同的信任转化效率。',
+      },
+      {
+        num: '04',
+        period: '2025–2026 · Washington State, United States',
+        eyebrow: '在巨头林立的市场中，寻找自己的位置',
+        title: '在 Amazon、Home Depot 与 Lowe’s 之间，用系统定位与因果 AI 验证增长',
+        paragraphs: [
+          '2025 年完成硕士学业后，我来到美国华盛顿州，在一家美国本土家居建材企业主导覆盖 Amazon、Home Depot 与 Lowe’s 等主流零售渠道的全渠道数字营销与商业增长分析。在成熟品牌林立的赛道里，我从消费者需求重新切入，结合品类进入点（CEPs）与品牌感知地图（Perceptual Mapping）寻找差异化心智空间，将研究洞察直接落地为品牌主张、产品内容与跨渠道策略，推动转化与份额持续改善。',
+          '同时，我搭建了自己的 AI Agent 决策工作流，把市场研究、消费者洞察、竞品分析、广告诊断与盈利核算串成连续反馈系统，助力部分零售媒体渠道的广告回报率（ROAS）提升至接近原来的两倍。但 ROAS 翻倍并非终点：如果后台汇报越来越高，却没有创造相应的新增销售与净利润，我们到底优化了什么？这一追问驱使我在 2026 年进一步拿下 Amazon Sponsored Ads Advanced 与 Amazon Marketing Cloud (AMC) 认证，深入归因与因果增量研究。',
+        ],
+        insightMyth: '渠道后台 ROAS 翻倍、团队用上 AI 工具，就等同于品牌获得了健康的增量增长。',
+        insightTruth: '把消费者场景洞察、工作流级 AI 诊断与真实因果增量测试放进同一套零售损益表里验证，才不会陷入虚假指标陷阱。',
+        links: [
+          {
+            label: '延伸阅读：从消费者洞察到 CEP 定位 →',
+            slug: 'demand-radar-ceps-jtbd-mental-availability',
+            competency: 'M1_CEPs_Insight',
+          },
+          {
+            label: '延伸阅读：为什么 ROAS 翻倍账上却没多一分钱？→',
+            slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy',
+            competency: 'Causal_Incrementality',
+          },
+        ],
+      },
+    ];
+
+const moduleColors: Record<string, { border: string; badge: string; accent: string }> = {
+  M1: { border: 'hover:border-cyan-500/60', badge: 'text-cyan-400 bg-cyan-950/60 border-cyan-800/60', accent: 'text-cyan-400' },
+  M2: { border: 'hover:border-indigo-500/60', badge: 'text-indigo-400 bg-indigo-950/60 border-indigo-800/60', accent: 'text-indigo-400' },
+  M3: { border: 'hover:border-emerald-500/60', badge: 'text-emerald-400 bg-emerald-950/60 border-emerald-800/60', accent: 'text-emerald-400' },
+  M4: { border: 'hover:border-amber-500/60', badge: 'text-amber-400 bg-amber-950/60 border-amber-800/60', accent: 'text-amber-400' },
+  M5: { border: 'hover:border-rose-500/60', badge: 'text-rose-400 bg-rose-950/60 border-rose-800/60', accent: 'text-rose-400' },
+  M6: { border: 'hover:border-purple-500/60', badge: 'text-purple-400 bg-purple-950/60 border-purple-800/60', accent: 'text-purple-400' },
+};
+
+const moduleShortTitle: Record<string, { zh: string; en: string; focusZh: string; focusEn: string }> = {
+  M1: {
+    zh: 'M1 勘测心智',
+    en: 'M1 Demand Radar',
+    focusZh: 'CEPs 购买情境 × JTBD 转换四力 × 零点击 AI 检索心智占位',
+    focusEn: 'CEPs × JTBD Four Switching Forces × Zero-Click AI Search Recall',
+  },
+  M2: {
+    zh: 'M2 信任质押',
+    en: 'M2 Unfakeable Trust',
+    focusZh: 'Spence 昂贵信号 × 权威检测与质保 × DBA 2 秒识别资产',
+    focusEn: 'Spence Costly Signaling × Verified Proof × 2-Second DBA Codes',
+  },
+  M3: {
+    zh: 'M3 价值定价',
+    en: 'M3 Strategic Value Pricing',
+    focusZh: '价格瀑布漏损审计 × GBB 阶梯矩阵 × 全渠道交易成本核算',
+    focusEn: 'Price Waterfall Audits × GBB Ladders × Omnichannel Margin Economics',
+  },
+  M4: {
+    zh: 'M4 算法共振',
+    en: 'M4 Algorithmic Resonance',
+    focusZh: 'Broad 1-CBO 素材探针 × 创作者白标授权 × POAS 毛利闸门',
+    focusEn: 'Broad 1-CBO Creative Probes × Creator Whitelisting × POAS Gates',
+  },
+  M5: {
+    zh: 'M5 极速转化',
+    en: 'M5 Rapid Conversion',
+    focusZh: 'MECLABS 清晰度 × 100px 近地证据链 × 亚秒级与 AEO 结构化基建',
+    focusEn: 'MECLABS Clarity × 100px Near-CTA Proof × Sub-Second & AEO Markup',
+  },
+  M6: {
+    zh: 'M6 复利留存',
+    en: 'M6 Compounding Retention',
+    focusZh: 'Rubin GeoLift 因果停投实验 × BG/NBD 存活模型 × 自适应留存流',
+    focusEn: 'Rubin GeoLift Holdouts × Wharton BG/NBD × Adaptive Lifecycle Flows',
+  },
+};
+
+const featuredPortfolio = isEn
+  ? [
+      {
+        pillar: '01 · STRATEGIC BRAND ARCHITECTURE',
+        module: 'BrandOS',
+        readTime: '20 min read',
+        slug: 'zero-to-one-brand-framework-architecture',
+        title: 'The Science of Zero-to-One Brand Architecture: Why a Pretty Logo Is Not a Brand',
+        summary: 'Synthesizes Keller CBBE, Ehrenberg-Bass Mental/Physical Availability, and Spence Costly Signaling into a five-layer architecture explaining why surface rebrands rarely protect margin.',
+        provesForBrands: 'Translating fragmented tactics into a 0-to-1 brand equity blueprint before spending on redesigns.',
+        provesForTeams: 'Systems-level strategic synthesis connecting consumer memory, positioning, and long-term CAC efficiency.',
+        badgeColor: 'text-sky-300 bg-sky-950/60 border-sky-500/40',
+      },
+      {
+        pillar: '02 · MARKET RESEARCH & INSIGHT',
+        module: 'M1',
+        readTime: '16 min read',
+        slug: 'demand-radar-ceps-jtbd-mental-availability',
+        title: 'Stop Betting Brands on Demographics: Using CEPs & JTBD to Win Mental Availability',
+        summary: 'Pairs Jenni Romaniuk’s 4 CEP diagnostics, Christensen & Moesta’s JTBD Four Forces, and 58.5% zero-click AEO reality across Humane AI Pin, Allbirds, Stanley vs. Owala, and EcoFlow.',
+        provesForBrands: 'Pinpointing uncontested buying triggers via 1–3 star VoC clustering and a zero-ad-spend 14-day MVT.',
+        provesForTeams: 'Turning qualitative buyer research and market intelligence into concrete positioning and messaging strategy.',
+        badgeColor: 'text-cyan-400 bg-cyan-950/60 border-cyan-800/60',
+      },
+      {
+        pillar: '03 · PRICING & MARGIN MODELING',
+        module: 'M3',
+        readTime: '15 min read',
+        slug: 'strategic-value-pricing-pocket-margin-engineering',
+        title: 'Stop Buying Fake Volume With Discounts: Price Waterfall & Good-Better-Best Margin Defense',
+        summary: 'Operationalizes Marn & Rosiello’s 11.1% pricing profit lever, Simon-Kucher realization benchmarks, and 2025–2026 tariff shocks across YETI, Apple, and WHOOP tier architectures.',
+        provesForBrands: 'Identifying hidden promo, freight, and commission leaks inside pocket margin before cutting prices.',
+        provesForTeams: 'Commercial pricing literacy, willingness-to-pay architecture, and unit-margin discipline.',
+        badgeColor: 'text-emerald-400 bg-emerald-950/60 border-emerald-800/60',
+      },
+      {
+        pillar: '04 · OMNICHANNEL RETAIL P&L',
+        module: 'M3',
+        readTime: '16 min read',
+        slug: 'amazon-dtc-big-box-transaction-cost-economics',
+        title: 'Amazon, DTC & U.S. Big-Box Retail Under Transaction Cost Economics',
+        summary: 'Models a $100 MSRP / $24 COGS waterfall across Amazon FBA, Shopify DTC, and Big-Box 1P wholesale—covering 82.1% offline retail share, 5–7 month cash holes, and Walmart OTIF guardrails.',
+        provesForBrands: 'Sequencing marketplace, DTC, and U.S. brick-and-mortar entry without triggering cash-flow crunches.',
+        provesForTeams: 'Hands-on mastery of U.S. omnichannel unit economics, retail deductions, channel conflict, and working capital.',
+        badgeColor: 'text-emerald-400 bg-emerald-950/60 border-emerald-800/60',
+      },
+      {
+        pillar: '05 · CAUSAL ANALYTICS & RETAIL MEDIA',
+        module: 'Growth',
+        readTime: '13 min read',
+        slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy',
+        title: 'Your Ad ROAS Doubled, Yet Bank Cash Stayed Flat: The Retail Media Illusion',
+        summary: 'Contrasts eBay (99.5% organic brand-search fallback), Uber, and Airbnb ad-pause experiments against $71B U.S. retail media filings at Amazon, Walmart Connect, and Best Buy.',
+        provesForBrands: 'Auditing whether paid search and retail media generate incremental orders or subsidize organic repeat demand.',
+        provesForTeams: 'Rigorous attribution skepticism, holdout experiment design, and net-profit accountability over vanity ROAS.',
+        badgeColor: 'text-orange-300 bg-orange-950/60 border-orange-500/40',
+      },
+      {
+        pillar: '06 · ORG DESIGN, KPIS & AI BOUNDARIES',
+        module: 'Growth',
+        readTime: '14 min read',
+        slug: 'team-incentives-ai-boundaries-sharkninja-starbucks',
+        title: 'Why an All-in-One Marketing Director Breaks Your Brand: Team Roles, Incentives & AI Boundaries',
+        summary: 'Dissects SharkNinja, Starbucks, Wells Fargo, and Klarna alongside McKinsey/BCG data (88% AI adoption vs. ~6% bottom-line P&L impact) to define where workflow AI works and where KPIs fail.',
+        provesForBrands: 'Avoiding generalist hiring traps and isolated AI pilots by aligning roles and cross-functional incentives.',
+        provesForTeams: 'Mature cross-functional judgment, incentive governance, and sober, P&L-linked AI workflow implementation.',
+        badgeColor: 'text-orange-300 bg-orange-950/60 border-orange-500/40',
+      },
+    ]
+  : [
+      {
+        pillar: '01 · 品牌战略与系统架构',
+        module: 'BrandOS',
+        readTime: '20 分钟深度研读',
+        slug: 'zero-to-one-brand-framework-architecture',
+        title: '从 0 到 1 搭建品牌框架的底层科学：别再把“做个好看的 Logo”当成做品牌了',
+        summary: '串联凯勒 CBBE 金字塔、Ehrenberg-Bass 双重可得性与斯宾塞昂贵信号，构建五层品牌架构，解释为什么单纯更换视觉包装难以建立长期溢价。',
+        provesForBrands: '帮助创始人从 0 到 1 梳理品牌护城河，避免把宝贵预算错投成没有复利的表面装修。',
+        provesForTeams: '证明统筹品牌战略、用户认知科学与长期获客效率的顶层架构能力。',
+        badgeColor: 'text-sky-300 bg-sky-950/60 border-sky-500/40',
+      },
+      {
+        pillar: '02 · 美国市场与消费者洞察',
+        module: 'M1',
+        readTime: '16 分钟深度研读',
+        slug: 'demand-radar-ceps-jtbd-mental-availability',
+        title: '别再靠人口标签给品牌算命了：用 CEPs 与 JTBD 抢占“第一想起权”',
+        summary: '整合 Romaniuk 四维 CEP 指标、克里斯坦森 JTBD 转换四力与美国 58.5% 零点击搜索现实，拆解 Stanley、Owala、EcoFlow 案例并附零广告费 14 天 MVT。',
+        provesForBrands: '不靠拍脑袋人群画像定位，而是通过差评 VoC 聚类与高频购买场景找准切入缝隙。',
+        provesForTeams: '证明把定性消费者研究、市场洞察与 AI 搜索趋势转化为清晰定位的能力。',
+        badgeColor: 'text-cyan-400 bg-cyan-950/60 border-cyan-800/60',
+      },
+      {
+        pillar: '03 · 定价模型与口袋毛利工程',
+        module: 'M3',
+        readTime: '15 分钟深度研读',
+        slug: 'strategic-value-pricing-pocket-margin-engineering',
+        title: '别再用打折换伪销量：用 Price Waterfall 价格瀑布与 GBB 阶梯定价锁死 65%+ 口袋毛利',
+        summary: '拆解 Marn & Rosiello 11.1% 利润杠杆、Simon-Kucher 价格实现率与美国关税变化，结合 YETI、Apple 与 WHOOP 解析三档定价与四道价格防线。',
+        provesForBrands: '在动用降价促销前先审计渠道佣金、运费与折扣漏损，守住可持续毛利底座。',
+        provesForTeams: '证明商业定价分析、支付意愿建模（WTP）与毛利工程化的严谨商业分析素养。',
+        badgeColor: 'text-emerald-400 bg-emerald-950/60 border-emerald-800/60',
+      },
+      {
+        pillar: '04 · 美国全渠道交易成本与 P&L',
+        module: 'M3',
+        readTime: '16 分钟深度研读',
+        slug: 'amazon-dtc-big-box-transaction-cost-economics',
+        title: '别再迷信“砍掉中间商赚差价”：拆解 Amazon、DTC 到美国线下商超的交易成本与毛利生死账',
+        summary: '基于美国 82.1% 线下零售大盘与 USD 100 单件毛利瀑布对比三渠道真实成本，完整推演 5–7 个月现金黑洞与 Walmart OTIF 扣款红线。',
+        provesForBrands: '帮助团队先算清履约、退货、账期与渠道摩擦，再科学规划从线上到商超的扩张节奏。',
+        provesForTeams: '证明稀缺的美国全渠道商业闭环视野（Amazon 3P、DTC 与 Big-Box 批发 P&L 算账能力）。',
+        badgeColor: 'text-emerald-400 bg-emerald-950/60 border-emerald-800/60',
+      },
+      {
+        pillar: '05 · 广告增量研究与零售媒体',
+        module: 'Growth',
+        readTime: '13 分钟深度研读',
+        slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy',
+        title: '广告后台 ROAS 翻倍，为什么公司账上没多一分钱？拆穿数字营销最大的幻觉',
+        summary: '串联 eBay（99.5% 自然回流）、Uber、Airbnb 停投实证与 Amazon、Walmart、Best Buy 零售媒体财报拆解，给出可直接落地的真增量验算测试。',
+        provesForBrands: '识别后台报表对自然需求的“截胡”，把预算从虚荣指标拉回净新增订单与真实毛利。',
+        provesForTeams: '证明对媒介归因局限性的清醒判断、实验验证意识与对净利润负责的预算纪律。',
+        badgeColor: 'text-orange-300 bg-orange-950/60 border-orange-500/40',
+      },
+      {
+        pillar: '06 · 组织协同、考核与 AI 边界',
+        module: 'Growth',
+        readTime: '14 分钟深度研读',
+        slug: 'team-incentives-ai-boundaries-sharkninja-starbucks',
+        title: '战略、产品、广告全想明白了，为什么招来“全能总监”反而把品牌做散？团队分工、考核陷阱与 AI 边界',
+        summary: '复盘 SharkNinja、Starbucks、Wells Fargo 与 Klarna，结合 McKinsey/BCG 88% 启用 vs 6% 利润贡献数据，厘清跨职能协同与务实 AI 工作流边界。',
+        provesForBrands: '避免用单一 KPI 逼出短视动作或跟风买 AI 工具，建立真正对齐利润的增长组织。',
+        provesForTeams: '证明成熟的跨团队管理视野、反作弊指标设计，以及非噱头化的 AI 工作流落地能力。',
+        badgeColor: 'text-orange-300 bg-orange-950/60 border-orange-500/40',
+      },
+    ];
+
+const diagnosticQuestions = isEn
+  ? [
+      {
+        q: 'Same running shoes: why does On Running throttle wholesale while Nike slipped?',
+        slug: 'positioning-channels-brand-extension-nike-on-lego',
+      },
+      {
+        q: 'Platform ROAS doubled, yet bank cash stayed flat—what went wrong?',
+        slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy',
+      },
+      {
+        q: 'Why do brands spend more on ads while the business feels harder to run?',
+        slug: 'five-gears-of-brand-growth',
+      },
+      {
+        q: 'How does an emerging brand find buying moments consumers actually remember?',
+        slug: 'demand-radar-ceps-jtbd-mental-availability',
+      },
+    ]
+  : [
+      {
+        q: '同样卖跑鞋，为什么 Nike 直营下滑，On Running 却敢主动拦着渠道不让多卖？',
+        slug: 'positioning-channels-brand-extension-nike-on-lego',
+      },
+      {
+        q: '广告后台 ROAS 翻倍，为什么公司账上没多一分钱？',
+        slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy',
+      },
+      {
+        q: '为什么很多品牌广告越投越猛，生意却越做越累？',
+        slug: 'five-gears-of-brand-growth',
+      },
+      {
+        q: '一个新品牌，如何找到消费者真正需要它的购买情境？',
+        slug: 'demand-radar-ceps-jtbd-mental-availability',
+      },
+    ];
+
+const readingPaths = isEn
+  ? [
+      {
+        id: 'dtc_founders',
+        badge: 'PATH 01 • FOUNDERS & BRAND BUILDERS',
+        title: 'I’m Building a Cross-Border or DTC Brand',
+        desc: 'Start from buyer demand, brand positioning, trust collateral, and pricing architecture to turn product quality into durable pricing power.',
+        accent: 'border-cyan-500/35 hover:border-cyan-400/70',
+        badgeClass: 'text-cyan-400',
+        steps: [
+          { label: '01 · Science of Zero-to-One Brand Architecture', slug: 'zero-to-one-brand-framework-architecture', isModule: false },
+          { label: '02 · M1 Demand Radar: Winning CEPs & JTBD', slug: 'demand-radar-ceps-jtbd-mental-availability', isModule: false },
+          { label: '03 · M2 Costly Signaling & Trust Collateral', slug: 'information-asymmetry-costly-signaling-us-brand-trust', isModule: false },
+          { label: '04 · BrandOS™ M1 Module Blueprint →', slug: 'm1-brand-foundations', isModule: true },
+        ],
+      },
+      {
+        id: 'growth_operators',
+        badge: 'PATH 02 • GROWTH, RETAIL & MARGIN LEADS',
+        title: 'I Want Higher Marketing Efficiency & Real Margin',
+        desc: 'Dig into ad incrementality, retail media economics, omnichannel transaction costs, and causal retention systems.',
+        accent: 'border-emerald-500/35 hover:border-emerald-400/70',
+        badgeClass: 'text-emerald-400',
+        steps: [
+          { label: '01 · Amazon, DTC & Big-Box Transaction Costs (M3)', slug: 'amazon-dtc-big-box-transaction-cost-economics', isModule: false },
+          { label: '02 · Price Waterfall & GBB Margin Engineering (M3)', slug: 'strategic-value-pricing-pocket-margin-engineering', isModule: false },
+          { label: '03 · Exposing the ROAS Illusion & Retail Media', slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy', isModule: false },
+          { label: '04 · Causal Lift via GeoLift & BG/NBD (M6)', slug: 'compounding-retention-causal-incrementality-lab', isModule: false },
+        ],
+      },
+      {
+        id: 'system_learners',
+        badge: 'PATH 03 • SYSTEMATIC LEARNERS',
+        title: 'I Want a Coherent Business & Brand Knowledge System',
+        desc: 'Connect product, brand memory, behavioral economics, pricing, and causal measurement into one cross-disciplinary map.',
+        accent: 'border-indigo-500/35 hover:border-indigo-400/70',
+        badgeClass: 'text-indigo-400',
+        steps: [
+          { label: '01 · The 5 Gears Behind Real Brand Growth', slug: 'five-gears-of-brand-growth', isModule: false },
+          { label: '02 · Keller’s CBBE Model Decoded (US vs. China)', slug: 'cbbe-brand-equity-model-us-legacy-vs-china-global-brands', isModule: false },
+          { label: '03 · DBAs vs. Meaningful Difference (94% Pricing Power)', slug: 'brand-differentiation-vs-distinctiveness-dba-science', isModule: false },
+          { label: '04 · Behavioral Economics & Choice Architecture (M5)', slug: 'behavioral-economics-choice-architecture-modern-cases', isModule: false },
+        ],
+      },
+      {
+        id: 'hiring_managers',
+        badge: 'PATH 04 • HIRING MANAGERS & PARTNERS',
+        title: 'I’m Evaluating Ran Zhong’s Capabilities',
+        desc: 'Inspect how I analyze U.S. omnichannel P&Ls, structure paid & retail media budgets, build teams, and apply AI pragmatically.',
+        accent: 'border-amber-500/35 hover:border-amber-400/70',
+        badgeClass: 'text-amber-400',
+        steps: [
+          { label: '01 · U.S. Omnichannel P&L: Amazon, DTC & Big-Box', slug: 'amazon-dtc-big-box-transaction-cost-economics', isModule: false },
+          { label: '02 · Budget & Incrementality: ROAS vs. Causal Lift', slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy', isModule: false },
+          { label: '03 · Modern Paid Acquisition: Meta Andromeda & Whitelisting', slug: 'algorithmic-resonance-creative-targeting-whitelisting', isModule: false },
+          { label: '04 · Team Roles, Incentive Traps & AI Boundaries', slug: 'team-incentives-ai-boundaries-sharkninja-starbucks', isModule: false },
+        ],
+      },
+    ]
+  : [
+      {
+        id: 'dtc_founders',
+        badge: 'PATH 01 • 出海品牌创始人与产品团队',
+        title: '我正在建立或升级一个出海品牌',
+        desc: '从消费者需求场景、品牌定位、信任证据与战略定价出发，系统研究如何把产品力转化为定价权。',
+        accent: 'border-cyan-500/35 hover:border-cyan-400/70',
+        badgeClass: 'text-cyan-400',
+        steps: [
+          { label: '01 · 从 0 到 1 搭建品牌框架的底层科学', slug: 'zero-to-one-brand-framework-architecture', isModule: false },
+          { label: '02 · M1 勘测心智：用 CEPs 与 JTBD 抢占第一想起权', slug: 'demand-radar-ceps-jtbd-mental-availability', isModule: false },
+          { label: '03 · M2 诺奖信号理论与“信任抵押品”工程', slug: 'information-asymmetry-costly-signaling-us-brand-trust', isModule: false },
+          { label: '04 · 进入 M1 需求雷达模块架构 →', slug: 'm1-brand-foundations', isModule: true },
+        ],
+      },
+      {
+        id: 'growth_operators',
+        badge: 'PATH 02 • 电商、零售与增长负责人',
+        title: '我希望改善营销效率与真实商业利润',
+        desc: '从全渠道交易成本、价格瀑布、零售媒体归因与因果留存出发，看清增长背后的真净利。',
+        accent: 'border-emerald-500/35 hover:border-emerald-400/70',
+        badgeClass: 'text-emerald-400',
+        steps: [
+          { label: '01 · Amazon、DTC 到美国商超的交易成本账 (M3)', slug: 'amazon-dtc-big-box-transaction-cost-economics', isModule: false },
+          { label: '02 · Price Waterfall 与 GBB 阶梯定价 (M3)', slug: 'strategic-value-pricing-pocket-margin-engineering', isModule: false },
+          { label: '03 · 广告 ROAS 翻倍为何账上没钱？零售媒体真相', slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy', isModule: false },
+          { label: '04 · GeoLift 因果停投实验与复利留存 (M6)', slug: 'compounding-retention-causal-incrementality-lab', isModule: false },
+        ],
+      },
+      {
+        id: 'system_learners',
+        badge: 'PATH 03 • 系统化商业学习者',
+        title: '我希望系统提升商业与品牌认知框架',
+        desc: '把产品、品牌资产、消费者心理、定价、投放与数据分析串联成可复用的跨学科知识图谱。',
+        accent: 'border-indigo-500/35 hover:border-indigo-400/70',
+        badgeClass: 'text-indigo-400',
+        steps: [
+          { label: '01 · 看懂品牌增长背后的 5 个咬合齿轮', slug: 'five-gears-of-brand-growth', isModule: false },
+          { label: '02 · 凯勒 CBBE 模型拆解：为何 80% 品牌只是贴牌货', slug: 'cbbe-brand-equity-model-us-legacy-vs-china-global-brands', isModule: false },
+          { label: '03 · DBA 独特品牌资产与 94% 定价权双轮账本', slug: 'brand-differentiation-vs-distinctiveness-dba-science', isModule: false },
+          { label: '04 · 行为经济学与选择架构实战 (M5)', slug: 'behavioral-economics-choice-architecture-modern-cases', isModule: false },
+        ],
+      },
+      {
+        id: 'hiring_managers',
+        badge: 'PATH 04 • 用人团队与商业合作伙伴',
+        title: '我希望快速检验钟然的专业思考与实战水准',
+        desc: '通过代表性全渠道商业分析、归因审计、媒介实战与组织/AI 边界研究，直接检验我的分析方法。',
+        accent: 'border-amber-500/35 hover:border-amber-400/70',
+        badgeClass: 'text-amber-400',
+        steps: [
+          { label: '01 · 美国全渠道 P&L：Amazon、DTC 与 Big-Box 核算', slug: 'amazon-dtc-big-box-transaction-cost-economics', isModule: false },
+          { label: '02 · 媒介预算与因果纪律：ROAS 幻觉与零售媒体', slug: 'roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy', isModule: false },
+          { label: '03 · Meta Andromeda 素材探针与白标授权 (M4)', slug: 'algorithmic-resonance-creative-targeting-whitelisting', isModule: false },
+          { label: '04 · 团队分工、考核陷阱与 AI 落地边界', slug: 'team-incentives-ai-boundaries-sharkninja-starbucks', isModule: false },
+        ],
+      },
+    ];
+
+const collaborationAreas = isEn
+  ? [
+      {
+        num: '01',
+        title: 'U.S. Market & Consumer Research',
+        desc: 'Category Entry Points, perceptual mapping, VoC review clustering, and competitive positioning gaps.',
+      },
+      {
+        num: '02',
+        title: 'Brand Strategy & Value Pricing',
+        desc: 'Differentiation architecture, costly trust collateral, Good-Better-Best ladders, and Price Waterfall margin protection.',
+      },
+      {
+        num: '03',
+        title: 'Omnichannel Growth & Profitability',
+        desc: 'Amazon, U.S. retail media (Home Depot / Lowe’s / Walmart ecosystem), incremental ROAS auditing, and channel P&Ls.',
+      },
+      {
+        num: '04',
+        title: 'Commercial Analytics & AI Workflows',
+        desc: 'Market intelligence synthesis, GA4/GTM attribution, and custom AI Agent workflows linking research to execution.',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        title: '美国市场与消费者研究',
+        desc: '市场机会识别、品类进入点（CEPs）、感知地图、竞争格局与消费者购买决策调研。',
+      },
+      {
+        num: '02',
+        title: '品牌战略与价值定价',
+        desc: '品牌差异化定位、信任抵押工程、品牌内容策略、阶梯定价与全链路毛利审计。',
+      },
+      {
+        num: '03',
+        title: '全渠道营销与盈利分析',
+        desc: 'Amazon、美国零售媒体、广告增量测量、全渠道交易成本核算与商业增长诊断。',
+      },
+      {
+        num: '04',
+        title: '商业数据与 AI 工作流',
+        desc: '市场情报合成、GA4/数据建模、营销自动化及连接研究到决策的定制 AI Agent 工作流。',
+      },
+    ];
 
 const aboutSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfilePage",
+      "@type": ["ProfilePage", "AboutPage"],
       "@id": `${aboutUrl}#profile`,
       "inLanguage": isEn ? "en" : "zh-CN",
       "name": pageTitle,
       "description": pageDescription,
       "url": aboutUrl,
-      "mainEntity": {
-        "@type": "Person",
-        "@id": `${siteUrl}/#founder`,
-        "name": isEn ? "Ran Zhong" : "钟然",
-        "alternateName": ["Ran Zhong", "Ran", "钟然", "Ran (然)"],
-        "jobTitle": "Principal BrandOS Architect & Founder",
-        "url": aboutUrl,
-        "knowsLanguage": ["zh-CN", "en"],
-        "worksFor": { "@id": `${siteUrl}/#organization` },
-        "description": isEn
-          ? "Founder and Principal Architect of BrandOS Lab™. M.S. in Digital Marketing (North America), IIBA CBAP Certified Business Analysis Professional, and Google Data Analytics & Digital Marketing certified operator."
-          : "品牌科学实验室™ 发起人兼首席架构师。北美数字营销硕士，IIBA CBAP 国际注册商业分析师，谷歌数据分析与数字营销认证操盘手。",
-        "sameAs": [
-          "https://www.linkedin.com/in/zhongran/",
-          "https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile",
-          "https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
-        ],
-        "hasCredential": [
-          {
-            "@type": "EducationalOccupationalCredential",
-            "name": isEn ? "M.S. in Digital Marketing (North America)" : "北美数字营销硕士 (M.S. in Digital Marketing)",
-            "credentialCategory": "degree"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "name": "CBAP (Certified Business Analysis Professional)",
-            "credentialCategory": "certification",
-            "recognizedBy": { "@type": "Organization", "name": "IIBA (International Institute of Business Analysis)" },
-            "url": `${siteUrl}/images/cbap_certificate.jpg`
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "name": "Google Digital Marketing & E-Commerce Professional Certificate",
-            "credentialCategory": "certification",
-            "recognizedBy": { "@type": "Organization", "name": "Google" },
-            "url": "https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "name": "Google Data Analytics Professional Certificate",
-            "credentialCategory": "certification",
-            "recognizedBy": { "@type": "Organization", "name": "Google" },
-            "url": "https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile"
-          }
-        ],
-        "knowsAbout": [
-          "BrandOS™ Operating System",
-          "CBAP Business Analysis & Commercial Unit Economics",
-          "Behavioral Economics & Cognitive Psychology",
-          "Ehrenberg-Bass Marketing Science & Category Entry Points (CEPs)",
-          "Michael Spence Costly Signaling Theory",
-          "Distinctive Brand Assets (DBAs)",
-          "BCG Strategic Value Pricing & Good-Better-Best Ladders",
-          "Meta DLRM Algorithmic Media Buying",
-          "MECLABS Conversion Engineering",
-          "Donald Rubin Causal Inference & Geo-Lift Experimentation",
-          "BG/NBD Customer Lifetime Value Models"
-        ]
+      "isPartOf": { "@id": `${siteUrl}/#website` },
+      "mainEntityOfPage": { "@id": `${aboutUrl}#webpage` },
+      "publisher": { "@id": `${siteUrl}/#organization` },
+      "mainEntity": { "@id": `${siteUrl}/#founder` },
+      "about": [
+        { "@id": `${siteUrl}/#founder` },
+        { "@id": `${siteUrl}/#organization` }
+      ],
+      "breadcrumb": { "@id": `${aboutUrl}#breadcrumb` },
+      "mainContentOfPage": { "@id": `${aboutUrl}#featured-work` },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", "[data-aeo-summary]"]
       }
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${aboutUrl}#featured-work`,
+      "name": isEn ? "Featured BrandOS™ Research & Commercial Case Studies" : "精选 BrandOS™ 品牌科学实证作品集",
+      "numberOfItems": featuredPortfolio.length,
+      "itemListElement": featuredPortfolio.map((item, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "item": {
+          "@type": "ScholarlyArticle",
+          "name": item.title,
+          "description": item.summary,
+          "url": `${siteUrl}${getLocalizedPath(`/essays/${item.slug}`, lang)}`,
+          "author": { "@id": `${siteUrl}/#founder` }
+        }
+      }))
     },
     {
       "@type": "BreadcrumbList",
@@ -102,7 +668,7 @@ const aboutSchema = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": isEn ? "About the Lab & Founder" : "关于实验室与发起人",
+          "name": isEn ? "About Ran & BrandOS Lab™" : "关于钟然与 BrandOS Lab™",
           "item": aboutUrl
         }
       ]
@@ -110,407 +676,800 @@ const aboutSchema = {
   ]
 };
 
-const mailtoHref = isEn
-  ? 'mailto:ranzhongus@icloud.com?subject=BrandOS%20Architecture%20Inquiry&body=Hi%20Ran%2C%20I%27m%20building%20a%20global%20DTC%20brand%20and%20would%20like%20to%20discuss%20BrandOS.'
-  : 'mailto:ranzhongus@icloud.com?subject=BrandOS%20%E5%93%81%E7%89%8C%E7%B3%BB%E7%BB%9F%E5%92%A8%E8%AF%A2&body=%E6%82%A8%E5%A5%BD%20Ran%EF%BC%8C%E6%88%91%E6%AD%A3%E5%9C%A8%E5%81%9A%E5%87%BA%E6%B5%B7%E4%B8%9A%E5%8A%A1%EF%BC%8C%E5%B8%8C%E6%9C%9B%E6%8E%A2%E8%AE%A8%E5%A6%82%E4%BD%95%E4%B8%BA%E6%88%91%E4%BB%AC%E7%9A%84%E4%BA%A7%E5%93%81%E6%90%AD%E5%BB%BA%20BrandOS%20%E5%93%81%E7%89%8C%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E3%80%82';
+const projectMailtoHref = isEn
+  ? 'mailto:ranzhongus@icloud.com?subject=BrandOS%20Advisory%20%26%20Project%20Inquiry&body=Hi%20Ran%2C%20I%20read%20your%20work%20at%20BrandOS%20Lab%20and%20would%20like%20to%20discuss%20a%20brand%20strategy%2C%20pricing%2C%20or%20omnichannel%20growth%20project.'
+  : 'mailto:ranzhongus@icloud.com?subject=BrandOS%20%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2%E4%B8%8E%E5%90%88%E4%BD%9C&body=%E6%82%A8%E5%A5%BD%20Ran%EF%BC%8C%E6%88%91%E6%AD%A3%E5%9C%A8%E8%B4%9F%E8%B4%A3%E5%87%BA%E6%B5%B7%E5%93%81%E7%89%8C/%E5%85%A8%E6%B8%A0%E9%81%93%E5%A2%9E%E9%95%BF%E4%B8%9A%E5%8A%A1%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%B0%B1%E5%93%81%E7%89%8C%E6%9E%B6%E6%9E%84%E3%80%81%E5%AE%9A%E4%BB%B7%E6%88%96%E5%A2%9E%E9%87%8F%E5%BA%A6%E9%87%8F%E6%8E%A2%E8%AE%A8%E5%90%88%E4%BD%9C%E3%80%82';
+
+const careerMailtoHref = isEn
+  ? 'mailto:ranzhongus@icloud.com?subject=Marketing%20%26%20Growth%20Leadership%20Conversation%20%7C%20Ran%20Zhong&body=Hi%20Ran%2C%20we%20reviewed%20your%20BrandOS%20Lab%20portfolio%20and%20would%20like%20to%20connect%20regarding%20a%20marketing%2C%20omnichannel%2C%20or%20growth%20analytics%20opportunity.'
+  : 'mailto:ranzhongus@icloud.com?subject=%E8%81%8C%E4%B8%9A%E6%9C%BA%E4%BC%9A%E4%B8%8E%E5%9B%A2%E9%98%9F%E4%BA%A4%E6%B5%81%20%7C%20Ran%20Zhong&body=%E6%82%A8%E5%A5%BD%20Ran%EF%BC%8C%E6%88%91%E4%BB%AC%E9%98%85%E8%AF%BB%E4%BA%86%E4%BD%A0%E7%9A%84%20BrandOS%20Lab%20%E7%A0%94%E7%A9%B6%E7%AC%94%E8%AE%B0%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%B0%B1%E5%85%A8%E6%B8%A0%E9%81%93%E6%95%B0%E5%AD%97%E8%90%A5%E9%94%80/%E5%A2%9E%E9%95%BF%E5%88%86%E6%9E%90/%E5%93%81%E7%89%8C%E6%88%98%E7%95%A5%E7%9B%B8%E5%85%B3%E6%9C%BA%E4%BC%9A%E8%BF%9B%E8%A1%8C%E4%BA%A4%E6%B5%81%E3%80%82';
 ---
 
 <Layout
   lang={lang}
   title={pageTitle}
   description={pageDescription}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
   customSchema={aboutSchema}
 >
-  <div class="max-w-6xl mx-auto w-full px-5 md:px-8 py-16 sm:py-24 flex flex-col gap-20 sm:gap-28">
-    <!-- SECTION 1: HERO MANIFESTO -->
-    <section class="relative">
+  <div
+    id="about-page-root"
+    data-lang={lang}
+    class="max-w-6xl mx-auto w-full px-5 md:px-8 py-14 sm:py-20 flex flex-col gap-16 sm:gap-24"
+  >
+    <!-- SECTION 1 (T1–T3): INFORMATION-GAP HOOK + CORE POSITIONING + 4 PROOF METRICS -->
+    <section id="about-hero" data-section-id="about-hero" class="relative">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-cyan-950/60 border border-cyan-800/60 rounded-full font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-6">
         <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-        BRANDOS LAB™ // LABORATORY MANIFESTO
+        <span>{isEn ? 'ABOUT RAN ZHONG & BRANDOS LAB™' : '关于钟然与 BRANDOS LAB™ // 懂美国全渠道的品牌实战与研究'}</span>
       </div>
 
-      <h1 class="font-sans font-black text-[32px] sm:text-[48px] md:text-[56px] text-slate-100 tracking-tight leading-[1.15] max-w-4xl mb-8">
+      <h1 class="font-sans font-black text-[30px] sm:text-[44px] md:text-[54px] text-slate-100 tracking-tight leading-[1.15] max-w-5xl mb-6">
         {isEn ? (
           <>
-            Engineering the Global Brand Operating System<br />
+            Selling a Product Into the U.S. and Earning a Buyer’s Choice—
+            <br class="hidden lg:inline" />
             <span class="bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent">
-              With Scientific & Causal Rigor.
+              Are Two Completely Different Games.
             </span>
           </>
         ) : (
           <>
-            用理科生的大脑，<br />
+            把产品卖到美国，和让美国消费者选择你的品牌，
+            <br class="hidden lg:inline" />
             <span class="bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent">
-              重构中国出海的品牌操作系统。
+              是两件截然不同的事。
             </span>
           </>
         )}
       </h1>
 
-      <p class="font-sans text-[17px] sm:text-[20px] text-slate-300 max-w-3xl leading-[1.8] font-normal">
+      <div data-aeo-summary class="max-w-4xl space-y-4 font-sans text-[16px] sm:text-[18.5px] text-slate-300 leading-[1.8] mb-8">
         {isEn ? (
           <>
-            We study the cognitive structures and causal mechanics of brands inside buyer memory.<br class="hidden sm:inline" />
-            By turning CBAP business analysis, behavioral economics, and causal inference into engineering systems, we end ad-arbitrage treadmills.
+            <p>
+              Great products and disciplined supply chains are rarely the bottleneck. Why do competitive goods still get trapped in price wars? Why do some brands earn trust and pricing power, while others watch ROAS climb on dashboards without seeing incremental profit in the bank?
+            </p>
+            <p class="text-slate-200">
+              I’m <strong class="text-white">Ran Zhong</strong>, founder of <strong class="text-cyan-300">BrandOS Lab™</strong>—a practitioner with 12 years spanning cross-border trade, e-commerce, and U.S. omnichannel brand growth across Amazon, Home Depot, and Lowe’s. <strong class="text-white">BrandOS</strong> is the operating system where I connect consumer psychology, business analysis, retail unit economics, and causal measurement into verifiable practice.
+            </p>
           </>
         ) : (
           <>
-            我们探究品牌在人类心智中的认知结构与因果机制。<br class="hidden sm:inline" />
-            将商业分析（CBAP）、行为心理学与因果数据科学工程化，彻底终结跨境出海的玄学内卷与买量绞杀。
+            <p>
+              优秀的产品、成熟的供应链与勤奋的团队从来不稀缺。但为什么许多产品卖遍全球却始终难以摆脱价格竞争？为什么学过不少营销框架、用过先进工具，却依然解释不清一家企业真正的增量利润究竟来自哪里？
+            </p>
+            <p class="text-slate-200">
+              我是 <strong class="text-white">钟然（Ran Zhong）</strong>，<strong class="text-cyan-300">BrandOS Lab™（品牌科学实验室）</strong>发起人。拥有 12 年国际贸易、跨境电商与美国本土全渠道营销实践经验。BrandOS 并非只谈流量的投流技巧库，而是一套将商业分析、品牌战略、零售财务与因果增量整合在一起的品牌增长操作系统。
+            </p>
           </>
         )}
-      </p>
+      </div>
+
+      <!-- Dual Hero CTAs -->
+      <div class="flex flex-wrap items-center gap-4 mb-12">
+        <a
+          href="#featured-work"
+          data-ga-event="about_hero_cta_click"
+          data-ga-params={gaParams({ cta_id: 'hero_featured_work', target_section: 'featured-work', cta_label: isEn ? 'Explore Featured Work' : '探索代表性研究' })}
+          class="inline-flex items-center justify-center gap-2.5 min-h-[44px] bg-slate-100 hover:bg-[#00F2FE] text-[#09090B] px-7 py-3.5 rounded-xl font-mono text-[13px] font-extrabold uppercase tracking-wider transition-all duration-200 hover:shadow-[0_0_25px_rgba(0,242,254,0.35)]"
+        >
+          <span>{isEn ? 'Explore Featured Work' : '探索代表性研究'}</span>
+          <span>↓</span>
+        </a>
+        <a
+          href="#brandos-system"
+          data-ga-event="about_hero_cta_click"
+          data-ga-params={gaParams({ cta_id: 'hero_brandos_framework', target_section: 'brandos-system', cta_label: isEn ? 'Explore BrandOS Methodology' : '了解 BrandOS 方法论' })}
+          class="inline-flex items-center justify-center gap-2.5 min-h-[44px] bg-[#111622] hover:bg-[#172033] text-slate-100 border border-[#232B3E] hover:border-cyan-400/70 px-7 py-3.5 rounded-xl font-mono text-[13px] font-bold uppercase tracking-wider transition-all duration-200"
+        >
+          <span>{isEn ? 'Explore BrandOS™ Framework' : '了解 BrandOS™ 方法论'}</span>
+          <span>↓</span>
+        </a>
+        <a
+          href="#connect-ran"
+          data-ga-event="about_hero_cta_click"
+          data-ga-params={gaParams({ cta_id: 'hero_connect', target_section: 'connect-ran', cta_label: isEn ? 'Advisory & Career Contact' : '合作与职业交流' })}
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] text-cyan-400 hover:text-cyan-300 px-3 py-3 font-mono text-[12.5px] font-bold uppercase tracking-wider transition-colors"
+        >
+          <span>{isEn ? 'Advisory & Career Inquiries →' : '合作与职业交流 →'}</span>
+        </a>
+      </div>
+
+      <!-- 4 Quick Proof Metric Cards (T3) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {proofMetrics.map((m) => (
+          <div class="min-w-0 bg-[#111622] border border-[#232B3E] rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-500 mb-2">
+                {m.label}
+              </div>
+              <div class={`font-sans font-extrabold text-[18px] leading-snug mb-2 ${m.accent}`}>
+                {m.value}
+              </div>
+            </div>
+            <p class="font-sans text-[13px] text-slate-400 leading-relaxed">
+              {m.detail}
+            </p>
+          </div>
+        ))}
+      </div>
     </section>
 
-    <!-- SECTION 2: FOUNDER DOSSIER -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch border-t border-[#232B3E] pt-16">
-      <div class="lg:col-span-5 bg-[#111622] border border-[#232B3E] p-7 sm:p-8 rounded-2xl flex flex-col justify-between relative overflow-hidden shadow-2xl">
-        <div class="absolute top-0 right-0 bg-cyan-400 text-[#09090B] font-mono text-[10px] font-black px-3 py-1 uppercase tracking-widest">
-          LEAD ARCHITECT
+    <!-- SECTION 2 (T4–T7): DOCUMENTARY JOURNEY CHAPTERS 01–04 -->
+    <section id="career-journey" data-section-id="career-journey" class="border-t border-[#232B3E] pt-16">
+      <div class="max-w-3xl mb-12">
+        <div class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-2">
+          {isEn ? 'TWELVE YEARS OF PRACTICE & CONTINUOUS STUDY' : 'TWELVE YEARS IN PRACTICE // 十二年的商业实践与持续学习'}
         </div>
+        <h2 class="font-sans font-extrabold text-[28px] sm:text-[38px] text-slate-100 leading-tight mb-3">
+          {isEn
+            ? 'How Twelve Years Across Two Markets Shaped One Decision Framework'
+            : '从中国供应链起点到美国全渠道货架：四段真实实践'}
+        </h2>
+        <p class="font-sans text-[15px] sm:text-[16px] text-slate-400 leading-relaxed">
+          {isEn
+            ? 'Rather than a chronological resume, each chapter marks a real operational bottleneck—and the cognitive shift that resolved it.'
+            : '这并非一份按年份罗列的履历，而是四次真实商业困境逼出的思维转折与能力跃迁。'}
+        </p>
+      </div>
 
-        <div>
-          <div class="w-20 h-20 rounded-2xl bg-[#09090B] border-2 border-cyan-500/50 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(0,242,254,0.15)]">
-            <svg class="w-10 h-10 text-cyan-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M24 16 H56 C68 16 76 24 76 36 C76 45 70 51 61 53 C73 55 80 63 80 73 C80 86 70 94 56 94 H24 Z" fill="currentColor" fill-rule="evenodd"/>
-            </svg>
-          </div>
-
-          <h2 class="font-sans text-[26px] sm:text-[28px] font-black text-slate-100 mb-1">
-            <a
-              href="https://www.linkedin.com/in/zhongran/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 hover:text-cyan-400 transition-colors group"
-              aria-label={isEn ? 'Ran Zhong on LinkedIn' : '访问钟然的领英主页'}
-            >
-              <span>{isEn ? 'Ran Zhong' : '钟然'}</span>
-              <svg class="w-5 h-5 text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
-            </a>
-          </h2>
-          <div class="font-mono text-[12px] text-cyan-400 font-bold uppercase tracking-wider mb-6">
-            {isEn ? 'FOUNDER & PRINCIPAL ARCHITECT // BRANDOS LAB™' : 'FOUNDER & PRINCIPAL INVESTIGATOR // 品牌科学实验室™'}
-          </div>
-
-          <div class="space-y-3 mb-8">
-            <div class="flex items-center justify-between bg-[#09090B] p-3.5 rounded-xl border border-[#232B3E] hover:border-cyan-500/40 transition-colors group">
-              <div class="flex items-center gap-3">
-                <span class="text-cyan-400 font-mono font-bold text-[14px]">🎓</span>
-                <div>
-                  <div class="font-sans font-bold text-[14px] text-slate-100">
-                    {isEn ? 'M.S. in Digital Marketing (North America)' : '北美数字营销硕士'}
-                  </div>
-                  <div class="font-sans text-[12px] text-slate-400">
-                    {isEn ? 'Advisor to prominent North American consumer brands' : '为多个北美知名品牌做咨询'}
-                  </div>
+      <div class="space-y-8">
+        {storyChapters.map((ch) => (
+          <article class="bg-[#111622] border border-[#232B3E] rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+            <div class="lg:col-span-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="font-mono text-[22px] font-black text-cyan-400">{ch.num}</span>
+                  <span class="font-mono text-[11px] text-slate-400 bg-[#09090B] border border-[#232B3E] px-2.5 py-1 rounded">
+                    {ch.period}
+                  </span>
                 </div>
+                <div class="font-mono text-[11px] font-bold text-cyan-400/90 uppercase tracking-[0.14em] mb-2">
+                  {ch.eyebrow}
+                </div>
+                <h3 class="font-sans font-bold text-[20px] sm:text-[23px] text-slate-100 leading-snug">
+                  {ch.title}
+                </h3>
               </div>
-              <span class="font-mono text-[10px] text-slate-500 uppercase font-semibold">MASTER OF SCIENCE</span>
+
+              {ch.links && (
+                <div class="mt-6 pt-5 border-t border-[#232B3E] space-y-2.5">
+                  <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                    {isEn ? 'VERIFY IN FEATURED RESEARCH' : '延伸验证作品'}
+                  </div>
+                  {ch.links.map((lnk) => (
+                    <a
+                      href={getLocalizedPath(`/essays/${lnk.slug}`, lang)}
+                      data-ga-event="about_featured_work_click"
+                      data-ga-params={gaParams({ essay_slug: lnk.slug, competency_pillar: lnk.competency, placement: 'chapter_04_inline' })}
+                      class="block font-sans text-[13.5px] font-semibold text-cyan-400 hover:text-cyan-300 transition-colors leading-snug"
+                    >
+                      {lnk.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
-            <button
-              type="button"
-              id="open-cbap-modal"
-              class="w-full flex items-center justify-between bg-[#09090B] hover:bg-indigo-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-indigo-400/80 transition-all text-left group cursor-pointer shadow-sm"
-            >
-              <div class="flex items-center gap-3">
-                <span class="text-indigo-400 font-mono font-bold text-[14px]">📐</span>
-                <div>
-                  <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-indigo-300 transition-colors">
-                    CBAP
-                  </div>
-                  <div class="font-sans text-[12px] text-slate-400">
-                    {isEn ? 'IIBA® Certified Business Analysis Professional (Click to verify)' : 'IIBA 国际注册商业分析师 (Certified Business Analysis Professional)'}
-                  </div>
-                </div>
+            <div class="lg:col-span-8 flex flex-col justify-between space-y-5">
+              <div class="space-y-4 font-sans text-[15px] sm:text-[16px] text-slate-300 leading-[1.82]">
+                {ch.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
               </div>
-              <span class="text-indigo-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
-            </button>
 
-            <a
-              href="https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-between bg-[#09090B] hover:bg-amber-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-amber-400/80 transition-all group shadow-sm"
-            >
-              <div class="flex items-center gap-3">
-                <span class="text-amber-400 font-mono font-bold text-[14px]">📈</span>
+              <div class="bg-[#09090B] border border-[#232B3E] rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-amber-300 transition-colors">
-                    {isEn ? 'Google Digital Marketing Specialist' : '谷歌数字营销师'}
+                  <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                    {isEn ? 'COMMON ASSUMPTION' : '常见认知误区'}
                   </div>
-                  <div class="font-sans text-[12px] text-slate-400">Google Digital Marketing & E-Commerce Professional</div>
+                  <p class="font-sans text-[13.5px] text-slate-400 leading-relaxed">
+                    {ch.insightMyth}
+                  </p>
+                </div>
+                <div class="md:border-l md:border-[#232B3E] md:pl-4">
+                  <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400 mb-1">
+                    {isEn ? 'COGNITIVE INCREMENTALITY' : '认知增量洞察'}
+                  </div>
+                  <p class="font-sans text-[13.5px] text-slate-200 leading-relaxed">
+                    {ch.insightTruth}
+                  </p>
                 </div>
               </div>
-              <span class="text-amber-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
-            </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
-            <a
-              href="https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-between bg-[#09090B] hover:bg-emerald-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-emerald-400/80 transition-all group shadow-sm"
-            >
-              <div class="flex items-center gap-3">
-                <span class="text-emerald-400 font-mono font-bold text-[14px]">📊</span>
-                <div>
-                  <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-emerald-300 transition-colors">
-                    {isEn ? 'Google Data Analyst' : '谷歌数据分析师'}
-                  </div>
-                  <div class="font-sans text-[12px] text-slate-400">Google Data Analytics Professional Certificate</div>
-                </div>
-              </div>
-              <span class="text-emerald-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
-            </a>
+    <!-- SECTION 3 (T8): CHAPTER 05 — THE BIRTH OF BRANDOS & M1–M6 ARCHITECTURE -->
+    <section id="brandos-system" data-section-id="brandos-system" class="border-t border-[#232B3E] pt-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+        <div class="lg:col-span-8">
+          <div class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-2">
+            {isEn ? '05 // THE BIRTH OF BRANDOS™' : '05 // THE BIRTH OF BRANDOS™ · 理论之间的接缝'}
           </div>
+          <h2 class="font-sans font-extrabold text-[28px] sm:text-[38px] text-slate-100 leading-tight mb-4">
+            {isEn
+              ? 'Brands Rarely Fail Inside One Silo—They Leak at the Seams Between Disciplines'
+              : '真正的问题，往往出现在理论与部门之间的接缝处'}
+          </h2>
+          <p class="font-sans text-[15px] sm:text-[16px] text-slate-300 leading-[1.8]">
+            {isEn
+              ? 'Keller’s CBBE, JTBD & Category Entry Points, Behavioral Economics, Costly Signaling, Strategic Value Pricing, and Causal Inference each explain one layer of commerce. Yet sharp positioning fails without price discipline; great products stall without verifiable trust; strong ad dashboards fail without incremental profit. Built between 2025 and 2026, BrandOS™ integrates these six interlocking modules—while explicitly respecting where models break and validating assumptions via 14-day tests.'
+              : 'Keller 品牌资产模型解释心智价值，JTBD 与 CEPs 拆解需求触发，行为经济学刻画价格感知，信号理论阐明陌生信任，战略定价决定利润转化，因果推断甄别真实增量。但如果定位与定价脱节、产品与信任证据断档、广告数据与净利润背离，任何局部成功都无法转化为整体商业竞争力。BrandOS™ 正是为缝合这些接缝而生——它不替代成熟理论，也不承诺稳赚不赔，而是让各环节在同一张损益表与因果地图上协同接受检验。'}
+          </p>
         </div>
 
-        <div class="pt-4 border-t border-[#232B3E] font-mono text-[11px] text-slate-500">
-          LOCATION: UNITED STATES & GLOBAL DTC ECOSYSTEM
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <a
+            href={getLocalizedPath('/essays/zero-to-one-brand-framework-architecture', lang)}
+            data-ga-event="about_featured_work_click"
+            data-ga-params={gaParams({ essay_slug: 'zero-to-one-brand-framework-architecture', competency_pillar: 'BrandOS_Overview', placement: 'section_05_overview' })}
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-[#111622] border border-[#232B3E] hover:border-cyan-400 text-cyan-400 font-mono text-[12px] font-bold uppercase tracking-wider transition-colors"
+          >
+            <span>{isEn ? 'Read BrandOS 0-to-1 Overview →' : '阅读 BrandOS 从 0 到 1 总纲 →'}</span>
+          </a>
         </div>
       </div>
 
-      <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
-        <div class="bg-[#111622] border border-[#232B3E] p-7 sm:p-9 rounded-2xl">
-          <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-4 font-bold flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-            <span>{isEn ? 'TEN YEARS IN THE CROSS-BORDER TRENCHES' : '来自出海战壕 10 年的一线省思'}</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {modules.map((mod, idx) => {
+          const style = moduleColors[mod.id] || moduleColors.M1;
+          const copy = moduleShortTitle[mod.id];
+          return (
+            <a
+              href={getLocalizedPath(`/modules/${mod.slug}`, lang)}
+              data-ga-event="about_module_click"
+              data-ga-params={gaParams({ module_id: mod.id, module_slug: mod.slug, card_position: idx + 1 })}
+              class={`min-w-0 bg-[#111622] border border-[#232B3E] ${style.border} rounded-xl p-6 flex flex-col justify-between transition-all duration-200 group hover:bg-[#141B2B]`}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class={`font-mono text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded border ${style.badge}`}>
+                    {mod.id}
+                  </span>
+                  <span class="font-mono text-[11px] text-slate-500">{mod.systemContext.split('•')[0].trim()}</span>
+                </div>
+                <h3 class="font-sans font-bold text-[18px] text-slate-100 group-hover:text-cyan-300 transition-colors mb-2">
+                  {isEn ? copy.en : copy.zh}
+                </h3>
+                <p class="font-sans text-[13.5px] text-slate-400 leading-relaxed mb-4">
+                  {isEn ? copy.focusEn : copy.focusZh}
+                </p>
+              </div>
+              <div class={`pt-3 border-t border-[#232B3E] font-mono text-[12px] font-bold flex items-center justify-between ${style.accent}`}>
+                <span>{isEn ? `Explore ${mod.id} Architecture` : `查看 ${mod.id} 模块详情`}</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- SECTION 4 (T7/T9): CHAPTER 06 — OBSERVING U.S. BRANDS & FEATURED WORK PORTFOLIO -->
+    <section id="featured-work" data-section-id="featured-work" class="border-t border-[#232B3E] pt-16">
+      <div class="max-w-4xl mb-10">
+        <div class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-2">
+          {isEn ? '06 // OBSERVING U.S. BRANDS & FEATURED WORK' : '06 // OBSERVING U.S. BRANDS · 代表性实证作品集'}
+        </div>
+        <h2 class="font-sans font-extrabold text-[28px] sm:text-[38px] text-slate-100 leading-tight mb-4">
+          {isEn
+            ? 'Proof of Work: Dissecting U.S. Brands to Verify What Actually Scales'
+            : '用 BrandOS 重新观察美国品牌，并接受代表性作品的公开检验'}
+        </h2>
+        <p class="font-sans text-[15px] sm:text-[16px] text-slate-300 leading-[1.8]">
+          {isEn
+            ? 'Credentials show what I studied; published research shows how I think. By combining SEC 10-K filings, peer-reviewed literature, and U.S. shelf observation, I examine why durable brands maintain pricing discipline—and under what conditions those mechanics hold. Start with any question or inspect the six core portfolio pieces below:'
+            : '学历和证书证明我学过什么，而独立研究能让团队直接判断我如何拆解复杂问题。在 BrandOS Lab™，我结合 SEC 财报、学术文献与美国一线市场观察拆解真实商业权衡——不盲从成功叙事，而是先追问在什么边界下依然成立：'}
+        </p>
+      </div>
+
+      <!-- 4 Provocative Commercial Questions Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-12">
+        {diagnosticQuestions.map((dq, idx) => (
+          <a
+            href={getLocalizedPath(`/essays/${dq.slug}`, lang)}
+            data-ga-event="about_featured_work_click"
+            data-ga-params={gaParams({ essay_slug: dq.slug, competency_pillar: 'Diagnostic_Question', card_position: idx + 1 })}
+            class="min-w-0 bg-[#0A0D14] border border-[#232B3E] hover:border-cyan-500/60 rounded-xl px-5 py-4 flex items-center justify-between gap-4 transition-all group"
+          >
+            <span class="font-sans text-[14px] sm:text-[14.5px] font-semibold text-slate-200 group-hover:text-cyan-300 transition-colors leading-snug">
+              {dq.q}
+            </span>
+            <span class="font-mono text-[14px] text-cyan-400 shrink-0 group-hover:translate-x-1 transition-transform">→</span>
+          </a>
+        ))}
+      </div>
+
+      <!-- 6-Card Featured Work Proof-of-Work Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredPortfolio.map((work, idx) => (
+          <a
+            href={getLocalizedPath(`/essays/${work.slug}`, lang)}
+            data-ga-event="about_featured_work_click"
+            data-ga-params={gaParams({ essay_slug: work.slug, module_id: work.module, competency_pillar: work.pillar, card_position: idx + 1 })}
+            class="min-w-0 bg-[#111622] border border-[#232B3E] hover:border-cyan-400/70 rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 group hover:shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class={`font-mono text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${work.badgeColor}`}>
+                  {work.module}
+                </span>
+                <span class="font-mono text-[11px] text-slate-500">{work.readTime}</span>
+              </div>
+
+              <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                {work.pillar}
+              </div>
+
+              <h3 class="font-sans font-bold text-[17.5px] text-slate-100 group-hover:text-cyan-300 transition-colors leading-snug mb-3">
+                {work.title}
+              </h3>
+
+              <p class="font-sans text-[13.5px] text-slate-400 leading-relaxed mb-5">
+                {work.summary}
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-[#232B3E]">
+              <div class="bg-[#09090B] border border-[#232B3E] rounded-lg p-3 space-y-2">
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-400 block">
+                    {isEn ? 'FOR BRAND BUILDERS' : '对品牌方证明'}
+                  </span>
+                  <span class="font-sans text-[12px] text-slate-300 leading-snug block">
+                    {work.provesForBrands}
+                  </span>
+                </div>
+                <div class="pt-2 border-t border-[#1B2233]">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
+                    {isEn ? 'FOR HIRING TEAMS' : '对用人团队证明'}
+                  </span>
+                  <span class="font-sans text-[12px] text-slate-300 leading-snug block">
+                    {work.provesForTeams}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between font-mono text-[12px] font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">
+                <span>{isEn ? 'Read Case Study' : '阅读研究全文'}</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 5 (T10): CHAPTER 07 — LEARNING IN PUBLIC & LAB GUARDRAILS -->
+    <section id="learning-in-public" data-section-id="learning-in-public" class="border-t border-[#232B3E] pt-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-[#111622] border border-[#232B3E] rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-2">
+            {isEn ? '07 // LEARNING IN PUBLIC' : '07 // LEARNING IN PUBLIC · 为什么公开写作与开放研究'}
           </div>
-
-          <h3 class="font-sans text-[22px] sm:text-[24px] font-bold text-slate-100 mb-5 leading-snug">
+          <h2 class="font-sans font-extrabold text-[26px] sm:text-[34px] text-slate-100 leading-tight mb-5">
             {isEn
-              ? '“I am not an armchair theorist—nor an ad agency selling short-term traffic anxiety.”'
-              : '“我不是空谈理论的学者，也不是兜售流量焦虑的代运营中介。”'}
-          </h3>
-
-          <div class="space-y-4 font-sans text-slate-300 text-[15px] sm:text-[16px] leading-[1.8]">
+              ? 'Open-Access Field Notes as an Error-Correction Mechanism'
+              : '把研究过程摊在阳光下，让专业信任建立在充分信息之上'}
+          </h2>
+          <div class="space-y-4 font-sans text-[15px] sm:text-[16px] text-slate-300 leading-[1.82]">
             {isEn ? (
               <>
                 <p>
-                  For over a decade, I have operated on the front lines of cross-border commerce, managing tens of millions in global media spend.
+                  BrandOS started from a personal refusal to let twelve years of operational lessons, notes, and commercial audits scatter across forgotten folders. Writing is how I stress-test my own thinking: forcing a complex business dilemma onto the page requires returning to primary sources, checking filings, and exposing weak assumptions.
                 </p>
                 <p>
-                  Across those ten years, I watched remarkable manufacturers, engineering teams, and DTC founders bleed out inside zero-pricing-power price wars. Teams worked relentlessly to ship world-class hardware overseas, only to surrender most operating profit to ad platforms as rising “traffic rent.”
-                </p>
-                <p>
-                  Many blame “marketing” or “design,” yet the true root cause is <strong>systemic fragmentation</strong>: supply-chain experts do not model buyer memory, performance buyers do not audit causal incrementality, and visual agencies cannot architect commercial unit economics.
-                </p>
-                <p class="text-slate-100 font-semibold bg-[#09090B] p-4 rounded-xl border border-[#232B3E]">
-                  💡 Core Conviction:<br />
-                  <span class="text-cyan-400 font-normal">
-                    Ad spend resets to zero every night; mental equity compounds year after year. A real brand is not a registered mark or a clever font—it is what discerning global buyers search by name when a need arises.
-                  </span>
+                  I keep these monographs and case audits completely open-access rather than behind paywalls. Rather than asking you to trust a title or credential first, I’d rather let you inspect how I diagnose pricing, channels, and causal incrementality directly. You don’t need to agree with every conclusion—if one note surfaces an angle you hadn’t checked before, it has done its job.
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  我是一名在出海一线战壕里摸爬滚打 10 余年、操盘过数千万级海外投放预算的实战家。
+                  建立 BrandOS 最初的动机很朴素：我不希望过去十二年所学、所见与亲手检验过的商业判断，最终散落在电脑文件夹和不同工作经历里。写作是我深化理解的校准器——每当尝试把一个复杂商业问题讲透，都必须重新核对原始文献、公开财报与反例边界。
                 </p>
                 <p>
-                  在这 10 年里，我亲眼见证了无数优秀的中国工厂、研发团队与跨境卖家，在毫无定价权的低价红海中流尽最后一滴血。辛苦一年把货发到全世界，到年底一算账，大半利润全当作“保护费”交给了海外广告平台。
-                </p>
-                <p>
-                  许多人把失败归咎于“不懂海外营销”或“没做好设计”，但真正的病根在于<strong>认知与系统的割裂</strong> —— 懂供应链的不懂海外买家心智，懂买量投放的算不清因果增量，做视觉创意的做不出商业闭环。
-                </p>
-                <p class="text-slate-100 font-semibold bg-[#09090B] p-4 rounded-xl border border-[#232B3E]">
-                  💡 我们的核心信念：<br />
-                  <span class="text-cyan-400 font-normal">
-                    广告费是每天归零的消耗，而品牌心智是年年复利的资产。品牌不是注册一个商标或画一个好看的 Logo，而是让海外挑剔买家在搜索框主动敲下你的名字。
-                  </span>
+                  我将这里的品牌专著、周刊观察与商业拆解全部开放免费阅读。与其要求读者先相信我的背景标签，我更希望你能通过一篇研究直接判断我的思考方式与商业严谨度。这里不是交出标准答案的终点，而是一座随着实践持续进化、值得反复查阅的开放知识库。
                 </p>
               </>
             )}
           </div>
         </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[#111622] border border-[#232B3E] rounded-xl p-6">
+            <div class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-wider mb-1.5">
+              {isEn ? 'PRINCIPLE 01 • EVIDENCE OVER HYPE' : '研究准则 01 · 实证优先于口号'}
+            </div>
+            <p class="font-sans text-[14px] text-slate-300 leading-relaxed">
+              {isEn
+                ? 'Every thesis is grounded in primary filings, peer-reviewed marketing science, or testable holdouts—never absolute profit promises.'
+                : '重要结论尽量回溯一手财报、学术原典或可验证对照实验，拒绝“包治百病”的绝对化承诺。'}
+            </p>
+          </div>
+          <div class="bg-[#111622] border border-[#232B3E] rounded-xl p-6">
+            <div class="font-mono text-[11px] font-bold text-indigo-400 uppercase tracking-wider mb-1.5">
+              {isEn ? 'PRINCIPLE 02 • INTELLECTUAL HUMILITY' : '研究准则 02 · 诚实标明适用边界'}
+            </div>
+            <p class="font-sans text-[14px] text-slate-300 leading-relaxed">
+              {isEn
+                ? 'Stating where a framework breaks (price tiers, channel mix, cash cycles) creates more real trust than universal claims.'
+                : '主动拆解某种打法在什么毛利区间、客单价或渠道结构下会失效，才能真正帮团队少走弯路。'}
+            </p>
+          </div>
+          <div class="bg-[#111622] border border-[#232B3E] rounded-xl p-6">
+            <div class="font-mono text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">
+              {isEn ? 'PRINCIPLE 03 • SMALLEST USEFUL TEST' : '研究准则 03 · 收敛至最小可用测试'}
+            </div>
+            <p class="font-sans text-[14px] text-slate-300 leading-relaxed">
+              {isEn
+                ? 'Deep analysis should always end in a concrete 14-day test or Monday audit teams can run without betting the company.'
+                : '深度思考最终要落到可执行、低试错成本的 14 天验证动作或周会核对清单。'}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 3: 3 INVIOLABLE IRON LAWS -->
-    <section class="border-t border-[#232B3E] pt-16">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] block mb-2">
-          LABORATORY GUARDRAILS
-        </span>
-        <h2 class="font-sans font-extrabold text-[28px] sm:text-[38px] text-slate-100">
-          {isEn ? 'Three Inviolable Lab Guardrails' : '实验室三大铁律'}
-        </h2>
-        <p class="font-sans text-slate-400 text-[15px] sm:text-[16px] mt-2">
+    <!-- SECTION 6 (T9/T12): CHAPTER 08 — FIND YOUR STARTING POINT (4 ROLE-BASED READING PATHS) -->
+    <section id="reading-paths" data-section-id="reading-paths" class="border-t border-[#232B3E] pt-16">
+      <div class="max-w-3xl mb-10">
+        <div class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-2">
+          {isEn ? '08 // FIND YOUR STARTING POINT' : '08 // FIND YOUR STARTING POINT · 按角色选择阅读起点'}
+        </div>
+        <h2 class="font-sans font-extrabold text-[28px] sm:text-[38px] text-slate-100 leading-tight mb-3">
           {isEn
-            ? 'Every deliverable, research note, and strategy must pass strict scientific and commercial scrutiny.'
-            : '每一份交付、每一篇观察、每一个策略，必须经受住严格的科学与商业检验。'}
+            ? 'You Don’t Need to Read Everything From Scratch'
+            : '你不需要从头啃完整个体系，从正在面对的问题开始'}
+        </h2>
+        <p class="font-sans text-[15px] sm:text-[16px] text-slate-400 leading-relaxed">
+          {isEn
+            ? 'Choose the track aligned with your immediate priority—whether launching a brand, auditing channel margin, studying marketing science, or evaluating my fit for your team.'
+            : '无论你是准备出海的品牌创始人、关注毛利与 ROI 的操盘手，还是评估合作或岗位匹配度的用人团队，都可以按对应路径快速进入：'}
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        <div class="bg-[#111622] border border-[#232B3E] p-7 rounded-xl flex flex-col justify-between hover:border-cyan-500/50 transition-all group">
-          <div>
-            <div class="font-mono text-[24px] font-black text-cyan-400 mb-4 group-hover:scale-110 transition-transform origin-left">01</div>
-            <h3 class="font-sans text-[19px] font-bold text-slate-100 mb-3">
-              {isEn ? 'Empirical Evidence First' : '科学实证优先'}<br />
-              <span class="text-slate-400 text-[14px] font-normal font-mono">SCIENCE OVER MYTH</span>
-            </h3>
-            <p class="font-sans text-slate-300 text-[14px] leading-relaxed">
-              {isEn
-                ? 'No hype, no folklore. Grounded in Ehrenberg-Bass marketing science, Spence signaling economics, and Rubin causal statistics to dismantle fake-ROAS illusions.'
-                : '不谈玄学，不灌鸡汤。基于全球顶流同行评议学派（Ehrenberg-Bass、诺奖 Spence、哈佛 Rubin 因果统计），系统性击碎出海圈的买量谬误与虚假高 ROAS 幻觉。'}
-            </p>
-          </div>
-          <div class="mt-6 pt-3 border-t border-[#232B3E] font-mono text-[11px] text-cyan-400 font-bold uppercase">
-            {isEn ? '✓ Peer-Reviewed Citations' : '✓ 严谨同行评议背书'}
-          </div>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {readingPaths.map((path) => (
+          <div class={`min-w-0 bg-[#111622] border ${path.accent} rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors`}>
+            <div>
+              <div class={`font-mono text-[11px] font-extrabold uppercase tracking-wider mb-2 ${path.badgeClass}`}>
+                {path.badge}
+              </div>
+              <h3 class="font-sans font-bold text-[20px] text-slate-100 mb-2">
+                {path.title}
+              </h3>
+              <p class="font-sans text-[14px] text-slate-400 leading-relaxed mb-5">
+                {path.desc}
+              </p>
+            </div>
 
-        <div class="bg-[#111622] border border-[#232B3E] p-7 rounded-xl flex flex-col justify-between hover:border-indigo-500/50 transition-all group">
-          <div>
-            <div class="font-mono text-[24px] font-black text-indigo-400 mb-4 group-hover:scale-110 transition-transform origin-left">02</div>
-            <h3 class="font-sans text-[19px] font-bold text-slate-100 mb-3">
-              {isEn ? 'Systems Over Isolated Tactics' : '系统工程胜于碎片战术'}<br />
-              <span class="text-slate-400 text-[14px] font-normal font-mono">SYSTEM OVER TACTICS</span>
-            </h3>
-            <p class="font-sans text-slate-300 text-[14px] leading-relaxed">
-              {isEn
-                ? 'Replace scattered banner tweaks and ad hacks with the closed-loop 6-stage BrandOS™ pipeline—connecting CEP sensing, value pricing, conversion speed, and causal retention.'
-                : '用完整的 BrandOS™ 6 阶段操作系统取代零散的改图、测品或投流小技巧。从心智勘测、战略定价到复利留存，为企业建立可度量、可复利的长期护城河。'}
-            </p>
+            <div class="space-y-2.5 pt-4 border-t border-[#232B3E]">
+              {path.steps.map((step, sIdx) => {
+                const targetUrl = step.isModule
+                  ? getLocalizedPath(`/modules/${step.slug}`, lang)
+                  : getLocalizedPath(`/essays/${step.slug}`, lang);
+                return (
+                  <a
+                    href={targetUrl}
+                    data-ga-event="about_reading_path_click"
+                    data-ga-params={gaParams({ path_id: path.id, essay_slug: step.slug, step_order: sIdx + 1 })}
+                    class="flex items-center justify-between gap-3 bg-[#09090B] hover:bg-[#141C2E] border border-[#232B3E] hover:border-cyan-500/50 rounded-lg px-4 py-2.5 font-sans text-[13.5px] font-medium text-slate-200 hover:text-cyan-300 transition-all group"
+                  >
+                    <span>{step.label}</span>
+                    <span class="font-mono text-[12px] text-slate-500 group-hover:text-cyan-400 shrink-0">→</span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
-          <div class="mt-6 pt-3 border-t border-[#232B3E] font-mono text-[11px] text-indigo-400 font-bold uppercase">
-            {isEn ? '✓ 6-Stage Closed Loop' : '✓ 6 阶段全景闭环交付'}
-          </div>
-        </div>
-
-        <div class="bg-[#111622] border border-[#232B3E] p-7 rounded-xl flex flex-col justify-between hover:border-emerald-500/50 transition-all group">
-          <div>
-            <div class="font-mono text-[24px] font-black text-emerald-400 mb-4 group-hover:scale-110 transition-transform origin-left">03</div>
-            <h3 class="font-sans text-[19px] font-bold text-slate-100 mb-3">
-              {isEn ? 'P&L & Cognitive Alignment' : '商业分析与心智因果闭环'}<br />
-              <span class="text-slate-400 text-[14px] font-normal font-mono">MULTI-DISCIPLINARY RIGOR</span>
-            </h3>
-            <p class="font-sans text-slate-300 text-[14px] leading-relaxed">
-              {isEn
-                ? 'Bridge the silo between marketers who ignore unit economics and analysts who ignore human psychology—uniting CBAP modeling with operator-grade intuition.'
-                : '打破传统“做营销的不懂商业财务、做数据的不懂用户心智”的壁垒。以理科生的严谨建模 + 一线操盘手的敏锐触觉，输出高认知密度的商业智库。'}
-            </p>
-          </div>
-          <div class="mt-6 pt-3 border-t border-[#232B3E] font-mono text-[11px] text-emerald-400 font-bold uppercase">
-            {isEn ? '✓ Cross-Disciplinary Rigor' : '✓ 跨学科降维解构'}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
 
-    <!-- SECTION 4: EVOLUTION TIMELINE -->
-    <section class="border-t border-[#232B3E] pt-16">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] block mb-2">
-          METHODOLOGY EVOLUTION
-        </span>
-        <h2 class="font-sans font-extrabold text-[28px] sm:text-[38px] text-slate-100">
-          {isEn ? 'BrandOS™ Evolution Timeline' : 'BrandOS™ 演进历程'}
-        </h2>
-      </div>
-
-      <div class="max-w-3xl mx-auto space-y-6">
-        <div class="bg-[#111622] border border-[#232B3E] p-6 sm:p-7 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="font-mono text-[12px] text-rose-400 font-bold mb-1">2016 – 2020</div>
-            <h3 class="font-sans text-[18px] font-bold text-slate-100 mb-1">
-              {isEn ? 'Frontline Execution & Paid-Traffic Bottlenecks' : '战壕实操与百亿买量困局'}
-            </h3>
-            <p class="font-sans text-[14px] text-slate-400">
-              {isEn
-                ? 'Scaled cross-border DTC stores firsthand and witnessed the fragility of paid acquisition and margin-destroying price wars.'
-                : '深度操盘跨国电商与出海独立站，亲历买量模式的脆弱与恶性杀价，萌生用系统论重构品牌心智的构想。'}
-            </p>
-          </div>
-          <span class="font-mono text-[11px] text-slate-500 bg-[#09090B] px-3 py-1.5 rounded border border-[#232B3E] shrink-0 self-start sm:self-auto">
-            {isEn ? 'PHASE 01: DIAGNOSIS' : 'PHASE 01: 痛点觉醒'}
-          </span>
+    <!-- SECTION 7 (T11): CHAPTER 09 — ACADEMIC & PROFESSIONAL CREDENTIALS -->
+    <section id="credentials" data-section-id="credentials" class="border-t border-[#232B3E] pt-16">
+      <div class="max-w-3xl mb-10">
+        <div class="font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-2">
+          {isEn ? '09 // ACADEMIC & PROFESSIONAL CREDENTIALS' : '09 // ACADEMIC & PROFESSIONAL CREDENTIALS · 学术背景与专业凭证'}
         </div>
-
-        <div class="bg-[#111622] border border-[#232B3E] p-6 sm:p-7 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="font-mono text-[12px] text-indigo-400 font-bold mb-1">2021 – 2023</div>
-            <h3 class="font-sans text-[18px] font-bold text-slate-100 mb-1">
-              {isEn ? 'Cross-Disciplinary Synthesis' : '跨学科知识谱系融合'}
-            </h3>
-            <p class="font-sans text-[14px] text-slate-400">
-              {isEn
-                ? 'Graduate training in North American digital marketing and consulting engagements—synthesizing CBAP architecture, behavioral economics, causal inference, and BCG pricing science.'
-                : '北美数字营销深造与实战咨询，系统打通 CBAP 商业分析架构、行为经济学、因果数据统计与 BCG 定价科学体系。'}
-            </p>
-          </div>
-          <span class="font-mono text-[11px] text-slate-500 bg-[#09090B] px-3 py-1.5 rounded border border-[#232B3E] shrink-0 self-start sm:self-auto">
-            {isEn ? 'PHASE 02: SYNTHESIS' : 'PHASE 02: 体系熔铸'}
-          </span>
-        </div>
-
-        <div class="bg-[#111622] border-2 border-cyan-500/60 p-6 sm:p-7 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_0_30px_rgba(0,242,254,0.08)]">
-          <div>
-            <div class="font-mono text-[12px] text-cyan-400 font-bold mb-1">2024 – 2026</div>
-            <h3 class="font-sans text-[18px] font-bold text-slate-100 mb-1">
-              {isEn ? 'Launch of BrandOS™ Operating System' : 'BrandOS™ 操作系统发布'}
-            </h3>
-            <p class="font-sans text-[14px] text-slate-400">
-              {isEn
-                ? 'Founded BrandOS Lab™ to open-source the six-module architecture as an applied research institution for global high-margin DTC builders.'
-                : '创立品牌科学实验室™（BRANDOS LAB™），将 6 大核心工程模块公开化输出，为中国跨境出海提供权威科学智库。'}
-            </p>
-          </div>
-          <span class="font-mono text-[11px] text-[#09090B] bg-cyan-400 font-black px-3 py-1.5 rounded shrink-0 self-start sm:self-auto uppercase">
-            {isEn ? 'PHASE 03: LIVE LAUNCH' : 'PHASE 03: 全面发布'}
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: CTA -->
-    <section class="border-t border-[#232B3E] pt-16">
-      <div class="bg-gradient-to-b from-[#111622] to-[#0A0D14] border-2 border-cyan-500/50 rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden shadow-[0_0_50px_rgba(0,242,254,0.12)]">
-        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-cyan-950/80 border border-cyan-500/40 rounded-full font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-          {isEn ? 'DIRECT COMMUNICATION // CONNECT WITH RAN ZHONG' : 'DIRECT COMMUNICATION // 与发起人建立深度连接'}
-        </div>
-
-        <h2 class="font-sans font-black text-[28px] sm:text-[38px] md:text-[44px] text-slate-100 mb-6 tracking-tight leading-[1.25] max-w-3xl mx-auto">
-          {isEn ? (
-            <>
-              Leave price wars behind—<br class="hidden sm:inline" />
-              <span class="bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent">
-                start building your brand moat today.
-              </span>
-            </>
-          ) : (
-            <>
-              与其在价格战里继续内卷，<br class="hidden sm:inline" />
-              <span class="bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent">
-                不如从今天开启你的品牌之路。
-              </span>
-            </>
-          )}
-        </h2>
-
-        <p class="font-sans text-slate-300 text-[15px] sm:text-[17px] max-w-2xl mx-auto leading-relaxed mb-10">
+        <h2 class="font-sans font-extrabold text-[28px] sm:text-[38px] text-slate-100 leading-tight mb-3">
           {isEn
-            ? 'For brand architecture strategy, business analysis, causal measurement, or research collaboration, email directly.'
-            : '深度出海品牌战略探讨、商业分析咨询与学术交流，欢迎直接来信。'}
+            ? 'Verified Credentials Across Business Analysis, Product, Data & Retail Media'
+            : '横跨商业分析、产品开发、数据科学、AI 与零售测量的专业训练'}
+        </h2>
+        <p class="font-sans text-[15px] text-slate-400 leading-relaxed">
+          {isEn
+            ? 'Each credential marks a working baseline—the real value comes from applying and pressure-testing these disciplines inside live commercial systems.'
+            : '每一项专业训练都是理解商业的新起点；真正的价值来自在真实商业环境中不断应用、修正与沉淀。'}
         </p>
+      </div>
 
-        <div class="flex justify-center">
-          <a
-            href={mailtoHref}
-            class="inline-flex items-center gap-3 bg-slate-100 hover:bg-[#00F2FE] text-[#09090B] px-8 sm:px-10 py-4 sm:py-4.5 rounded-xl font-mono text-[14px] sm:text-[15px] font-extrabold uppercase tracking-wider transition-all duration-300 hover:shadow-[0_0_35px_rgba(0,242,254,0.45)] hover:scale-[1.02] group"
-          >
-            <svg class="w-4 h-4 text-[#09090B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-            </svg>
-            <span>{isEn ? 'Consult Founder' : '马上咨询'}</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </a>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Column: Education & Verifiable Interactive Credentials (Tier 1 + Tier 2 Education) -->
+        <div class="lg:col-span-7 bg-[#111622] border border-[#232B3E] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[#232B3E]">
+              <div>
+                <h3 class="font-sans text-[22px] font-black text-slate-100">
+                  {isEn ? 'Ran Zhong' : '钟然 (Ran Zhong)'}
+                </h3>
+                <div class="font-mono text-[11.5px] font-bold text-cyan-400 uppercase tracking-wider mt-0.5">
+                  {isEn ? 'FOUNDER & PRINCIPAL ARCHITECT // BRANDOS LAB™' : 'FOUNDER & PRINCIPAL ARCHITECT // 品牌科学实验室™'}
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/zhongran/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="about_linkedin_click"
+                data-ga-params={gaParams({ placement: 'credentials_header', link_url: 'https://www.linkedin.com/in/zhongran/' })}
+                class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#09090B] border border-[#232B3E] hover:border-cyan-400 text-slate-200 hover:text-cyan-400 font-mono text-[12px] font-bold transition-colors"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>{isEn ? 'LinkedIn Profile ↗' : 'LinkedIn 职业履历 ↗'}</span>
+              </a>
+            </div>
+
+            <!-- Interactive Tier-1 Verifiable Certificates -->
+            <div class="space-y-3 mb-6">
+              <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                {isEn ? 'VERIFIABLE CERTIFICATES (CLICK TO INSPECT)' : '可在线核验证书（点击查验原件或官方徽章）'}
+              </div>
+
+              <button
+                type="button"
+                id="open-cbap-modal"
+                data-ga-event="about_credential_click"
+                data-ga-params={gaParams({ credential_id: 'cbap_modal', verification_type: 'modal_open' })}
+                class="w-full min-h-[44px] flex items-center justify-between bg-[#09090B] hover:bg-indigo-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-indigo-400/80 transition-all text-left group cursor-pointer"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="text-indigo-400 font-mono font-bold text-[14px]">📐</span>
+                  <div>
+                    <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-indigo-300 transition-colors">
+                      CBAP® — Certified Business Analysis Professional
+                    </div>
+                    <div class="font-sans text-[12px] text-slate-400">
+                      {isEn ? 'International Institute of Business Analysis (IIBA®) • View Certificate' : 'IIBA® 国际注册商业分析师 • 点击预览证书'}
+                    </div>
+                  </div>
+                </div>
+                <span class="text-indigo-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
+              </button>
+
+              <a
+                href="https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="about_credential_click"
+                data-ga-params={gaParams({ credential_id: 'google_dm_credly', verification_type: 'external_credly' })}
+                class="min-h-[44px] flex items-center justify-between bg-[#09090B] hover:bg-amber-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-amber-400/80 transition-all group"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="text-amber-400 font-mono font-bold text-[14px]">📈</span>
+                  <div>
+                    <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-amber-300 transition-colors">
+                      Google Digital Marketing & E-Commerce
+                    </div>
+                    <div class="font-sans text-[12px] text-slate-400">
+                      {isEn ? 'Google Professional Certificate • Credly Verified' : '谷歌数字营销与电商专业认证 • Credly 官方验证'}
+                    </div>
+                  </div>
+                </div>
+                <span class="text-amber-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
+              </a>
+
+              <a
+                href="https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="about_credential_click"
+                data-ga-params={gaParams({ credential_id: 'google_da_credly', verification_type: 'external_credly' })}
+                class="min-h-[44px] flex items-center justify-between bg-[#09090B] hover:bg-emerald-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-emerald-400/80 transition-all group"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="text-emerald-400 font-mono font-bold text-[14px]">📊</span>
+                  <div>
+                    <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-emerald-300 transition-colors">
+                      Google Data Analytics
+                    </div>
+                    <div class="font-sans text-[12px] text-slate-400">
+                      {isEn ? 'Google Professional Certificate • Credly Verified' : '谷歌数据分析专业认证 • Credly 官方验证'}
+                    </div>
+                  </div>
+                </div>
+                <span class="text-emerald-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#232B3E] font-mono text-[11px] text-slate-500 flex flex-wrap justify-between gap-2">
+            <span>LOCATION: WASHINGTON, UNITED STATES</span>
+            <span>BILINGUAL: ENGLISH · 中文</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Static Education & Tier-2 Specialized Certifications (Zero Dead Links) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <!-- Academic Degrees (Static) -->
+          <div class="bg-[#111622] border border-[#232B3E] rounded-2xl p-6 space-y-4">
+            <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400">
+              {isEn ? 'EDUCATION' : '教育背景'}
+            </div>
+            <div class="bg-[#09090B] border border-[#232B3E] rounded-xl p-4">
+              <div class="font-sans font-bold text-[14.5px] text-slate-100">
+                {isEn ? 'M.S. in Digital Marketing & Media (North America)' : '北美数字营销与媒体硕士'}
+              </div>
+              <div class="font-sans text-[12.5px] text-slate-400 mt-1">
+                {isEn ? 'Graduate focus on brand strategy, media analytics & U.S. consumer behavior' : 'Digital Marketing and Media · 专注品牌战略、媒体测量与北美消费洞察'}
+              </div>
+            </div>
+            <div class="bg-[#09090B] border border-[#232B3E] rounded-xl p-4">
+              <div class="font-sans font-bold text-[14.5px] text-slate-100">
+                {isEn ? 'Dual B.S. in Computer Networking & International Economics and Trade' : '计算机网络与国际经济贸易双学士'}
+              </div>
+              <div class="font-sans text-[12.5px] text-slate-400 mt-1">
+                {isEn ? 'Technical systems thinking paired with international trade & economics' : '工科系统工程训练 × 国际贸易与跨国商业经济底座'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain Certifications & Industry Association (Static Non-Clickable Cards) -->
+          <div class="bg-[#111622] border border-[#232B3E] rounded-2xl p-6 flex-grow">
+            <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-4">
+              {isEn ? 'PRODUCT, AI, RETAIL MEDIA & ASSOCIATION' : '产品管理、AI、零售媒体与行业协会'}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
+                <div class="font-mono text-[10px] text-indigo-400 font-bold uppercase">PDMA · PRODUCT MANAGEMENT</div>
+                <div class="font-sans text-[13.5px] font-semibold text-slate-100">
+                  {isEn ? 'NPDP — New Product Development Professional' : 'NPDP — 国际注册新产品开发专业认证'}
+                </div>
+              </div>
+              <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
+                <div class="font-mono text-[10px] text-amber-400 font-bold uppercase">GOOGLE · APPLIED AI</div>
+                <div class="font-sans text-[13.5px] font-semibold text-slate-100">Google AI Essentials</div>
+              </div>
+              <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
+                <div class="font-mono text-[10px] text-cyan-400 font-bold uppercase">AMAZON ADS · RETAIL MEDIA</div>
+                <div class="font-sans text-[13.5px] font-semibold text-slate-100">
+                  Amazon Sponsored Ads Advanced Certification
+                </div>
+              </div>
+              <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
+                <div class="font-mono text-[10px] text-emerald-400 font-bold uppercase">AMAZON ADS · ATTRIBUTION</div>
+                <div class="font-sans text-[13.5px] font-semibold text-slate-100">
+                  Amazon Marketing Cloud (AMC) Certification
+                </div>
+              </div>
+              <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
+                <div class="font-mono text-[10px] text-slate-400 font-bold uppercase">INDUSTRY COMMUNITY</div>
+                <div class="font-sans text-[13.5px] font-semibold text-slate-100">
+                  American Marketing Association — New York Chapter
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 (T12): CHAPTER 10 — CLOSING MANIFESTO & DUAL-TRACK CONVERSION HUB -->
+    <section id="connect-ran" data-section-id="connect-ran" class="border-t border-[#232B3E] pt-16">
+      <div class="bg-gradient-to-b from-[#111622] to-[#0A0D14] border-2 border-cyan-500/45 rounded-3xl p-7 sm:p-12 lg:p-14 relative overflow-hidden shadow-[0_0_50px_rgba(0,242,254,0.1)]">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto">
+          <div class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-cyan-950/80 border border-cyan-500/40 rounded-full font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span>{isEn ? '10 // FROM GREAT PRODUCTS TO GREAT BRANDS' : '10 // FROM GREAT PRODUCTS TO GREAT BRANDS'}</span>
+            </div>
+
+            <h2 class="font-sans font-black text-[28px] sm:text-[38px] md:text-[44px] text-slate-100 mb-5 tracking-tight leading-[1.22]">
+              {isEn ? (
+                <>
+                  Great Products Deserve{' '}
+                  <span class="bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent">
+                    More Competitive Brands.
+                  </span>
+                </>
+              ) : (
+                <>
+                  让好的产品，成为{' '}
+                  <span class="bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent">
+                    更有竞争力的品牌。
+                  </span>
+                </>
+              )}
+            </h2>
+
+            <p class="font-sans text-slate-300 text-[15px] sm:text-[17px] leading-[1.8] max-w-3xl mx-auto">
+              {isEn
+                ? 'Durable brands win when product engineering, consumer memory, unit economics, and causal measurement operate together. Whether you are scaling across U.S. retail channels or hiring for an analytical, cross-functional marketing and growth role, I welcome direct conversations grounded in real problems.'
+                : '从中国国际贸易与跨境电商，到美国求学与本土品牌全渠道实践，我始终相信产品与供应链实力能够转化为更具长期壁垒的品牌竞争力。如果你正在探索美国市场与品牌增长，或你的团队正在寻找连接品牌战略、商业分析、数字营销与 AI 应用的合作伙伴，欢迎进一步交流。'}
+            </p>
+          </div>
+
+          <!-- 4 Research & Collaboration Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+            {collaborationAreas.map((area) => (
+              <div class="bg-[#09090B]/90 border border-[#232B3E] rounded-xl p-5">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="font-mono text-[12px] font-black text-cyan-400">{area.num}</span>
+                  <h3 class="font-sans font-bold text-[15.5px] text-slate-100">{area.title}</h3>
+                </div>
+                <p class="font-sans text-[13.5px] text-slate-400 leading-relaxed">{area.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <!-- Dual-Track Primary Conversion CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-6">
+            <a
+              href={projectMailtoHref}
+              data-ga-event="about_project_contact_click"
+              data-ga-params={gaParams({ placement: 'conversion_hub', contact_method: 'mailto', intent: 'brand_advisory' })}
+              class="inline-flex items-center justify-center gap-2.5 min-h-[48px] bg-slate-100 hover:bg-[#00F2FE] text-[#09090B] px-7 py-3.5 rounded-xl font-mono text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wider transition-all duration-200 hover:shadow-[0_0_30px_rgba(0,242,254,0.4)] group"
+            >
+              <span>{isEn ? 'Advisory & Project Inquiries' : '项目咨询与合作'}</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+
+            <a
+              href={careerMailtoHref}
+              data-ga-event="about_career_contact_click"
+              data-ga-params={gaParams({ placement: 'conversion_hub', contact_method: 'mailto', intent: 'career_leadership' })}
+              class="inline-flex items-center justify-center gap-2.5 min-h-[48px] bg-[#09090B] hover:bg-[#141D30] text-slate-100 border border-cyan-500/60 hover:border-cyan-400 px-7 py-3.5 rounded-xl font-mono text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wider transition-all duration-200 group"
+            >
+              <span>{isEn ? 'Career & Team Conversations' : '职业机会与交流'}</span>
+              <span class="text-cyan-400 group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Secondary Retention & Trust Signals -->
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] font-mono text-slate-400 mb-8">
+            <a
+              href="https://www.linkedin.com/in/zhongran/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ga-event="about_linkedin_click"
+              data-ga-params={gaParams({ placement: 'conversion_hub', link_url: 'https://www.linkedin.com/in/zhongran/' })}
+              class="text-cyan-400 hover:text-cyan-300 font-bold"
+            >
+              LinkedIn (linkedin.com/in/zhongran) ↗
+            </a>
+            <span class="text-slate-600">•</span>
+            <a
+              href={essaysIndexHref}
+              class="text-slate-300 hover:text-cyan-300 font-bold"
+            >
+              {isEn ? 'Browse Full Brand Notes Archive →' : '浏览全部品牌研究库 →'}
+            </a>
+          </div>
+
+          <div class="pt-6 border-t border-[#232B3E] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+              <div class="font-sans font-bold text-[15px] text-slate-100">
+                {isEn ? 'Ran Zhong · Founder of BrandOS Lab™' : '钟然 Ran Zhong · Founder of BrandOS Lab™'}
+              </div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">
+                Washington, United States · Learn. Apply. Research. Evolve.
+              </div>
+            </div>
+            <div class="font-mono text-[11.5px] text-slate-400 bg-[#09090B] border border-[#232B3E] px-4 py-2 rounded-lg">
+              {isEn
+                ? 'Bookmark (Ctrl/Cmd + D) for future strategy & P&L reference'
+                : '按 Ctrl / Cmd + D 收藏本站，遇到商业难题时随时回访查阅'}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -534,7 +1493,7 @@ const mailtoHref = isEn
         <button
           id="close-cbap-modal"
           type="button"
-          class="text-slate-400 hover:text-cyan-400 font-mono text-[20px] font-bold w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#182030] transition-colors"
+          class="text-slate-400 hover:text-cyan-400 font-mono text-[20px] font-bold w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[#182030] transition-colors"
           aria-label={isEn ? 'Close certificate preview' : '关闭证书预览'}
         >
           ✕
@@ -558,6 +1517,9 @@ const mailtoHref = isEn
         <a
           href="/images/cbap_certificate.jpg"
           target="_blank"
+          rel="noopener noreferrer"
+          data-ga-event="about_credential_click"
+          data-ga-params={gaParams({ credential_id: 'cbap_full_image', verification_type: 'modal_full_image' })}
           class="font-mono text-[12px] font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
         >
           <span>{isEn ? 'Open Full-Resolution Image' : '在新标签页中查看原图高清版'}</span>
@@ -568,42 +1530,149 @@ const mailtoHref = isEn
   </div>
 
   <script>
-    function setupCbapModal() {
+    let activeController: AbortController | null = null;
+    let initializedRoot: HTMLElement | null = null;
+
+    function emitAboutEvent(eventName: string, params: Record<string, unknown> = {}) {
+      const root = document.getElementById('about-page-root');
+      const pageLang = root?.getAttribute('data-lang') || 'zh';
+      const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtagFn === 'function') {
+        gtagFn('event', eventName, {
+          page_language: pageLang,
+          page_path: window.location.pathname,
+          transport_type: 'beacon',
+          ...params,
+        });
+      }
+    }
+
+    function initAboutPage() {
+      const root = document.getElementById('about-page-root');
+      if (!root || root === initializedRoot) return;
+
+      activeController?.abort();
+      activeController = new AbortController();
+      initializedRoot = root;
+      const { signal } = activeController;
+
+      // 1. Delegated GA4 tracking across root + modal
+      const trackClick = (e: Event) => {
+        const target = e.target as Element | null;
+        const trigger = target?.closest('[data-ga-event]') as HTMLElement | null;
+        if (!trigger) return;
+        const eventName = trigger.getAttribute('data-ga-event');
+        if (!eventName) return;
+        let parsed: Record<string, unknown> = {};
+        const rawParams = trigger.getAttribute('data-ga-params');
+        if (rawParams) {
+          try {
+            parsed = JSON.parse(rawParams) as Record<string, unknown>;
+          } catch (_) {
+            parsed = {};
+          }
+        }
+        if (trigger instanceof HTMLAnchorElement && trigger.href) {
+          parsed.link_url = trigger.getAttribute('href') || trigger.href;
+        }
+        emitAboutEvent(eventName, parsed);
+      };
+
+      root.addEventListener('click', trackClick, { signal });
+
+      // 2. CBAP Certificate Modal
       const openBtn = document.getElementById('open-cbap-modal');
       const closeBtn = document.getElementById('close-cbap-modal');
       const modal = document.getElementById('cbap-modal');
 
-      if (!openBtn || !closeBtn || !modal) return;
+      if (modal) {
+        modal.addEventListener('click', trackClick, { signal });
 
-      const openModal = () => {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
+        const openModal = () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        };
+
+        const closeModal = () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        };
+
+        openBtn?.addEventListener('click', openModal, { signal });
+        closeBtn?.addEventListener('click', closeModal, { signal });
+        modal.addEventListener(
+          'click',
+          (e) => {
+            if (e.target === modal) closeModal();
+          },
+          { signal }
+        );
+        document.addEventListener(
+          'keydown',
+          (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+              closeModal();
+            }
+          },
+          { signal }
+        );
+      }
+
+      // 3. Scroll Depth Observer (25%, 50%, 75%, 90%)
+      const thresholds = [25, 50, 75, 90];
+      const firedThresholds = new Set<number>();
+      let rafPending = false;
+
+      const getDeepestVisibleSection = () => {
+        const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-section-id]'));
+        let deepest = 'about-hero';
+        const viewportBottom = window.innerHeight * 0.85;
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= viewportBottom) {
+            deepest = sec.getAttribute('data-section-id') || deepest;
+          }
+        }
+        return deepest;
       };
 
-      const closeModal = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
+      const checkScrollDepth = () => {
+        rafPending = false;
+        const docEl = document.documentElement;
+        const maxScroll = docEl.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) return;
+        const pct = Math.min(100, Math.round((window.scrollY / maxScroll) * 100));
+        const maxSectionSeen = getDeepestVisibleSection();
+
+        for (const t of thresholds) {
+          if (pct >= t && !firedThresholds.has(t)) {
+            firedThresholds.add(t);
+            emitAboutEvent('about_scroll_depth', {
+              percent_scrolled: t,
+              max_section_seen: maxSectionSeen,
+            });
+          }
+        }
       };
 
-      openBtn.addEventListener('click', openModal);
-      closeBtn.addEventListener('click', closeModal);
+      const onScroll = () => {
+        if (rafPending || firedThresholds.size === thresholds.length) return;
+        rafPending = true;
+        window.requestAnimationFrame(checkScrollDepth);
+      };
 
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          closeModal();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-          closeModal();
-        }
-      });
+      window.addEventListener('scroll', onScroll, { signal, passive: true });
+      checkScrollDepth();
     }
 
-    setupCbapModal();
-    document.addEventListener('astro:page-load', setupCbapModal);
+    initAboutPage();
+    document.addEventListener('astro:page-load', initAboutPage);
+    document.addEventListener('astro:before-swap', () => {
+      activeController?.abort();
+      initializedRoot = null;
+      document.body.style.overflow = '';
+    });
   </script>
 </Layout>

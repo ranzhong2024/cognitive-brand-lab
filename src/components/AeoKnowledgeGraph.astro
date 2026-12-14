@@ -65,7 +65,7 @@ const organizationNode = {
     "@id": founderId,
     "name": isEn ? "Ran Zhong" : "钟然",
     "alternateName": ["Ran Zhong", "Ran", "钟然", "Ran (然)", "Ran BrandOS Architect"],
-    "jobTitle": "Principal BrandOS Architect & Founder",
+    "jobTitle": isEn ? "Founder & Principal Brand Systems Architect" : "BrandOS Lab™ 发起人兼首席品牌架构师",
     "url": `${siteUrl}${getLocalizedPath('/about', lang)}`,
     "sameAs": [
       "https://www.linkedin.com/in/zhongran/",
@@ -74,13 +74,22 @@ const organizationNode = {
     ],
     "knowsLanguage": ["zh-CN", "en"],
     "worksFor": { "@id": orgId },
+    "memberOf": {
+      "@type": "Organization",
+      "name": "American Marketing Association — New York Chapter (AMA NY)"
+    },
     "description": isEn
-      ? "Founder and Principal Architect of BrandOS Lab™. M.S. in Digital Marketing (US), IIBA CBAP Certified Business Analysis Professional, and holder of Google Data Analytics and Digital Marketing & E-commerce Professional Certificates."
-      : "品牌科学实验室™ 发起人兼首席架构师。北美数字营销硕士，持有 IIBA CBAP 国际注册商业分析师资质与 Google 顶尖数据分析/数字营销专业认证体系。",
+      ? "Founder of BrandOS Lab™. 12 years across US–China commerce and U.S. omnichannel marketing (Amazon, Home Depot, Lowe's). M.S. in Digital Marketing & Media (North America), Dual B.S. in Computer Networking & International Economics and Trade, CBAP, NPDP, Google Data/Marketing/AI, and Amazon Ads Advanced & AMC certified."
+      : "品牌科学实验室™（BrandOS Lab™）发起人。拥有 12 年中美跨境贸易、电商及美国本土全渠道营销实践（Amazon、Home Depot、Lowe's）。北美数字营销与媒体硕士、计算机网络与国际经济贸易双学士，持 CBAP、NPDP、Google 与 Amazon 营销测量多项认证。",
     "hasCredential": [
       {
         "@type": "EducationalOccupationalCredential",
-        "name": isEn ? "M.S. in Digital Marketing (North America)" : "北美数字营销硕士 (M.S. in Digital Marketing)",
+        "name": isEn ? "M.S. in Digital Marketing & Media (North America)" : "北美数字营销与媒体硕士 (M.S. in Digital Marketing & Media)",
+        "credentialCategory": "degree"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": isEn ? "Dual B.S. in Computer Networking & International Economics and Trade" : "计算机网络与国际经济贸易双学士",
         "credentialCategory": "degree"
       },
       {
@@ -92,6 +101,12 @@ const organizationNode = {
       },
       {
         "@type": "EducationalOccupationalCredential",
+        "name": "NPDP (New Product Development Professional)",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "PDMA (Product Development and Management Association)" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
         "name": "Google Data Analytics Professional Certificate",
         "credentialCategory": "certification",
         "recognizedBy": { "@type": "Organization", "name": "Google" },
@@ -99,27 +114,48 @@ const organizationNode = {
       },
       {
         "@type": "EducationalOccupationalCredential",
-        "name": "Google Digital Marketing & E-commerce Professional Certificate",
+        "name": "Google Digital Marketing & E-Commerce Professional Certificate",
         "credentialCategory": "certification",
         "recognizedBy": { "@type": "Organization", "name": "Google" },
         "url": "https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Google AI Essentials",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "Google" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Amazon Sponsored Ads Advanced Certification",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "Amazon Ads" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Amazon Marketing Cloud Certification",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "Amazon Ads" }
       }
     ],
     "knowsAbout": [
-      "Brand Operating Systems",
+      "Brand Operating Systems (BrandOS)",
+      "Omnichannel Digital Marketing (Amazon, Home Depot, Lowe's)",
+      "Retail Media & Commercial Growth Analytics",
       "Customer-Based Brand Equity (CBBE)",
       "Byron Sharp Distinctive Brand Assets (DBAs)",
-      "Category Entry Points (CEPs)",
+      "Category Entry Points (CEPs) & Brand Perceptual Mapping",
       "Clayton Christensen Jobs-To-Be-Done (JTBD)",
       "Spence Costly Signaling Theory",
       "Transaction Cost Economics (TCE)",
       "Strategic Value Pricing & Price Waterfall",
+      "New Product Development (NPDP) & CBAP Business Analysis",
       "Prospect Theory & Behavioral Economics",
       "Meta Andromeda Algorithmic Ads Retrieval",
-      "Meta DLRM Algorithmic Recommendation Auctions",
       "MECLABS Conversion Heuristic",
       "Answer Engine Optimization (AEO)",
       "Donald Rubin Causal Inference & Geo-Lift Experimentation",
+      "AI Workflow Automation for Market Research & Ad Diagnostics",
       "BG/NBD Customer Lifetime Value Models"
     ]
   },
