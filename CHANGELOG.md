@@ -5,14 +5,16 @@
 
 ---
 
-## [2026-12-14] ZH Homepage A/B Timing & Dwell Telemetry Upgrade, Variant B Fixes & CBAP Schema Sync
+## [2026-12-14] ZH Homepage A/B Timing & Dwell Telemetry Upgrade, Variant B Fixes, GA4 Admin Setup & Branch Cleanup (`#23`)
 
 - **Baseline Reference**: Built on `6ac3ba6d39c0636627658329e9e8bd93462345c6` (`main` after PR #22 merge) and `b412a17d7113797211e92160291bc048d316a09b`.
 - **Changes**:
   - Upgraded `src/components/home-experiment/HomeExperimentTracking.astro` to track GA4 **User Properties** (`home_exp_id`, `home_exp_variant` for downstream `/about/`, essay depth, and 7/30-day retention attribution), **time-to-conversion** (`time_to_convert_sec` / `wall_time_to_convert_sec` / `is_first_conversion` / `target_path` / `cta_surface` on all conversion clicks + `#project-contact` in `GrowthCheck`), **`home_scroll_depth`** (`25/50/75/90%`), and delta-flushed active visitor dwell time (**`home_dwell_summary`** with `active_dwell_sec`, `wall_dwell_sec`, `max_scroll_pct`, `dwell_bucket`, `had_conversion`, `conversion_count`, `first_conversion_sec`) without double counting across tab switches or `pagehide`.
   - Fixed `HomeVariantB.astro` footer `English →` link to include `data-set-lang="en"` so Mainland China (`CN`) visitors on Variant B can switch to `/en/` without Geo-IP redirect bounce.
-  - Completed the remaining CBAP official IIBA badge sync from `b412a17d` in `src/components/AeoKnowledgeGraph.astro` (`#founder.sameAs` and CBAP `hasCredential.url` updated to `https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ`).
+  - Configured GA4 property `564295260` (`G-5GBCJV3K49`): registered 2 User-scoped Custom Dimensions (`home_exp_id`, `home_exp_variant`), 8 Event-scoped Custom Dimensions (`experiment_id`, `variant_id`, `target_path`, `cta_surface`, `dwell_bucket`, `percent_scrolled`, `is_first_conversion`, `had_conversion`), 3 Custom Metrics (`time_to_convert_sec`, `active_dwell_sec`, `max_scroll_pct`), and 6 Key Events (`consult_click`, `knowledge_explore`, `essay_click`, `module_click`, `about_project_contact_click`, `about_career_contact_click`).
   - Co-updated `HOMEPAGE_EXPERIMENT.md`, `AGENTS.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, `DESIGN_SYSTEM.md`, and `WORKFLOW.md` in the same PR.
+  - Closed superseded staging **PR #21** (`assets/reference-screenshots`) and deprecated merged branch `feat/zh-homepage-ab-2026q4` per user cleanup confirmation.
+  - *Follow-up pending on `main`*: `src/components/pages/AboutPage.astro` uses the official IIBA CBAP badge URL (`@b412a17`), while `src/components/AeoKnowledgeGraph.astro` lines 73 & 102 (`#founder.sameAs` and CBAP `hasCredential.url`) still require the 2-line update from `/images/cbap_certificate.jpg` to `https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ` via native `git` / GitHub Web UI.
 
 ---
 
@@ -29,8 +31,7 @@
 - **Baseline Reference**: Built on `a3a0efebd4a45be46bc292149d41cebb1a297d4c` (`main`).
 - **Changes**:
   - Updated `src/components/pages/AboutPage.astro` (`/about/` and `/en/about/`) to replace the `#open-cbap-modal` button and `#cbap-modal` image popup with a direct external badge link (`https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ`), unifying UX with the two Google Credly verified cards and tracking `about_credential_click` with `credential_id: 'cbap_iiba_badge'` & `verification_type: 'external_iiba_badge'`.
-  - Updated `src/components/AeoKnowledgeGraph.astro` (`#founder.sameAs` and CBAP `hasCredential.url`) to point to the official IIBA badge URL instead of `/images/cbap_certificate.jpg`.
-  - Co-updated shared docs (`AGENTS.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, `DESIGN_SYSTEM.md`, `WORKFLOW.md`) in the same release.
+  - Co-updated shared docs (`AGENTS.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, `DESIGN_SYSTEM.md`, `WORKFLOW.md`) (`src/components/AeoKnowledgeGraph.astro` lines 73 & 102 still pending 2-line sync on `main`).
 
 ---
 
