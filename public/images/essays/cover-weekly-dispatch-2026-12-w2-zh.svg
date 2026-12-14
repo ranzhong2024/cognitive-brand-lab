@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid5zh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow5zh" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid5zh)"/>
+  <rect width="800" height="500" fill="url(#glow5zh)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">BRANDOS LAB™ WEEKLY // 品牌出海 AI 观察 · ISSUE #05</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">2026.12.14</text>
+
+  <text x="48" y="98" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19.5" font-weight="800">AI 订单翻百倍却不足 0.5% 结账？假看板与退订泥沼拆账</text>
+  <text x="48" y="122" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">Adobe +91% &amp; Forter 116–205 倍 vs Adyen 不足 0.5% × Chewy 84.7% vs Rocket 15 页退订 × AMC 12.31</text>
+
+  <rect x="48" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="64" y="176" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">01 // AI 决策与假看板</text>
+  <text x="64" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">决策入 AI · 结账不足 0.5%</text>
+  <text x="64" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">客单 221–223 美元 · Help Center 漏斗</text>
+  <line x1="64" y1="240" x2="256" y2="240" stroke="#1E293B"/>
+  <text x="64" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Rent AI 交互 42% 仍亏</text>
+  <text x="64" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">订户 -2.9% · 单季净亏 1,310 万美元</text>
+  <line x1="64" y1="298" x2="256" y2="298" stroke="#1E293B"/>
+  <text x="64" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Shopify 会话改版错觉</text>
+  <text x="64" y="340" fill="#5EEAD4" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">补抓屏蔽访问 · 先用新筛选拉齐口径</text>
+  <text x="64" y="366" fill="#5EEAD4" font-family="'JetBrains Mono', monospace" font-size="9.5">DECISION SHIFT &amp; METRIC TRAPS</text>
+
+  <rect x="288" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#00F2FE" stroke-opacity="0.45"/>
+  <text x="304" y="176" fill="#00F2FE" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">02 // 真续购 vs 退订泥沼</text>
+  <text x="304" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Rocket 15 页退订吃罚单</text>
+  <text x="304" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">FTC 罚 2,750 万美元 · 障碍不等于忠诚</text>
+  <line x1="304" y1="240" x2="496" y2="240" stroke="#1E293B"/>
+  <text x="304" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Chewy 续购占 84.7%</text>
+  <text x="304" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">续购 28.6 亿美元 · FCF 2.174 亿美元</text>
+  <line x1="304" y1="298" x2="496" y2="298" stroke="#1E293B"/>
+  <text x="304" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">对齐消耗节拍非设卡</text>
+  <text x="304" y="340" fill="#67E8F9" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">可随时暂停退出 · Muse/UCP 对接直付</text>
+  <text x="304" y="366" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="9.5">HABIT RETENTION VS SLUDGE</text>
+
+  <rect x="528" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="544" y="176" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">03 // 边界与 12.31 死线</text>
+  <text x="544" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Lululemon 退鞋履 -39%</text>
+  <text x="544" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">退税虚抬 3.6pp · Krave 快闪护主价</text>
+  <line x1="544" y1="240" x2="736" y2="240" stroke="#1E293B"/>
+  <text x="544" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">TikTok +84% 互动跌超 40%</text>
+  <text x="544" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">多发 50% · 必扣寄样算贡献毛利</text>
+  <line x1="544" y1="298" x2="736" y2="298" stroke="#1E293B"/>
+  <text x="544" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">AI Max × AMC 12.31 截止</text>
+  <text x="544" y="340" fill="#6EE7B7" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2">七成改写标题 · 抢导出 5 年免费数据</text>
+  <text x="544" y="366" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="9.5">BRAND LIMITS &amp; DEC 31 GATES</text>
+
+  <rect x="48" y="396" width="704" height="42" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="421" fill="#E2E8F0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700">核心结论：用真实转化替换 AI 虚荣交互，用无摩擦续购取代暗黑阻挠，并于 12 月 31 日前抢救 AMC 五年历史数据</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · 品牌出海 AI 观察第 5 期</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">DISPATCH #05 // ZH</text>
+</svg>

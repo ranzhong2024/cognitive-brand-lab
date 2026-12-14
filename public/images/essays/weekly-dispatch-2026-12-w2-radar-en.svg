@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid5raden" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid5raden)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">DECISION VS CHECKOUT &amp; SLUDGE AUDIT // DEC 14, 2026</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="11">BRANDOS LAB™</text>
+  <text x="48" y="94" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="17" font-weight="800">Decision Shift vs. Checkout Lag: Expose False Metrics &amp; Sludge</text>
+
+  <rect x="48" y="122" width="338" height="176" rx="10" fill="#181116" stroke="#F43F5E" stroke-opacity="0.55"/>
+  <text x="64" y="148" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">TRAP // FOUR EXPENSIVE GROWTH ILLUSIONS</text>
+  <text x="64" y="176" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12" font-weight="700">1. Vanity AI Metrics &amp; Session Noise</text>
+  <text x="64" y="196" fill="#FDA4AF" font-family="'Inter', sans-serif" font-size="10">Rent AI 42% lost $13.1M · Shopify backfill cuts CVR</text>
+  <text x="64" y="226" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12" font-weight="700">2. 15-Page Sludge &amp; Off-CEP Stretch</text>
+  <text x="64" y="246" fill="#FDA4AF" font-family="'Inter', sans-serif" font-size="10">Rocket $27.5M fine · Lululemon shoes exit -39% op</text>
+  <text x="64" y="278" fill="#F43F5E" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">OUTCOME: Wasted ads, FTC risk &amp; bloated stock</text>
+
+  <path d="M 390 210 L 408 210" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="408,205 416,210 408,215" fill="#2DD4BF"/>
+
+  <rect x="418" y="122" width="334" height="176" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="434" y="148" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">WIN // PRE-QUAL RAILS &amp; HABIT CASH</text>
+  <text x="434" y="176" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12" font-weight="700">1. Help Center Pre-Qual &amp; UCP / Muse</text>
+  <text x="434" y="196" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="10">Capture +91% AI research &amp; $221 baskets cleanly</text>
+  <text x="434" y="226" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="12" font-weight="700">2. Habit Loops + Fenced Margin Math</text>
+  <text x="434" y="246" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="10">Chewy 84.7% · Krave pop-up · TikTok sample net</text>
+  <text x="434" y="278" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">OUTCOME: Verified retention &amp; free cash flow</text>
+
+  <rect x="48" y="316" width="704" height="118" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="342" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">YEAR-END HARD DEADLINES // MANDATES FOR MONDAY STANDUP</text>
+  <text x="66" y="370" fill="#2DD4BF" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700">• Calibrate Data: Enable Shopify Session browser activity, check GA4 AI report &amp; rein in AI Max</text>
+  <text x="66" y="394" fill="#38BDF8" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700">• Purge Sludge: Strip cancel mazes, upgrade Help Center specs &amp; net TikTok creator sample costs</text>
+  <text x="66" y="418" fill="#34D399" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700">• Beat AMC Cutoff: Export 5-yr free AMC retail purchase history by Dec 31 before Jan 31 sunset</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', sans-serif" font-size="10.5">BRANDOS LAB™ // BRAND × AI DISPATCH</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', monospace" font-size="10.5">TRUTH OVER VANITY METRICS // EN</text>
+</svg>
