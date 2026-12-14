@@ -1,0 +1,80 @@
+# CHANGELOG.md — BrandOS Lab™ Website Architecture & Design Decisions
+
+> **Purpose**: Chronological ledger of major architectural, visual, SEO/AEO, and structural milestones for `ranzhong2024/cognitive-brand-lab` (`https://ranbrandos.com`).
+> **Maintenance Rule**: Every authorized structural, design-system, Worker, schema, or major feature change MUST add a dated entry at the top of this file before deployment.
+
+---
+
+## [2026-12-14] Cross-AI Governance, Design System & Visual Baselines Added
+
+- **Scope**: Documentation & reference baseline only (zero changes to website visual design, components, or business logic).
+- **Files Added**:
+  - `AGENTS.md`, `DESIGN_SYSTEM.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, `CONTENT_GUIDELINES.md`, `WORKFLOW.md`, `CHANGELOG.md`
+  - `reference-screenshots/` (16 verified desktop `1440×900` and mobile `390×844` full-page/viewport PNG baselines + `reference-screenshots/README.md`)
+- **Audit Findings Recorded**:
+  - Confirmed live stack is **Astro 5.3.0 (SSG) + Tailwind CSS 3.4.17 + self-hosted `@fontsource-variable/*` + Cloudflare Workers Static Assets (`wrangler.json` / `src/worker.ts`)**, superseding older `ranweb` notes (Lucide/KaTeX) and the deprecated light-mode Stitch prototype (`academic_editorial/DESIGN.md`).
+  - Baseline check: `tsc --noEmit` (0 errors), `npm.cmd run build` (64 pages built), `audit_site_aeo.mjs` (44 essays / 64 HTML pages, 0 errors, 0 warnings), 16/16 screenshots verified with zero overflow and zero broken images.
+
+---
+
+## [2026-12-14] About Page V4.0 Bilingual Rebuild & GA4 Event Instrumentation (`@5f374a9`)
+
+- **Commit**: `5f374a9acd65fa3728d78360f2688e52188d95f2`
+- **Changes**:
+  - Rebuilt `src/components/pages/AboutPage.astro` (`/about/` and `/en/about/`) into a 10-chapter documentary narrative + 6-card **Featured Work Portfolio** + 4 **Role-Based Reading Paths** + 3-tier **Credentials Matrix** (interactive `#cbap-modal`, Credly links, LinkedIn, static degrees/certifications) + dual-track Advisory/Career `mailto:` hub.
+  - Extended `src/layouts/Layout.astro` with optional `ogTitle` / `ogDescription` overrides and refined `src/components/AeoKnowledgeGraph.astro` (`#founder` entity, credentials, `knowsAbout`) alongside `["ProfilePage", "AboutPage"]` + `ItemList` (`#featured-work`) JSON-LD.
+  - Instrumented 9 delegated GA4 events (`about_hero_cta_click`, `about_featured_work_click`, `about_module_click`, `about_reading_path_click`, `about_credential_click`, `about_linkedin_click`, `about_project_contact_click`, `about_career_contact_click`, `about_scroll_depth`).
+  - Preserved strict privacy boundaries (no `PMP`, `Yeshiva`, or private employer names) and left `HomePage.astro` untouched.
+
+---
+
+## [2026-12-14] Brand × AI Weekly Dispatch Issue #05 (`@7190b7c`)
+
+- **Commit**: `7190b7cac2bb4e162ab4d7fd9d4500c47429221d`
+- **Changes**:
+  - Published bilingual Issue #05 (`weekly-dispatch-2026-12-w2-ai-decision-retention-illusions`) with 4 responsive `800×500` dark Swiss-grid SVGs and updated `public/llms.txt`.
+  - Automatically rotated Issue #05 into the single homepage `latestDispatch` spotlight slot while archiving Issues #01–#05 under `/essays/#Dispatch` and `/en/essays/#Dispatch`.
+
+---
+
+## [2026-12-12] Site-Wide SEO CTR & AEO Authority Upgrade (`#20` / `@0a3753a`)
+
+- **Commit**: `0a3753a90381ae897ec212dd50d4f52da8f85b82`
+- **Changes**:
+  - Upgraded `src/content.config.ts` (`seoTitle`, `seoDescription`, `relatedSlugs`, `citations`), `src/data/aeoTheoryMap.ts` (`THEORY_ENTITIES`, `PRIMARY_CITATIONS`, `MODULE_AEO_MAP`, `MODULE_ROUTE_META`), `src/data/modules.ts`, `AeoKnowledgeGraph.astro`, `EssayDetailPage.astro`, and `ModuleDetailPage.astro`.
+  - Added SERP CTR-budgeted `seoTitle`/`seoDescription` across 42 essays (at the time) and module pages while preserving clean `<h1>` editorial headlines and full topic-cluster internal/external linking (`0` AEO errors/warnings).
+
+---
+
+## [2026-12-01] Performance & China-Speed Optimization (`@2f42b19`)
+
+- **Commit**: `2f42b19ba0bd0d4d78a278cf6b688963d8394c64`
+- **Changes**:
+  - Replaced external font CDNs with self-hosted `@fontsource-variable/*` (`Plus Jakarta Sans`, `Newsreader`, `JetBrains Mono`) and `<link rel="preload">` for Latin body weight.
+  - Deferred GA4 (`G-5GBCJV3K49`) and Microsoft Clarity (`zeeav4f77v`) initialization post-`load` via `requestIdleCallback`.
+  - Added edge `Cache-Control` rules in `src/worker.ts` and `public/_headers`, plus smart hover/touch same-origin document `<link rel="prefetch">` in `Layout.astro`.
+
+---
+
+## [2026-11-24 to 2026-11-26] "Marketing & Growth" Category & Single-Column Editorial Stream (`@1d594ae`, `@2e95bd5`)
+
+- **Changes**:
+  - Added standalone `Growth` (`营销增长` / `Marketing & Growth`) category across `content.config.ts`, `i18n.ts`, `EssayCard.astro`, `EssayDetailPage.astro`, `EssaysIndexPage.astro`, and `AeoKnowledgeGraph.astro`, completing the 6-part foundational business series.
+  - Redesigned `EssaysIndexPage.astro` from a 3-column card grid into a single-column horizontal editorial magazine stream with `zero-to-one-brand-framework-architecture` pinned #1, URL `#hash`-synced category tabs (`ALL`, `BrandOS`, `Dispatch`, `Growth`), and dynamic `M1 → M6` ordering when `BrandOS` is selected.
+
+---
+
+## [2026-11-16] BrandOS Overview Decoupling, Homepage De-Crowding, Weekly Dispatch & Mobile Table Hardening
+
+- **Changes**:
+  - Decoupled `zero-to-one-brand-framework-architecture` from `M1` into top-level `module: "BrandOS"` (`MODULE_ORDER` rank `0`), completing the `BrandOS → M1..M6` core architecture series.
+  - Removed the 6-card `M1`–`M6` thumbnail grid from `HomePage.astro` Section 6, locking Section 6 to `featuredEssay` + a single auto-replacing `latestDispatch` (`Dispatch` rank `7`).
+  - Hardened mobile overflow containment (`min-w-0` on `EssayDetailPage.astro` `<article>` and `max-width: 100%; display: block; overflow-x: auto;` on `.prose-custom table`).
+
+---
+
+## [2026-11-13 to 2026-11-15] `FAQPage` JSON-LD Injection & M1–M6 Sequence Standardization
+
+- **Changes**:
+  - Added optional `faqs` schema to `src/content.config.ts` and automated `FAQPage` JSON-LD rendering in `EssayDetailPage.astro`, enforcing strict frontend-backend AEO separation.
+  - Standardized all SVG diagrams to `width="100%" height="100%"` responsive scaling and enforced strict `M1`–`M6` ordering across `src/utils/i18n.ts` and `public/llms.txt`.
