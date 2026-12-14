@@ -31,6 +31,7 @@ cognitive-brand-lab/
 ├── AGENTS.md                         # Cross-AI master engineering & governance instructions
 ├── ARCHITECTURE.md                   # This file: stack, routes, schemas, edge Worker architecture
 ├── CHANGELOG.md                      # Milestone & design-decision history
+├── HOMEPAGE_EXPERIMENT.md            # ZH Homepage 50/50 A/B experiment handover & GA4 specs
 ├── COMPONENTS.md                     # Complete UI component inventory, props, and reuse rules
 ├── CONTENT_GUIDELINES.md             # Essay schemas, Markdown safety, SEO/AEO & publishing rules
 ├── DESIGN_SYSTEM.md                  # Visual tokens, typography, layout, SVGs & interaction specs
@@ -52,7 +53,7 @@ cognitive-brand-lab/
 │   ├── favicon.svg / .ico / .png     # Brand favicon set & apple-touch-icon.png
 │   ├── logo/                         # Favicon copies + 4 BrandOS SVG watermarks
 │   └── images/
-│       ├── cbap_certificate.jpg      # Verifiable CBAP certificate opened in About modal
+│       ├── cbap_certificate.jpg      # Legacy CBAP certificate image archive (superseded on About by official IIBA badge URL)
 │       ├── brandos-flywheel.jpg      # Default OG / social preview image
 │       ├── brand-notes-banner*.{jpg,svg}
 │       ├── diagrams/                 # M1–M6 system & pipeline SVG diagrams (ZH + EN)
@@ -65,7 +66,8 @@ cognitive-brand-lab/
 │   ├── layouts/
 │   │   └── Layout.astro              # Base HTML shell, Fontsource preloads, hreflang, SEO/OG, JSON-LD, GA4/Clarity
 │   ├── utils/
-│   │   └── i18n.ts                   # `Lang`, `MODULE_ORDER`, sorting, pinning, `getLocalizedPath`, `getAlternateUrls`
+│   │   ├── i18n.ts                   # `Lang`, `MODULE_ORDER`, sorting, pinning, `getLocalizedPath`, `getAlternateUrls`
+│   │   └── homeExperiment.ts         # ZH Homepage A/B IDs, 30-day cookie & crypto 50/50 allocator
 │   ├── data/
 │   │   ├── modules.ts                # M1–M6 bilingual metadata, syllabus sections & module FAQs
 │   │   ├── aeoTheoryMap.ts           # Canonical academic `THEORY_ENTITIES`, `PRIMARY_CITATIONS`, `MODULE_AEO_MAP`
@@ -77,6 +79,7 @@ cognitive-brand-lab/
 │   │   ├── AeoKnowledgeGraph.astro   # Global Schema.org `@graph` (`ResearchOrganization`, `Person`, `DefinedTermSet`, `WebSite`, `WebPage`)
 │   │   ├── AntithesisMatrix.astro    # Home Section 2: Commodity vs BrandOS comparison + 3 KPI cards
 │   │   ├── BrandOSPipeline.astro     # Home Section 3: Vertical 6-step pipeline + SVG diagrams
+│   │   ├── home-experiment/          # ZH Homepage 50/50 A/B Variant B, GrowthCheck, CrackingZero & GA4 tracker
 │   │   ├── BrandOSExplorer.astro     # Legacy/standby 6-tab interactive console (currently unused on HomePage)
 │   │   ├── EssayCard.astro           # Reusable essay card (used on `ModuleDetailPage.astro`)
 │   │   ├── ModuleCard.astro          # Legacy/standby fixed-height module card (currently unused on pages)
@@ -89,6 +92,7 @@ cognitive-brand-lab/
 │   │       └── ModuleDetailPage.astro
 │   └── pages/                        # Thin Astro file routes delegating to `src/components/pages/*`
 │       ├── index.astro               # `/` (ZH)
+│       ├── qa/home-b.astro           # `/qa/home-b/` (noindex Variant B source asset for Worker A/B)
 │       ├── about.astro               # `/about/` (ZH)
 │       ├── essays/index.astro        # `/essays/` (ZH)
 │       ├── essays/[slug].astro       # `/essays/<slug>/` (ZH)
@@ -106,7 +110,7 @@ cognitive-brand-lab/
 
 ### 3.1 Static File Routes (`src/pages/`)
 
-Every user-facing page exists in symmetrical Chinese (`lang="zh"`, default `/`) and English (`lang="en"`, `/en/`) routes (currently **64 built static pages** across 22 ZH + 22 EN essays, 6 ZH + 6 EN module pages, and 4 + 4 top-level/index routes):
+Every user-facing page exists in symmetrical Chinese (`lang="zh"`, default `/`) and English (`lang="en"`, `/en/`) routes (currently **65 built static pages** across 22 ZH + 22 EN essays, 6 ZH + 6 EN module pages, 4 + 4 top-level/index routes, plus `/qa/home-b/` which is excluded from sitemap and marked `noindex`).
 
 | Page Type | ZH Route | EN Route | Backing Component |
 | :--- | :--- | :--- | :--- |
@@ -161,7 +165,7 @@ Loaded via Astro 5's `glob({ pattern: '**/*.md', base: './src/data/essays' })`:
 ### 5.1 `<head>` Metadata & JSON-LD Graph (`Layout.astro` + `AeoKnowledgeGraph.astro`)
 
 Every page injects a unified `@graph` containing:
-1. `ResearchOrganization` / `Organization` (`https://ranbrandos.com/#organization`) + embedded `Person` founder (`https://ranbrandos.com/#founder`, `hasCredential` array, `knowsAbout` array, `sameAs` LinkedIn & Credly URLs).
+1. `ResearchOrganization` / `Organization` (`https://ranbrandos.com/#organization`) + embedded `Person` founder (`https://ranbrandos.com/#founder`, `hasCredential` array, `knowsAbout` array, `sameAs` LinkedIn, IIBA CBAP badge, & Credly URLs).
 2. `DefinedTermSet` (`https://ranbrandos.com/#brandos-ontology`) with 19 `DefinedTerm` nodes covering `BrandOS`, `M1`–`M6`, `Dispatch`, `Growth`, and flagship essay ontologies.
 3. `WebSite` (`https://ranbrandos.com/#website`).
 4. Current `WebPage` or `TechArticle` node + `BreadcrumbList`.
@@ -185,17 +189,20 @@ Every page injects a unified `@graph` containing:
   - **Microsoft Clarity**: Project ID `zeeav4f77v` (overrideable via `PUBLIC_CLARITY_ID`).
   - **Performance**: Both external analytics scripts are deferred post-`load` via `requestIdleCallback` (`timeout: 1500ms`) or `setTimeout(150ms)` to preserve sub-second LCP.
 - **About Page V4.0 Telemetry Contract (9 Delegated GA4 Events)**:
-  - Dispatched via `emitAboutEvent()` in `AboutPage.astro` using a delegated `[data-ga-event]` click listener on `#about-page-root[data-lang]` + `#cbap-modal`, plus a `requestAnimationFrame`-throttled passive `scroll` observer guarded by `AbortController` and `initializedRoot`.
+  - Dispatched via `emitAboutEvent()` in `AboutPage.astro` using a delegated `[data-ga-event]` click listener on `#about-page-root[data-lang]`, plus a `requestAnimationFrame`-throttled passive `scroll` observer guarded by `AbortController` and `initializedRoot`.
   - Every event auto-attaches `page_language` (`'zh' | 'en'`), `page_path`, and `transport_type: 'beacon'`. Preserve these event names & custom parameter keys when editing `AboutPage.astro`:
     1. `about_hero_cta_click`: `cta_id` (`hero_featured_work` | `hero_brandos_framework` | `hero_connect`), `target_section`, `cta_label`, `link_url`
     2. `about_featured_work_click`: `essay_slug`, `module_id`, `competency_pillar`, `card_position`, `placement`, `link_url`
     3. `about_module_click`: `module_id` (`M1`..`M6`), `module_slug`, `card_position`, `link_url`
     4. `about_reading_path_click`: `path_id` (`dtc_founders` | `growth_operators` | `system_learners` | `hiring_managers`), `essay_slug`, `step_order`, `link_url`
-    5. `about_credential_click`: `credential_id` (`cbap_modal` | `cbap_full_image` | `google_dm_credly` | `google_da_credly`), `verification_type`, `link_url`
+    5. `about_credential_click`: `credential_id` (`cbap_iiba_badge` | `google_dm_credly` | `google_da_credly`), `verification_type` (`external_iiba_badge` | `external_credly`), `link_url`
     6. `about_linkedin_click`: `placement` (`credentials_header` | `conversion_hub`), `link_url`
     7. `about_project_contact_click`: `placement: 'conversion_hub'`, `contact_method: 'mailto'`, `intent: 'brand_advisory'`, `link_url`
     8. `about_career_contact_click`: `placement: 'conversion_hub'`, `contact_method: 'mailto'`, `intent: 'career_leadership'`, `link_url`
     9. `about_scroll_depth`: `percent_scrolled` (`25 | 50 | 75 | 90`), `max_section_seen` (`about-hero` | `career-journey` | `brandos-system` | `featured-work` | `learning-in-public` | `reading-paths` | `credentials` | `connect-ran`)
+- **ZH Homepage A/B Experiment Telemetry (`HomeExperimentTracking.astro`)**:
+  - Mounts on `canonicalPath === '/'` when `Worker` sets `<html data-home-experiment-variant="A|B">` (skipped on `/qa/*`, GPC `1`, or DNT `1`).
+  - Sets GA4 User Properties (`home_exp_id`, `home_exp_variant`) on exposure, emits `experiment_impression`, adds `time_to_convert_sec` / `wall_time_to_convert_sec` / `is_first_conversion` / `target_path` / `cta_surface` to all CTA clicks (`module_click`, `essay_click`, `knowledge_explore`, `home_primary_cta`, `about_click`, `linkedin_click`, `consult_click`, `growth_check_start`, `growth_check_complete`), and reports `home_scroll_depth` + delta-flushed `home_dwell_summary` (`active_dwell_sec`, `wall_dwell_sec`, `max_scroll_pct`, `dwell_bucket`, `had_conversion`, `conversion_count`, `first_conversion_sec`, `exit_reason`) on `visibilitychange` / `pagehide` (see [`HOMEPAGE_EXPERIMENT.md`](./HOMEPAGE_EXPERIMENT.md)).
 
 ---
 
