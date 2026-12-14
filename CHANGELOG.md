@@ -5,11 +5,32 @@
 
 ---
 
-## [2026-12-14] 中文首页 50/50 A/B 实验
+## [2026-12-14] ZH Homepage A/B Timing & Dwell Telemetry Upgrade, Variant B Fixes & CBAP Schema Sync
+
+- **Baseline Reference**: Built on `6ac3ba6d39c0636627658329e9e8bd93462345c6` (`main` after PR #22 merge) and `b412a17d7113797211e92160291bc048d316a09b`.
+- **Changes**:
+  - Upgraded `src/components/home-experiment/HomeExperimentTracking.astro` to track GA4 **User Properties** (`home_exp_id`, `home_exp_variant` for downstream `/about/`, essay depth, and 7/30-day retention attribution), **time-to-conversion** (`time_to_convert_sec` / `wall_time_to_convert_sec` / `is_first_conversion` / `target_path` / `cta_surface` on all conversion clicks + `#project-contact` in `GrowthCheck`), **`home_scroll_depth`** (`25/50/75/90%`), and delta-flushed active visitor dwell time (**`home_dwell_summary`** with `active_dwell_sec`, `wall_dwell_sec`, `max_scroll_pct`, `dwell_bucket`, `had_conversion`, `conversion_count`, `first_conversion_sec`) without double counting across tab switches or `pagehide`.
+  - Fixed `HomeVariantB.astro` footer `English →` link to include `data-set-lang="en"` so Mainland China (`CN`) visitors on Variant B can switch to `/en/` without Geo-IP redirect bounce.
+  - Completed the remaining CBAP official IIBA badge sync from `b412a17d` in `src/components/AeoKnowledgeGraph.astro` (`#founder.sameAs` and CBAP `hasCredential.url` updated to `https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ`).
+  - Co-updated `HOMEPAGE_EXPERIMENT.md`, `AGENTS.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, `DESIGN_SYSTEM.md`, and `WORKFLOW.md` in the same PR.
+
+---
+
+## [2026-12-14] 中文首页 50/50 A/B 实验 (`#22` / `@6ac3ba6`)
 
 - 以基线 `b412a17` 保留 A 首页组件，加入 B 版暗色故事、碎裂数字、平面中枢图及六题自查。英文首页维持现有实现。
 - 中文访客共享 `/`，Cloudflare Worker 按浏览器 50/50 固定分流。两个 QA 地址用于 Codex 与 Antigravity 对照。
 - 主指标为有效知识探索率，咨询意向与 7/30 日回访为次指标。部署开关、GA4 事件、验收及回退请见 [实验交接手册](./HOMEPAGE_EXPERIMENT.md)。
+
+---
+
+## [2026-12-14] Replace CBAP Certificate Modal with Official IIBA Digital Badge Link (`@b412a17`)
+
+- **Baseline Reference**: Built on `a3a0efebd4a45be46bc292149d41cebb1a297d4c` (`main`).
+- **Changes**:
+  - Updated `src/components/pages/AboutPage.astro` (`/about/` and `/en/about/`) to replace the `#open-cbap-modal` button and `#cbap-modal` image popup with a direct external badge link (`https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ`), unifying UX with the two Google Credly verified cards and tracking `about_credential_click` with `credential_id: 'cbap_iiba_badge'` & `verification_type: 'external_iiba_badge'`.
+  - Updated `src/components/AeoKnowledgeGraph.astro` (`#founder.sameAs` and CBAP `hasCredential.url`) to point to the official IIBA badge URL instead of `/images/cbap_certificate.jpg`.
+  - Co-updated shared docs (`AGENTS.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, `DESIGN_SYSTEM.md`, `WORKFLOW.md`) in the same release.
 
 ---
 
@@ -57,7 +78,7 @@
 
 ## [2026-12-12] Site-Wide SEO CTR & AEO Authority Upgrade (`#20` / `@0a3753a`)
 
-- **Commit**: `0a3753a90381ae897ec212dd50d452da8f85b82`
+- **Commit**: `0a3753a90381ae897ec212dd50d4f52da8f85b82`
 - **Changes**:
   - Upgraded `src/content.config.ts` (`seoTitle`, `seoDescription`, `relatedSlugs`, `citations`), `src/data/aeoTheoryMap.ts` (`THEORY_ENTITIES`, `PRIMARY_CITATIONS`, `MODULE_AEO_MAP`, `MODULE_ROUTE_META`), `src/data/modules.ts`, `AeoKnowledgeGraph.astro`, `EssayDetailPage.astro`, and `ModuleDetailPage.astro`.
   - Added SERP CTR-budgeted `seoTitle`/`seoDescription` across 42 essays (at the time) and module pages while preserving clean `<h1>` editorial headlines and full topic-cluster internal/external linking (`0` AEO errors/warnings).
