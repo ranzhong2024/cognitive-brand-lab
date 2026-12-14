@@ -1,0 +1,72 @@
+---
+interface Props {
+  items: { id: string; name: string; href: string }[];
+}
+const { items } = Astro.props;
+const prompts = [
+  '我们知道消费者在什么具体场景下需要我们的产品。',
+  '消费者能在很短时间内理解并相信我们的核心优势。',
+  '我们的定价考虑了消费者支付意愿和真实渠道利润。',
+  '广告、红人、内容和渠道都在强化同一个品牌定位。',
+  '我们知道消费者在哪个环节犹豫、退出或放弃购买。',
+  '去年积累的客户、内容、品牌认知和数据，正在让今年的增长更容易。',
+];
+const options = ['清楚', '一部分清楚', '没系统研究'];
+---
+
+<section class="hb-ice hb-section" id="growth-check">
+  <div class="hb-wrap hb-12 hb-check">
+    <header><p class="hb-label">品牌增长自查</p><h2>不要急着重做品牌。<br />先找到最限制增长的一环。</h2><p class="hb-lead">回答六个问题，看看眼下哪两项最值得先研究。</p></header>
+    <form data-hb-growth hidden>
+      {items.map((item, index) => (
+        <fieldset>
+          <legend><span class="hb-label">{item.id}</span> {prompts[index]}</legend>
+          <div class="hb-options">{options.map((label, value) => (
+            <label><input type="radio" name={item.id} value={value} required /><span>{label}</span></label>
+          ))}</div>
+        </fieldset>
+      ))}
+      <div class="hb-actions"><button class="hb-button hb-primary" type="submit">查看研究建议 →</button><button class="hb-button" type="reset">重新作答</button></div>
+      <div class="hb-result" aria-live="polite" hidden>
+        <h3 tabindex="-1">优先研究这两个模块</h3>
+        <p class="hb-result-note"></p>
+        <ul>{items.map(item => <li data-recommendation={item.id} hidden><a class="hb-link" href={item.href}>{item.id} {item.name} →</a></li>)}</ul>
+        <a class="hb-link" href="#project-contact">带着具体问题和我聊聊 →</a>
+      </div>
+    </form>
+    <noscript><p><a class="hb-link" href="#brandos-matrix">从六个经营问题中找到最相关的模块 →</a></p></noscript>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-hb-growth]');
+  const result = form?.querySelector<HTMLElement>('.hb-result');
+  const heading = result?.querySelector('h3');
+  const note = result?.querySelector('.hb-result-note');
+  if (form && result && heading && note) {
+    const links = Array.from(result.querySelectorAll<HTMLElement>('[data-recommendation]'));
+    form.hidden = false;
+    form.addEventListener('input', () => { result.hidden = true; });
+    form.addEventListener('reset', () => { result.hidden = true; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const answers = new FormData(form);
+      const recommendations = links
+        .map(link => ({ link, priority: Number(answers.get(link.dataset.recommendation ?? '')) }))
+        .filter(item => item.priority > 0)
+        .sort((a, b) => b.priority - a.priority)
+        .slice(0, 2);
+      links.forEach(link => { link.hidden = true; });
+      recommendations.forEach(({ link }) => {
+        link.parentElement?.append(link);
+        link.hidden = false;
+      });
+      heading.textContent = recommendations.length ? '你当前更值得优先研究' : '先验证一个已有判断';
+      note.textContent = recommendations.length
+        ? '从最不清楚的环节开始，先用客户访谈、购买数据或一轮小测试验证，再决定是否追加投入。同等不确定时，先列出靠前的模块。'
+        : '按你的回答，六个环节都已有判断。挑一个最影响当前决策的假设，用客户反馈或数据复核即可。';
+      result.hidden = false;
+      heading.focus();
+    });
+  }
+</script>

@@ -5,6 +5,14 @@
 
 ---
 
+## [2026-12-14] 中文首页 50/50 A/B 实验
+
+- 以基线 `b412a17` 保留 A 首页组件，加入 B 版暗色故事、碎裂数字、平面中枢图及六题自查。英文首页维持现有实现。
+- 中文访客共享 `/`，Cloudflare Worker 按浏览器 50/50 固定分流。两个 QA 地址用于 Codex 与 Antigravity 对照。
+- 主指标为有效知识探索率，咨询意向与 7/30 日回访为次指标。部署开关、GA4 事件、验收及回退请见 [实验交接手册](./HOMEPAGE_EXPERIMENT.md)。
+
+---
+
 ## [2026-12-14] Cross-AI Shared `main` Baseline Protocol & Memory-to-Repo Sync
 
 - **Baseline Reference**: Built on `e20da2d49d2f59fbce9fcc0e9b70ebc3ac89c93c` (`main`).

@@ -10,6 +10,6 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     mdx(),
-    sitemap(),
+    sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/qa/') }),
   ],
 });

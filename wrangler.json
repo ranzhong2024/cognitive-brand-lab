@@ -2,6 +2,7 @@
   "name": "cognitive-brand-lab",
   "compatibility_date": "2024-09-23",
   "main": "./src/worker.ts",
+  "vars": { "HOME_AB_ENABLED": "true" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
