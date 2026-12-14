@@ -108,10 +108,9 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
   4. `#featured-work`: Chapter 06 — 4 provocative diagnostic question links + 6-card proof-of-work portfolio grid (`FOR BRAND BUILDERS` & `FOR HIRING TEAMS` scopes)
   5. `#learning-in-public`: Chapter 07 — open research essay + 3 lab guardrails
   6. `#reading-paths`: Chapter 08 — 4 role-based 4-step reading path cards
-  7. `#credentials`: Chapter 09 — interactive CBAP modal trigger (`#open-cbap-modal`), 2 Credly external links, LinkedIn button, static degrees & industry certs
+  7. `#credentials`: Chapter 09 — official IIBA® CBAP badge link (`badges.iiba.org/...`), 2 Credly external links, LinkedIn button, static degrees & industry certs
   8. `#connect-ran`: Chapter 10 — 4 collaboration pillars + dual `mailto:` CTAs (Advisory vs. Career) + bookmark prompt
-  9. `#cbap-modal`: Full-screen dark backdrop modal previewing `/images/cbap_certificate.jpg`
-- **Analytics & DOM ID Lock**: Dispatches all 9 GA4 custom events via delegated `[data-ga-event]` listener + passive scroll depth tracker with `AbortController` cleanup. Do NOT rename `#about-page-root` (`data-lang`), `#open-cbap-modal`, `#cbap-modal`, or the 8 tracked `data-section-id` anchors (`about-hero`, `career-journey`, `brandos-system`, `featured-work`, `learning-in-public`, `reading-paths`, `credentials`, `connect-ran`). Avoid clunky `"点击查看证书"` micro-copy on credential cards and keep non-Credly certifications non-clickable without dead links.
+- **Analytics & DOM ID Lock**: Dispatches all 9 GA4 custom events via delegated `[data-ga-event]` listener + passive scroll depth tracker with `AbortController` cleanup. Do NOT rename `#about-page-root` (`data-lang`), `#featured-work` links, or the 8 tracked `data-section-id` anchors (`about-hero`, `career-journey`, `brandos-system`, `featured-work`, `learning-in-public`, `reading-paths`, `credentials`, `connect-ran`). Avoid clunky `"点击查看证书"` micro-copy on credential cards and keep non-Credly/non-IIBA certifications non-clickable without dead links.
 
 ### 3.3 `EssaysIndexPage.astro`
 - **Path**: `src/components/pages/EssaysIndexPage.astro`
@@ -137,3 +136,13 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
 - **Routes**: `/modules/<slug>/`, `/en/modules/<slug>/`
 - **Structure**: Breadcrumb, module header (`systemContext`, `<h1>`, description), 3-column `ENGINEERING PILLARS` grid using `<ModuleSectionCard />`, 2-column `RELATED BRAND NOTES` grid using `<EssayCard />` (filtered by `essay.data.module === id`), and `prevModule` / `nextModule` footer links.
 - **JSON-LD**: Emits `Course` (with `syllabusSections`, `hasPart`, `DefinedTerm` theories, `citations`), `BreadcrumbList`, and `FAQPage`.
+
+---
+
+## 4. Temporary ZH Homepage A/B Experiment Components (`src/components/home-experiment/`)
+
+Scoped strictly to the active Q4 2026 ZH homepage 50/50 experiment (`HOME_AB_ENABLED` in `wrangler.json`; see [`HOMEPAGE_EXPERIMENT.md`](./HOMEPAGE_EXPERIMENT.md)):
+- **`HomeVariantB.astro`**: Self-contained dark/slate/teal Variant B layout served from `/qa/home-b/` on `/` when assigned to group `B` (preserves original `HomePage.astro` as Variant `A` and `/en/` untouched). Language switch link includes `data-set-lang="en"`.
+- **`GrowthCheck.astro`**: Interactive 6-question BrandOS diagnostic form mounted inside `HomeVariantB.astro`.
+- **`CrackingZero.astro`**: Hero visual zero-split motif component inside `HomeVariantB.astro`.
+- **`HomeExperimentTracking.astro`**: Mounted by `Layout.astro` only when `canonicalPath === '/'` and `data-home-experiment-variant` (`A` | `B`) is injected by `src/worker.ts`. Sets GA4 User Properties (`home_exp_id`, `home_exp_variant`), fires `experiment_impression`, tracks conversion clicks with `time_to_convert_sec`, `home_scroll_depth`, and delta-flushed `home_dwell_summary`. Remove cleanly alongside `/qa/home-b/` once the experiment concludes.
