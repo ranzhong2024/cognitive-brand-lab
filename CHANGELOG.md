@@ -5,6 +5,16 @@
 
 ---
 
+## [2026-12-14] Cross-AI Shared `main` Baseline Protocol & Memory-to-Repo Sync
+
+- **Baseline Reference**: Built on `e20da2d49d2f59fbce9fcc0e9b70ebc3ac89c93c` (`main`).
+- **Documentation Updated**:
+  - `AGENTS.md` & `WORKFLOW.md`: Codified shared `main` baseline across OpenAI Codex & Google Antigravity, pre-work latest-commit verification, concurrent same-page diff preservation, same-PR shared-doc/`CHANGELOG.md` co-update mandate, 4-part handoff reporting format, and Codex Cloud vs. local AEO verification scope.
+  - `AGENTS.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, `CONTENT_GUIDELINES.md`, `DESIGN_SYSTEM.md`: Migrated remaining Antigravity private memory & skill requirements into public cross-AI specs—specifically the 9-event GA4 telemetry contract & DOM ID lock (`AboutPage.astro`), approved institution/employer anonymization phrases & clickable/static credential rules, `Dispatch` mid-market export case-selection & financial-metric hygiene, verified bilingual internal route matrix, and standard UI CTA labels.
+  - `SYNC_WORKFLOW.md`: Aligned top header with `AGENTS.md` / `WORKFLOW.md` and corrected Step 4 hosting note from Cloudflare Pages to Cloudflare Workers Static Assets (`wrangler.json` + `src/worker.ts`).
+
+---
+
 ## [2026-12-14] Cross-AI Governance, Design System & Visual Baselines Added
 
 - **Scope**: Documentation & reference baseline only (zero changes to website visual design, components, or business logic).
@@ -39,7 +49,7 @@
 
 ## [2026-12-12] Site-Wide SEO CTR & AEO Authority Upgrade (`#20` / `@0a3753a`)
 
-- **Commit**: `0a3753a90381ae897ec212dd50d4f52da8f85b82`
+- **Commit**: `0a3753a90381ae897ec212dd50d452da8f85b82`
 - **Changes**:
   - Upgraded `src/content.config.ts` (`seoTitle`, `seoDescription`, `relatedSlugs`, `citations`), `src/data/aeoTheoryMap.ts` (`THEORY_ENTITIES`, `PRIMARY_CITATIONS`, `MODULE_AEO_MAP`, `MODULE_ROUTE_META`), `src/data/modules.ts`, `AeoKnowledgeGraph.astro`, `EssayDetailPage.astro`, and `ModuleDetailPage.astro`.
   - Added SERP CTR-budgeted `seoTitle`/`seoDescription` across 42 essays (at the time) and module pages while preserving clean `<h1>` editorial headlines and full topic-cluster internal/external linking (`0` AEO errors/warnings).

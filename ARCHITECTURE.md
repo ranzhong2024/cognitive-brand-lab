@@ -176,6 +176,7 @@ Every page injects a unified `@graph` containing:
 
 - `public/robots.txt`: Explicitly permits `*`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Bingbot`, `CCBot`, pointing to `https://ranbrandos.com/sitemap-index.xml`.
 - `public/llms.txt`: Human/LLM-readable manifest listing BrandOS positioning, founder credentials, `M1`–`M6` modules, all bilingual essays with dense empirical summaries, foundational academic citations, and site routes. *(Note: `public/llms.txt` lists `https://ranbrandos.com/rss.xml`, though no `rss.xml` endpoint is currently implemented in `src/pages/`.)*
+- **Co-Update Rule**: Whenever introducing a new foundational framework, theory entity, or essay pair, update `src/data/aeoTheoryMap.ts`, `src/components/AeoKnowledgeGraph.astro`, and `public/llms.txt` in sync—using strictly verified `DOI`, `SEC`, `FTC`, or official publisher URLs (`200 OK`) and never adding unverified credential links.
 
 ### 5.3 Analytics (`Layout.astro` + `AboutPage.astro`)
 
@@ -183,7 +184,18 @@ Every page injects a unified `@graph` containing:
   - **GA4**: Measurement ID `G-5GBCJV3K49` (overrideable via `PUBLIC_GA_ID`), initialized with `transport_type: 'beacon'`.
   - **Microsoft Clarity**: Project ID `zeeav4f77v` (overrideable via `PUBLIC_CLARITY_ID`).
   - **Performance**: Both external analytics scripts are deferred post-`load` via `requestIdleCallback` (`timeout: 1500ms`) or `setTimeout(150ms)` to preserve sub-second LCP.
-- **About Page V4.0 Events**: Dispatches 9 custom GA4 events (`about_hero_cta_click`, `about_featured_work_click`, `about_module_click`, `about_reading_path_click`, `about_credential_click`, `about_linkedin_click`, `about_project_contact_click`, `about_career_contact_click`, `about_scroll_depth` at `25/50/75/90%`).
+- **About Page V4.0 Telemetry Contract (9 Delegated GA4 Events)**:
+  - Dispatched via `emitAboutEvent()` in `AboutPage.astro` using a delegated `[data-ga-event]` click listener on `#about-page-root[data-lang]` + `#cbap-modal`, plus a `requestAnimationFrame`-throttled passive `scroll` observer guarded by `AbortController` and `initializedRoot`.
+  - Every event auto-attaches `page_language` (`'zh' | 'en'`), `page_path`, and `transport_type: 'beacon'`. Preserve these event names & custom parameter keys when editing `AboutPage.astro`:
+    1. `about_hero_cta_click`: `cta_id` (`hero_featured_work` | `hero_brandos_framework` | `hero_connect`), `target_section`, `cta_label`, `link_url`
+    2. `about_featured_work_click`: `essay_slug`, `module_id`, `competency_pillar`, `card_position`, `placement`, `link_url`
+    3. `about_module_click`: `module_id` (`M1`..`M6`), `module_slug`, `card_position`, `link_url`
+    4. `about_reading_path_click`: `path_id` (`dtc_founders` | `growth_operators` | `system_learners` | `hiring_managers`), `essay_slug`, `step_order`, `link_url`
+    5. `about_credential_click`: `credential_id` (`cbap_modal` | `cbap_full_image` | `google_dm_credly` | `google_da_credly`), `verification_type`, `link_url`
+    6. `about_linkedin_click`: `placement` (`credentials_header` | `conversion_hub`), `link_url`
+    7. `about_project_contact_click`: `placement: 'conversion_hub'`, `contact_method: 'mailto'`, `intent: 'brand_advisory'`, `link_url`
+    8. `about_career_contact_click`: `placement: 'conversion_hub'`, `contact_method: 'mailto'`, `intent: 'career_leadership'`, `link_url`
+    9. `about_scroll_depth`: `percent_scrolled` (`25 | 50 | 75 | 90`), `max_section_seen` (`about-hero` | `career-journey` | `brandos-system` | `featured-work` | `learning-in-public` | `reading-paths` | `credentials` | `connect-ran`)
 
 ---
 

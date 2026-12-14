@@ -80,7 +80,8 @@ BrandOS Lab™ publishes across three distinct editorial tracks—never mix thei
 - **Target Depth**: ~2,800–4,200+ Chinese characters (structured into `##` sections).
 
 ### Track B: `Dispatch` (`品牌出海 AI 观察` / `Brand × AI Dispatch`)
-- **Rule**: Weekly intelligence synthesis covering high-margin DTC/mid-market brand filings, agentic commerce (`ChatGPT Wallet`, `WebMCP`, `Meta Muse`, `Google UCP`), and platform updates (`Amazon`, `Meta Ads`, `Google Ads`, `GA4`, `TikTok Shop`).
+- **Rule & Case-Selection Lens**: Weekly intelligence synthesis focused on **replicable mid-market, profitable DTC, and unlisted Chinese/global cross-border brands** (avoiding generic mega-cap conglomerates as primary hero case studies), paired with agentic commerce (`ChatGPT Wallet`, `WebMCP`, `Meta Muse`, `Google UCP`) and platform updates (`Amazon`, `Meta Ads`, `Google Ads`, `GA4`, `TikTok Shop`) + Monday operator actions.
+- **Financial Metric Precision**: Separate reported GAAP/underlying margins from excluded one-off tariff or tax refunds, and never mislabel revenue-share ratios (e.g., Autoship `%` of net sales) as cohort retention rates.
 - **Strictly Forbidden**: Never write `M1`–`M6` or `M01`–`M06` module tags inside `Dispatch` essay body text; weave BrandOS principles implicitly into operational takeaways.
 
 ### Track C: `Growth` (`营销增长` / `Marketing & Growth`)
@@ -131,14 +132,21 @@ Because Astro renders essays via Remark/CommonMark into `.prose-custom` without 
 
 *(Note: `seoTitle` powers `<title>` and `alternativeHeadline` while preserving a clean editorial `<h1>` via `title`.)*
 
-### 5.3 Internal & External Link Hygiene
+### 5.3 Internal & External Link Hygiene & Verified Routes
 
-- **Internal Links**: Minimum **2 contextual internal Markdown links** (recommend 3–6+) per essay pointing strictly to **same-language routes**:
+- **Verified Bilingual Route Matrix** (never guess URLs; confirm target essay slugs under `src/data/essays/` before linking):
+  - Home & 6-Step Matrix: `/` / `/#brandos-matrix` (ZH) ↔ `/en/` / `/en/#brandos-matrix` (EN)
+  - About Lab V4.0: `/about/` ↔ `/en/about/`
+  - Brand Notes Archive & Filters: `/essays/` (`#BrandOS`, `#Dispatch`, `#Growth`) ↔ `/en/essays/`
+  - `M1`–`M6` Modules: `/modules/m1-brand-foundations/`, `m2-behavioral-science`, `m3-strategic-pricing`, `m4-algorithmic-resonance`, `m5-conversion-engineering`, `m6-compounding-retention` ↔ `/en/modules/...`
+  - Flagship Overview Essay: `/essays/zero-to-one-brand-framework-architecture/` ↔ `/en/essays/zero-to-one-brand-framework-architecture/`
+- **Internal Links**: Minimum **2–4 contextual internal Markdown links** (recommend 4–6+) per essay pointing strictly to **same-language routes**:
   - ZH essays link only to `/essays/<slug>/` and `/modules/<module-slug>/`
   - EN essays link only to `/en/essays/<slug>/` and `/en/modules/<module-slug>/`
   - **Cross-language contamination inside essay links causes an audit error.**
 - **External Citations**: Minimum **2 verified external authoritative URLs** (`DOI`, `HBR`, `SEC EDGAR`, `FTC eCFR`, `Ehrenberg-Bass`, `Kantar`, `Meta Engineering`, `Baymard`, `Google Search Central`, etc.)—never cite unverified or broken links.
 - **Recommended Reading Order**: Populate `relatedSlugs` with 2–4 complementary slugs so `EssayDetailPage.astro`'s recommendation grid highlights high-value topic clusters first.
+- **Same-PR Co-Update**: Any schema or enum modification in `src/content.config.ts` or editorial workflow update must update `CONTENT_GUIDELINES.md`, `ARCHITECTURE.md`, and `AeoKnowledgeGraph.astro` in the same PR.
 
 ---
 

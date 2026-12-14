@@ -180,6 +180,7 @@ To support sharp scaling, dark-mode harmony, tiny payloads (<10 KB), and safe UT
 - **Anti-Theft Watermark**: Every diagram embeds a subtle watermark (e.g., `BRANDOS LAB™ // 品牌科学实验室` at `fill="rgba(255, 255, 255, 0.03)"` or `opacity="0.35"`).
 - **Safe Margins & Typography**: Maintain `>= 28px` edge padding so text never clips on mobile/desktop; use CJK-safe font stacks (`'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif` and `'JetBrains Mono', monospace`).
 - **Language Separation**: Always create distinct `-zh.svg` and `-en.svg` assets (no Chinese characters inside EN assets; no stray unlocalized strings inside ZH assets).
+- **UTF-8 SVG Preference & Same-PR Baseline Co-Update**: Prefer hand-authored UTF-8 `.svg` visuals over binary `.jpg`/`.png` where diagrams apply (see `WORKFLOW.md` for binary upload constraints). Any approved UI/token/layout change MUST update `DESIGN_SYSTEM.md`, refresh affected `reference-screenshots/` baselines, and record the decision in `CHANGELOG.md` in the same PR.
 
 ---
 

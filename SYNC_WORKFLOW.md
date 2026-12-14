@@ -1,6 +1,7 @@
 # 网站本地存档与持续更新工作流 (Local -> GitHub -> Cloudflare)
 
-> 本目录 (`c:\Users\zr447\Desktop\RANBRAND OS\cognitive-brand-lab`) 为 `https://ranbrandos.com` 对应仓库 `ranzhong2024/cognitive-brand-lab`（`main` 分支）的唯一标准本地存档。
+> ⚠️ **跨 AI 协作权威说明**：自 `2026-12-14` 起，跨 AI 总指令与完整工程规范请以根目录 [`AGENTS.md`](./AGENTS.md) 与 [`WORKFLOW.md`](./WORKFLOW.md) 为唯一权威基准（含 `Antigravity` ↔ `Codex` 共用 `main` 基线、同 PR 更新共享文档与 `CHANGELOG.md`、二进制截图 Staging PR 及交接模板要求）。
+> 本目录 (`c:\Users\zr447\Desktop\RANBRAND OS\cognitive-brand-lab`) 为 `https://ranbrandos.com` 对应仓库 `ranzhong2024/cognitive-brand-lab`（`main` 分支）的本地镜像，请每次开工前先核对远端最新 `main` 提交。
 
 ---
 
@@ -58,5 +59,5 @@ git commit -m "feat(essays): <简述本次修改>"
 git push origin main
 ```
 
-### Step 4：Cloudflare Pages 自动同步上线
-GitHub `main` 分支收到新提交后，Cloudflare Pages CI/CD 会自动触发构建（Build command: `npm run build`，Output directory: `dist`）并发布至 `https://ranbrandos.com`。建议等待约 1–2 分钟后访问线上 URL（Ctrl+Shift+R 强刷或无痕窗口验证）确认生效。
+### Step 4：Cloudflare Workers Static Assets 自动同步上线
+GitHub `main` 分支收到新提交后，Cloudflare Workers Static Assets CI/CD（`wrangler.json` + `src/worker.ts` + `./dist`）会自动触发构建（Build command: `npm run build`）并发布至 `https://ranbrandos.com`。建议等待约 1–2 分钟后访问线上 URL（Ctrl+Shift+R 强刷或无痕窗口验证）确认生效。*(注：重大设计、架构改动或正式上线前须先获得用户明确授权，并在同 PR 同步更新对应共享文档与 `CHANGELOG.md`。)*

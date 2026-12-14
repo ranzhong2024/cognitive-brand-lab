@@ -1,8 +1,21 @@
 # WORKFLOW.md — Local Development, Verification, GitHub Sync, Deploy & Rollback
 
 > **Production Domain**: `https://ranbrandos.com`
-> **Website Repository**: `ranzhong2024/cognitive-brand-lab` (`main` branch)
+> **Website Repository**: `ranzhong2024/cognitive-brand-lab` (`main` branch — **Shared Baseline across Antigravity & Codex**)
 > **Edge Hosting**: Cloudflare Workers Static Assets (`wrangler.json` + `src/worker.ts`)
+
+---
+
+## 0. Cross-AI Shared Baseline (`main`), Concurrent Edit & Handoff Protocol
+
+1. **Shared Baseline (`main`)**: Every session in **Google Antigravity**, **OpenAI Codex**, or any other coding agent treats `ranzhong2024/cognitive-brand-lab` (`main`) as the single common baseline.
+2. **Pre-Work Sync Check**: Before making any edits:
+   - Check the latest `main` commit SHA (`git fetch origin main && git status` when `git` is available, or GitHub MCP `list_commits` / `get_file_contents` when `git` CLI is absent).
+   - Read root [`AGENTS.md`](./AGENTS.md), then load ONLY the task-relevant shared docs, source files, and `reference-screenshots/` baselines.
+3. **Concurrent Same-Page Edit Resolution**: If both Antigravity and Codex have modified the same page/file (`HomePage.astro`, `AboutPage.astro`, `public/llms.txt`, etc.), diff against the latest remote `main` commit first and **preserve all valid committed changes** from the other side before committing.
+4. **Same-PR Co-Update Mandate**: Any PR/commit changing visual design, components, bilingual routes, editorial/AEO schemas, or workflows MUST update the corresponding root governance file(s) and `CHANGELOG.md` (plus `reference-screenshots/` for approved UI changes) in the **same PR**.
+5. **Mandatory Handoff Format**: Report (1) Baseline commit SHA started from, (2) Modified files & affected bilingual ZH/EN routes, (3) Completed verification checks, and (4) Pending PRs, merges, or deployments awaiting authorization.
+6. **Production Release Hold**: Wait for explicit user authorization before site-wide design/architectural changes or pushing/merging into `main`.
 
 ---
 
@@ -39,8 +52,8 @@ npx.cmd tsc --noEmit
 npm.cmd run build
 ```
 
-### 2.2 Full-Site AEO & Hygiene Audit (If Available in Parent Workspace)
-In the full `RANBRAND OS` workspace, run the deterministic site-wide audit script:
+### 2.2 Full-Site AEO & Hygiene Audit (Plus Codex Cloud Fallback)
+In the full `RANBRAND OS` local workspace, run the deterministic site-wide audit script:
 ```powershell
 node "..\.agents\skills\ranaeo\scripts\audit_site_aeo.mjs"
 ```
@@ -50,6 +63,8 @@ This verifies across **100% of built HTML pages**, `public/llms.txt`, and `dist/
 - Zero ZH/EN cross-route leaks
 - Zero leaked `**`, `$$`, `mermaid`, `<br>` inside tables, `<a>` inside `<h3>`, `M01`–`M06`, `PMP`, or `Yeshiva`
 - `Organization`, `Person`, `DefinedTermSet`, `ScholarlyArticle`/`TechArticle`, and `FAQPage` JSON-LD integrity.
+
+*(Note for **Codex Cloud / isolated clones** where parent-directory Antigravity scripts are unavailable: still run `npx tsc --noEmit` + `npm run build` and inspect compiled `dist/` HTML for broken internal links or leaked forbidden strings; before merging to production `main`, run the full `audit_site_aeo.mjs` + visual QA pass locally via Antigravity.)*
 
 For newly added/edited bilingual essays, also run (when available in `~/.gemini/config/skills/ranblog/`):
 ```powershell

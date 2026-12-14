@@ -1,6 +1,6 @@
 # COMPONENTS.md — UI Component & Page Template Inventory
 
-> **Governance Rule**: Always reuse existing components before creating new ones. New components must match `DESIGN_SYSTEM.md` tokens, support `lang: 'zh' | 'en'`, and preserve responsive `min-w-0` / `min-h-[44px]` guarantees.
+> **Governance Rule**: Always reuse existing components before creating new ones. New components must match `DESIGN_SYSTEM.md` tokens, support `lang: 'zh' | 'en'`, preserve responsive `min-w-0` / `min-h-[44px]` guarantees, and update `COMPONENTS.md` + `CHANGELOG.md` in the same PR whenever props, slots, or component usage change.
 
 ---
 
@@ -95,6 +95,7 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
   4. Unfakeable Empirical Foundations (3-column mentor grid: Michael Spence, Byron Sharp, Donald Rubin)
   5. High-Impact Call to Action (`mailto:ranzhongus@icloud.com`)
   6. Section 6 `Brand Notes & Case Studies`: Featured Observation horizontal card (`featuredEssay`) + single newest `Dispatch` spotlight card (`latestDispatch = dispatchEssays[0]`).
+- **Standard CTA Copy Conventions**: Preserve established editorial button labels—`HomePage` (`查阅品牌笔记与实例观察 ↗` / `Read Brand Notes & Case Studies ↗`, `马上咨询` / `Consult Founder`, `阅读完整实例观察` / `Read Full Case Note`, `阅读最新一期 →` / `Read Latest Issue →`), `EssayCard` (`阅读全文` / `Read Full Case Note`), and `Footer` (`马上咨询 ✉` / `Consult Founder ✉`). Keep `mailto:ranzhongus@icloud.com` links intact.
 - **Critical Constraint**: Section 6 must NEVER render a 6-card `M1`–`M6` essay grid or stack multiple weekly dispatch issues.
 
 ### 3.2 `AboutPage.astro` (V4.0)
@@ -110,7 +111,7 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
   7. `#credentials`: Chapter 09 — interactive CBAP modal trigger (`#open-cbap-modal`), 2 Credly external links, LinkedIn button, static degrees & industry certs
   8. `#connect-ran`: Chapter 10 — 4 collaboration pillars + dual `mailto:` CTAs (Advisory vs. Career) + bookmark prompt
   9. `#cbap-modal`: Full-screen dark backdrop modal previewing `/images/cbap_certificate.jpg`
-- **Analytics**: Dispatches all 9 GA4 custom events via delegated `[data-ga-event]` listener + passive scroll depth tracker with `AbortController` cleanup.
+- **Analytics & DOM ID Lock**: Dispatches all 9 GA4 custom events via delegated `[data-ga-event]` listener + passive scroll depth tracker with `AbortController` cleanup. Do NOT rename `#about-page-root` (`data-lang`), `#open-cbap-modal`, `#cbap-modal`, or the 8 tracked `data-section-id` anchors (`about-hero`, `career-journey`, `brandos-system`, `featured-work`, `learning-in-public`, `reading-paths`, `credentials`, `connect-ran`). Avoid clunky `"点击查看证书"` micro-copy on credential cards and keep non-Credly certifications non-clickable without dead links.
 
 ### 3.3 `EssaysIndexPage.astro`
 - **Path**: `src/components/pages/EssaysIndexPage.astro`

@@ -11,8 +11,21 @@
 This repository implements the bilingual (**Simplified Chinese default `/` + English `/en/`**) static website and edge worker for **BrandOS Lab™**, an applied brand-science research platform and portfolio built on **Astro 5 (static output)**, **Tailwind CSS 3**, **TypeScript**, and **Cloudflare Workers Static Assets**.
 
 **Single Source of Truth (SSOT)**:
+- `ranzhong2024/cognitive-brand-lab` (`main` branch) is the **shared baseline** across OpenAI Codex, Google Antigravity, and any other AI coding tool.
 - The currently implemented source code, theme tokens, layout components, routes, and `reference-screenshots/` are the **sole authoritative baseline**.
-- Historical Antigravity prototype docs (such as the light-mode Stitch `academic_editorial/DESIGN.md` or earlier `ranweb` notes mentioning Lucide, KaTeX, or `cbl-web/`) are **superseded** wherever they conflict with the files inside this repository.
+- Historical Antigravity prototype docs (such as the light-mode Stitch `academic_editorial/DESIGN.md`, earlier `ranweb` notes mentioning Lucide/KaTeX/`cbl-web/`, or older Cloudflare Pages wording in `SYNC_WORKFLOW.md`) are **superseded** wherever they conflict with current files and `AGENTS.md` / `WORKFLOW.md`.
+
+### 1.1 Cross-AI Session Start, Sync & Handoff Protocol (`Antigravity` ↔ `OpenAI Codex`)
+
+1. **Pre-Work Baseline Check**: Before editing any file, inspect the latest commit SHA on `main` (`git fetch origin main && git status`, or GitHub MCP `list_commits`/`get_file_contents` when `git` CLI is absent), read this `AGENTS.md`, and then load ONLY the task-relevant docs, source files, and `reference-screenshots/` baselines.
+2. **Concurrent Same-Page Edits**: If both Antigravity and Codex have modified or are modifying the same page or shared file (`public/llms.txt`, `AboutPage.astro`, `HomePage.astro`, etc.), always diff against the latest `main` commit first and **preserve the other AI's committed changes** cleanly instead of overwriting them.
+3. **Same-PR Documentation & `CHANGELOG.md` Co-Update**: If a delivery changes visual design, tokens, component usage/props, bilingual routes, content/AEO schemas, or build/deployment workflows, update the corresponding root governance document(s) (`DESIGN_SYSTEM.md`, `COMPONENTS.md`, `ARCHITECTURE.md`, `CONTENT_GUIDELINES.md`, `WORKFLOW.md`) and `reference-screenshots/` (for approved UI changes) **within the same PR/commit**, and record key decisions in `CHANGELOG.md`.
+4. **Mandatory Cross-AI Handoff Summary**: At the end of every task or handoff between tools, explicitly report:
+   - **Baseline Commit SHA** (`main` SHA started from)
+   - **Modified Files & Bilingual Pages** (exact paths + ZH/EN routes affected)
+   - **Completed Verification** (`tsc --noEmit`, `npm run build`, AEO/HTML audits, browser viewport checks)
+   - **Pending Merges / Deployments** (open PRs, manual Web UI binary uploads, or changes awaiting production authorization)
+5. **Production Authorization Gate**: Explicitly wait for user confirmation before site-wide visual/architectural changes or pushing/merging changes into production `main`.
 
 ---
 
@@ -64,10 +77,11 @@ Migrated from Ran's historical governance rules into cross-AI invariants:
 1. **Module Nomenclature**:
    - Valid `module` enum values in `src/content.config.ts`: `'BrandOS' | 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'Dispatch' | 'Growth'`.
    - Always write `M1`–`M6` (NEVER zero-padded `M01`–`M06`).
-2. **Founder Identity & Strict Privacy Boundary**:
+2. **Founder Identity, Approved Anonymization & Strict Privacy Boundary**:
    - Public naming: `Ran` / `Ran Zhong` (EN) and `Ran (然)` / `钟然 (Ran)` / `钟然 (Ran Zhong)` (ZH), matching the context of each template (`AboutPage.astro`, `EssayDetailPage.astro`, `AeoKnowledgeGraph.astro`).
+   - Approved anonymized education & career phrasing (use instead of real institution/employer names): `北美数字营销与媒体硕士`, `计算机网络与国际经济贸易双学士`, `纽约本土服务企业`, `美国华盛顿州本土家居建材企业` (do NOT add unverified city names).
    - **Zero-Tolerance Forbidden Strings**: NEVER mention `PMP`, `Yeshiva`, personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal compensation, immigration/visa details, or family/medical details anywhere in code, essays, metadata, alt text, or JSON-LD.
-   - Only cite verified public profile/credential URLs present in `AboutPage.astro` and `AeoKnowledgeGraph.astro` (`linkedin.com/in/zhongran/`, `/images/cbap_certificate.jpg`, and the two official Credly links).
+   - **Credential Verification Hygiene**: Only cite verified public profile/credential URLs present in `AboutPage.astro` and `AeoKnowledgeGraph.astro` (`linkedin.com/in/zhongran/`, `/images/cbap_certificate.jpg` via `#cbap-modal`, and the two official Credly links). Keep non-linked credentials (`NPDP`, `Google AI Essentials`, `Amazon Sponsored Ads Advanced`, `Amazon Marketing Cloud`, `AMA NY`) as clean static badges with zero dead links or clunky `"点击查看证书"` micro-copy.
 3. **Frontend-Backend AEO Separation**:
    - Keep reader-facing prose clean, high-signal, and editorial (`Stripe Press` register). NEVER dump keyword-stuffed SEO blocks or visible FAQ accordions inside essay bodies.
    - Machine-readable authority (`Organization`, `Person`, `DefinedTermSet`, `ScholarlyArticle`/`TechArticle`, `Course`, `FAQPage`, `citations`, `speakable`) belongs strictly in `<head>` JSON-LD (`AeoKnowledgeGraph.astro` + page `customSchema`) and `public/llms.txt`.
