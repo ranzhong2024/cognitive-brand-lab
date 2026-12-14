@@ -7,42 +7,244 @@
   const main = document.getElementById('main-content');
 
   if (main && (variant === 'A' || variant === 'B') && typeof analytics.gtag === 'function') {
-    const params = { experiment_id: HOME_EXPERIMENT_ID, variant_id: variant };
-    let exposed = false;
+    const baseParams = { experiment_id: HOME_EXPERIMENT_ID, variant_id: variant };
+    const scrollThresholds = [25, 50, 75, 90];
+    const firedScrolls = new Set<number>();
 
-    function send(name: string) {
-      analytics.gtag?.('event', name, params);
+    let exposed = false;
+    let impressionPerfMs = 0;
+    let visibleSinceMs: number | null = null;
+    let accumulatedActiveMs = 0;
+    let flushedActiveMs = 0;
+    let flushedWallMs = 0;
+    let maxScrollPct = 0;
+    let conversionCount = 0;
+    let firstConversionSec: number | null = null;
+    let rafScrollPending = false;
+
+    const roundSec = (ms: number) => Math.round(Math.max(0, ms) / 100) / 10;
+
+    function getTotalActiveMs() {
+      if (!exposed) return 0;
+      const liveDelta = visibleSinceMs !== null ? Math.max(0, performance.now() - visibleSinceMs) : 0;
+      return accumulatedActiveMs + liveDelta;
     }
+
+    function getTotalWallMs() {
+      if (!exposed) return 0;
+      return Math.max(0, performance.now() - impressionPerfMs);
+    }
+
+    function getDwellBucket(sec: number) {
+      if (sec < 10) return '0-10s';
+      if (sec < 30) return '10-30s';
+      if (sec < 60) return '30-60s';
+      if (sec < 180) return '60-180s';
+      return '180s+';
+    }
+
+    function updateMaxScroll() {
+      const docEl = document.documentElement;
+      const maxScrollable = docEl.scrollHeight - window.innerHeight;
+      const pct = maxScrollable > 0
+        ? Math.min(100, Math.max(0, Math.round((window.scrollY / maxScrollable) * 100)))
+        : 100;
+      if (pct > maxScrollPct) maxScrollPct = pct;
+      return pct;
+    }
+
+    function pauseActiveClock() {
+      if (visibleSinceMs !== null) {
+        accumulatedActiveMs += Math.max(0, performance.now() - visibleSinceMs);
+        visibleSinceMs = null;
+      }
+    }
+
+    function resumeActiveClock() {
+      if (exposed && visibleSinceMs === null && document.visibilityState === 'visible') {
+        visibleSinceMs = performance.now();
+      }
+    }
+
+    function sendConversion(name: string, extra: Record<string, string | number> = {}, countAsPrimaryConversion = true) {
+      const activeSec = roundSec(getTotalActiveMs());
+      const wallSec = roundSec(getTotalWallMs());
+      let isFirst = 'false';
+
+      if (countAsPrimaryConversion) {
+        if (firstConversionSec === null) {
+          firstConversionSec = activeSec;
+          isFirst = 'true';
+        }
+        conversionCount += 1;
+      }
+
+      analytics.gtag?.('event', name, {
+        ...baseParams,
+        time_to_convert_sec: activeSec,
+        wall_time_to_convert_sec: wallSec,
+        is_first_conversion: isFirst,
+        ...extra,
+        transport_type: 'beacon',
+      });
+    }
+
+    function flushDwell(exitReason: string) {
+      if (!exposed) return;
+      if (document.visibilityState === 'hidden') pauseActiveClock();
+      updateMaxScroll();
+
+      const totalActiveMs = getTotalActiveMs();
+      const totalWallMs = getTotalWallMs();
+      const deltaActiveMs = Math.max(0, totalActiveMs - flushedActiveMs);
+      const deltaWallMs = Math.max(0, totalWallMs - flushedWallMs);
+
+      if (deltaActiveMs < 500) return;
+
+      flushedActiveMs = totalActiveMs;
+      flushedWallMs = totalWallMs;
+
+      const cumulativeActiveSec = roundSec(totalActiveMs);
+      analytics.gtag?.('event', 'home_dwell_summary', {
+        ...baseParams,
+        active_dwell_sec: roundSec(deltaActiveMs),
+        wall_dwell_sec: roundSec(deltaWallMs),
+        max_scroll_pct: maxScrollPct,
+        dwell_bucket: getDwellBucket(cumulativeActiveSec),
+        had_conversion: conversionCount > 0 ? 'true' : 'false',
+        conversion_count: conversionCount,
+        exit_reason: exitReason,
+        ...(firstConversionSec !== null ? { first_conversion_sec: firstConversionSec } : {}),
+        transport_type: 'beacon',
+      });
+    }
+
+    function checkScrollDepth() {
+      rafScrollPending = false;
+      if (!exposed) return;
+      const pct = updateMaxScroll();
+      const activeSec = roundSec(getTotalActiveMs());
+      const wallSec = roundSec(getTotalWallMs());
+
+      for (const milestone of scrollThresholds) {
+        if (pct >= milestone && !firedScrolls.has(milestone)) {
+          firedScrolls.add(milestone);
+          analytics.gtag?.('event', 'home_scroll_depth', {
+            ...baseParams,
+            percent_scrolled: milestone,
+            elapsed_sec: activeSec,
+            wall_elapsed_sec: wallSec,
+            transport_type: 'beacon',
+          });
+        }
+      }
+    }
+
+    function onVisibilityChange() {
+      if (!exposed) {
+        expose();
+        return;
+      }
+      if (document.visibilityState === 'hidden') {
+        flushDwell('visibility_hidden');
+      } else if (document.visibilityState === 'visible') {
+        resumeActiveClock();
+      }
+    }
+
     function expose() {
       if (exposed || document.visibilityState !== 'visible') return;
       exposed = true;
-      send('experiment_impression');
-      document.removeEventListener('visibilitychange', expose);
-    }
-    requestAnimationFrame(() => requestAnimationFrame(expose));
-    document.addEventListener('visibilitychange', expose);
+      impressionPerfMs = performance.now();
+      visibleSinceMs = impressionPerfMs;
+      updateMaxScroll();
 
-    document.addEventListener('click', event => {
+      analytics.gtag?.('set', 'user_properties', {
+        home_exp_id: HOME_EXPERIMENT_ID,
+        home_exp_variant: variant,
+      });
+      analytics.gtag?.('event', 'experiment_impression', {
+        ...baseParams,
+        transport_type: 'beacon',
+      });
+      checkScrollDepth();
+    }
+
+    requestAnimationFrame(() => requestAnimationFrame(expose));
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', () => flushDwell('pagehide'));
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!exposed || rafScrollPending || firedScrolls.size === scrollThresholds.length) return;
+        rafScrollPending = true;
+        requestAnimationFrame(checkScrollDepth);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('click', (event) => {
       if (!exposed || !(event.target instanceof Element)) return;
       const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
       if (!anchor) return;
-      const path = new URL(anchor.href);
-      if (path.protocol === 'mailto:' || (path.origin === location.origin && path.pathname === '/about/' && path.hash === '#connect-ran')) {
-        send('consult_click');
-      } else if (path.hostname === 'www.linkedin.com') {
-        send('linkedin_click');
-      } else if (path.origin === location.origin && path.pathname === '/about/') {
-        send('about_click');
-      } else if (main?.contains(anchor) && path.origin === location.origin) {
-        if (/^\/modules\/[^/]+\/?$/.test(path.pathname)) send('module_click');
-        else if (/^\/essays\/[^/]+\/?$/.test(path.pathname)) send('essay_click');
-        else if (path.pathname === '/essays/' || path.pathname === '/modules/') send('knowledge_explore');
-        else if (path.pathname === '/' && ['#pain-ledger', '#brandos-matrix', '#brandos-pipeline'].includes(path.hash)) send('home_primary_cta');
+
+      let url: URL;
+      try {
+        url = new URL(anchor.href, location.origin);
+      } catch {
+        return;
+      }
+
+      const rawTargetPath =
+        url.protocol === 'mailto:'
+          ? 'mailto'
+          : url.origin === location.origin
+            ? `${url.pathname}${url.hash}`
+            : `${url.hostname}${url.pathname}`;
+      const targetPath = rawTargetPath.slice(0, 100);
+      const ctaSurface = anchor.closest('[data-hb-growth]')
+        ? 'growth_check'
+        : anchor.closest('header, footer')
+          ? 'global_chrome'
+          : anchor.closest('#representative-work, #featured-work, #brand-notes')
+            ? 'research_section'
+            : 'homepage_main';
+
+      if (
+        url.protocol === 'mailto:' ||
+        (url.origin === location.origin && url.pathname === '/about/' && url.hash === '#connect-ran')
+      ) {
+        sendConversion('consult_click', { target_path: targetPath, cta_surface: ctaSurface });
+      } else if (url.hostname === 'www.linkedin.com' || url.hostname === 'linkedin.com') {
+        sendConversion('linkedin_click', { target_path: targetPath, cta_surface: ctaSurface });
+      } else if (url.origin === location.origin && url.pathname === '/about/') {
+        sendConversion('about_click', { target_path: targetPath, cta_surface: ctaSurface });
+      } else if (main.contains(anchor) && url.origin === location.origin) {
+        if (/^\/modules\/[^/]+\/?$/.test(url.pathname)) {
+          sendConversion('module_click', { target_path: targetPath, cta_surface: ctaSurface });
+        } else if (/^\/essays\/[^/]+\/?$/.test(url.pathname)) {
+          sendConversion('essay_click', { target_path: targetPath, cta_surface: ctaSurface });
+        } else if (url.pathname === '/essays/' || url.pathname === '/modules/') {
+          sendConversion('knowledge_explore', { target_path: targetPath, cta_surface: ctaSurface });
+        } else if (
+          url.pathname === '/' &&
+          ['#pain-ledger', '#brandos-matrix', '#brandos-pipeline', '#project-contact', '#growth-check'].includes(url.hash)
+        ) {
+          sendConversion('home_primary_cta', { target_path: targetPath, cta_surface: ctaSurface }, false);
+        }
       }
     });
 
     const growth = document.querySelector<HTMLFormElement>('[data-hb-growth]');
-    growth?.addEventListener('input', () => { if (exposed) send('growth_check_start'); }, { once: true });
-    growth?.addEventListener('submit', () => { if (exposed) send('growth_check_complete'); });
+    growth?.addEventListener(
+      'input',
+      () => {
+        if (exposed) sendConversion('growth_check_start', { target_path: '#growth-check', cta_surface: 'growth_check' }, false);
+      },
+      { once: true }
+    );
+    growth?.addEventListener('submit', () => {
+      if (exposed) sendConversion('growth_check_complete', { target_path: '#growth-check', cta_surface: 'growth_check' }, false);
+    });
   }
 </script>
