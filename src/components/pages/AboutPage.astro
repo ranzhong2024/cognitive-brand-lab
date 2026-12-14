@@ -1220,15 +1220,16 @@ const careerMailtoHref = isEn
             <!-- Interactive Tier-1 Verifiable Certificates -->
             <div class="space-y-3 mb-6">
               <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
-                {isEn ? 'VERIFIABLE CERTIFICATES (CLICK TO INSPECT)' : '可在线核验证书（点击查验原件或官方徽章）'}
+                {isEn ? 'VERIFIABLE CERTIFICATES (CLICK TO INSPECT)' : '可在线核验证书（点击查验官方徽章）'}
               </div>
 
-              <button
-                type="button"
-                id="open-cbap-modal"
+              <a
+                href="https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ"
+                target="_blank"
+                rel="noopener noreferrer"
                 data-ga-event="about_credential_click"
-                data-ga-params={gaParams({ credential_id: 'cbap_modal', verification_type: 'modal_open' })}
-                class="w-full min-h-[44px] flex items-center justify-between bg-[#09090B] hover:bg-indigo-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-indigo-400/80 transition-all text-left group cursor-pointer"
+                data-ga-params={gaParams({ credential_id: 'cbap_iiba_badge', verification_type: 'external_iiba_badge' })}
+                class="min-h-[44px] flex items-center justify-between bg-[#09090B] hover:bg-indigo-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-indigo-400/80 transition-all group"
               >
                 <div class="flex items-center gap-3">
                   <span class="text-indigo-400 font-mono font-bold text-[14px]">📐</span>
@@ -1237,12 +1238,12 @@ const careerMailtoHref = isEn
                       CBAP® — Certified Business Analysis Professional
                     </div>
                     <div class="font-sans text-[12px] text-slate-400">
-                      {isEn ? 'International Institute of Business Analysis (IIBA®) • View Certificate' : 'IIBA® 国际注册商业分析师 • 点击预览证书'}
+                      {isEn ? 'International Institute of Business Analysis (IIBA®) • Official Badge' : 'IIBA® 国际注册商业分析师 • 官方数字徽章验证'}
                     </div>
                   </div>
                 </div>
                 <span class="text-indigo-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
-              </button>
+              </a>
 
               <a
                 href="https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
@@ -1475,60 +1476,6 @@ const careerMailtoHref = isEn
     </section>
   </div>
 
-  <!-- CBAP CERTIFICATE MODAL -->
-  <div
-    id="cbap-modal"
-    class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 transition-all duration-300"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="bg-[#111622] border border-cyan-500/50 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-[0_0_50px_rgba(0,242,254,0.2)] animate-in fade-in zoom-in-95 duration-200">
-      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-[#232B3E] bg-[#09090B]">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-          <span class="font-mono text-[13px] sm:text-[14px] font-bold text-slate-100 uppercase tracking-wider">
-            {isEn ? 'IIBA® CBAP Certificate • Ran Zhong' : 'IIBA® CBAP 国际注册商业分析师证书 • 钟然'}
-          </span>
-        </div>
-        <button
-          id="close-cbap-modal"
-          type="button"
-          class="text-slate-400 hover:text-cyan-400 font-mono text-[20px] font-bold w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[#182030] transition-colors"
-          aria-label={isEn ? 'Close certificate preview' : '关闭证书预览'}
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="p-4 sm:p-6 overflow-y-auto flex items-center justify-center bg-[#09090B]/60">
-        <img
-          src="/images/cbap_certificate.jpg"
-          alt="IIBA CBAP Certificate - Ran Zhong"
-          class="max-h-[68vh] w-auto object-contain rounded-lg border border-[#232B3E] shadow-2xl"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <div class="p-4 border-t border-[#232B3E] bg-[#09090B] flex flex-col sm:flex-row justify-between items-center gap-3">
-        <span class="font-mono text-[11px] text-slate-400">
-          CERTIFIED BY INTERNATIONAL INSTITUTE OF BUSINESS ANALYSIS (IIBA®)
-        </span>
-        <a
-          href="/images/cbap_certificate.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-ga-event="about_credential_click"
-          data-ga-params={gaParams({ credential_id: 'cbap_full_image', verification_type: 'modal_full_image' })}
-          class="font-mono text-[12px] font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
-        >
-          <span>{isEn ? 'Open Full-Resolution Image' : '在新标签页中查看原图高清版'}</span>
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <script>
     let activeController: AbortController | null = null;
     let initializedRoot: HTMLElement | null = null;
@@ -1579,46 +1526,6 @@ const careerMailtoHref = isEn
       };
 
       root.addEventListener('click', trackClick, { signal });
-
-      // 2. CBAP Certificate Modal
-      const openBtn = document.getElementById('open-cbap-modal');
-      const closeBtn = document.getElementById('close-cbap-modal');
-      const modal = document.getElementById('cbap-modal');
-
-      if (modal) {
-        modal.addEventListener('click', trackClick, { signal });
-
-        const openModal = () => {
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-          document.body.style.overflow = 'hidden';
-        };
-
-        const closeModal = () => {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          document.body.style.overflow = '';
-        };
-
-        openBtn?.addEventListener('click', openModal, { signal });
-        closeBtn?.addEventListener('click', closeModal, { signal });
-        modal.addEventListener(
-          'click',
-          (e) => {
-            if (e.target === modal) closeModal();
-          },
-          { signal }
-        );
-        document.addEventListener(
-          'keydown',
-          (e) => {
-            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-              closeModal();
-            }
-          },
-          { signal }
-        );
-      }
 
       // 3. Scroll Depth Observer (25%, 50%, 75%, 90%)
       const thresholds = [25, 50, 75, 90];
