@@ -75,7 +75,7 @@ node "$env:USERPROFILE\.gemini\config\skills\ranblog\scripts\verify_blog_post.mj
 Inspect modified pages locally at **Desktop (`1440×900`)** and **Mobile (`390×844`)**:
 - Zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`)
 - All `<img>` / `.svg` assets loaded (`complete && naturalWidth > 0`) with zero clipped text
-- Interactive controls tested (mobile drawer open/close, filter tabs, CBAP modal, language switcher).
+- Interactive controls tested (mobile drawer open/close, filter tabs, credential badge links, language switcher).
 - Compare against baselines in `reference-screenshots/`.
 
 ---
@@ -98,6 +98,7 @@ Choose the appropriate GitHub sync path based on environment & changed file type
 ### 3.2 Local Environment Setup (When `.git` / `git` CLI Is Missing)
 
 At the time of this documentation baseline, the local workstation copy had no `.git` directory and `git` was not in `PATH`. To bind this local directory to `ranzhong2024/cognitive-brand-lab`:
+
 ```powershell
 # Install Git for Windows if not present:
 # winget install --id Git.Git -e --source winget

@@ -199,4 +199,4 @@ To support sharp scaling, dark-mode harmony, tiny payloads (<10 KB), and safe UT
 4. **Interactive Widgets**:
    - `MobileDrawer.astro`: Slide-over right drawer (`w-[85%] max-w-[360px]`, `z-[100]`) with backdrop (`z-[90]`) locking `document.body.style.overflow = 'hidden'`.
    - `EssaysIndexPage.astro`: Sticky filter bar (`top-[68px] z-30`), category tabs (`ALL`, `BrandOS`, `Dispatch`, `Growth`) synced with URL `#hash` (`#BrandOS`, `#Dispatch`, `#Growth`), sorting `BrandOS` by module rank (`M1`→`M6`) when selected and newest-first otherwise, plus live search across title, description, tags, and module.
-   - `AboutPage.astro`: `#cbap-modal` full-screen dark backdrop (`z-50`) closing on backdrop click, `✕` button, or `Escape`; `AbortController`-guarded delegated GA4 event listeners + `requestAnimationFrame` scroll-depth milestones (`25/50/75/90%`).
+   - `AboutPage.astro`: `#credentials` external badge verification cards (`IIBA® CBAP` + `Google Credly`) + `AbortController`-guarded delegated GA4 event listeners + `requestAnimationFrame` scroll-depth milestones (`25/50/75/90%`).
