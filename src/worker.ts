@@ -1,4 +1,12 @@
 import { getLocalizedPath, type Lang } from './utils/i18n';
+import {
+  chooseHomeVariant,
+  HOME_EXPERIMENT_ATTRIBUTE,
+  HOME_EXPERIMENT_COOKIE,
+  HOME_VARIANT_A_QA,
+  HOME_VARIANT_B_QA,
+  readHomeVariant,
+} from './utils/homeExperiment';
 
 interface AssetsBinding {
   fetch(input: Request | string, init?: RequestInit): Promise<Response>;
@@ -6,6 +14,7 @@ interface AssetsBinding {
 
 export interface WorkerEnv {
   ASSETS: AssetsBinding;
+  HOME_AB_ENABLED?: string;
 }
 
 interface CfRequestProperties {
@@ -163,6 +172,59 @@ async function targetRouteExists(env: WorkerEnv, origin: string, targetPath: str
   return res.status >= 200 && res.status < 300;
 }
 
+declare class HTMLRewriter {
+  on(selector: string, handlers: {
+    element(element: { setAttribute(name: string, value: string): void }): void;
+  }): HTMLRewriter;
+  transform(response: Response): Response;
+}
+
+function fetchHomeAsset(request: Request, env: WorkerEnv, pathname: string): Promise<Response> {
+  const assetUrl = new URL(pathname, request.url);
+  const headers = new Headers(request.headers);
+  // ETags from the other version must never result in a 304 response.
+  for (const name of ['If-None-Match', 'If-Modified-Since', 'Range', 'If-Range']) headers.delete(name);
+  return env.ASSETS.fetch(new Request(assetUrl, { method: request.method, headers }));
+}
+
+async function serveHomeQa(request: WorkerRequest, env: WorkerEnv, path: string): Promise<Response> {
+  const asset = await fetchHomeAsset(request, env, path === HOME_VARIANT_A_QA ? '/' : HOME_VARIANT_B_QA);
+  const headers = new Headers(asset.headers);
+  headers.set('X-Robots-Tag', 'noindex');
+  headers.set('Cache-Control', 'private, no-store');
+  return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+}
+
+async function serveHomeExperiment(request: WorkerRequest, env: WorkerEnv): Promise<Response> {
+  if (env.HOME_AB_ENABLED !== 'true') return env.ASSETS.fetch(request);
+
+  const existing = readHomeVariant(request.headers.get('cookie'));
+  const isGet = request.method === 'GET';
+  const variant = existing || (isGet ? chooseHomeVariant() : 'A');
+  const selected = await fetchHomeAsset(request, env, variant === 'B' ? HOME_VARIANT_B_QA : '/');
+  const selectedHtml = selected.status === 200 && selected.headers.get('content-type')?.includes('text/html');
+  const asset = selectedHtml ? selected : await fetchHomeAsset(request, env, '/');
+  const headers = new Headers(asset.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('Vary', 'CF-IPCountry, Cookie');
+
+  if (selectedHtml && isGet && !existing) {
+    const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
+    headers.append('Set-Cookie', HOME_EXPERIMENT_COOKIE + '=' + variant + '; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax' + secure);
+  }
+
+  const measure = request.headers.get('sec-gpc') !== '1' && request.headers.get('dnt') !== '1';
+  if (!selectedHtml || !isGet || !measure) {
+    return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+  }
+
+  headers.delete('Content-Length');
+  headers.delete('ETag');
+  return new HTMLRewriter()
+    .on('html', { element: element => element.setAttribute(HOME_EXPERIMENT_ATTRIBUTE, variant) })
+    .transform(new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers }));
+}
+
 export async function handleGeoLanguageRequest(
   request: WorkerRequest,
   env: WorkerEnv
@@ -175,11 +237,15 @@ export async function handleGeoLanguageRequest(
     return staticCache ? withCacheHeaders(assetRes, staticCache) : assetRes;
   }
 
-  if (isCrawlerRequest(request)) {
-    return env.ASSETS.fetch(request);
+  const normalizedPath = normalizeHtmlPath(url.pathname);
+  if (normalizedPath === HOME_VARIANT_A_QA || normalizedPath === HOME_VARIANT_B_QA) {
+    return serveHomeQa(request, env, normalizedPath);
   }
 
-  const normalizedPath = normalizeHtmlPath(url.pathname);
+  if (isCrawlerRequest(request)) {
+    return url.pathname === '/' ? serveHomeExperiment(request, env) : env.ASSETS.fetch(request);
+  }
+
   const explicitParam = url.searchParams.get('lang');
 
   if (explicitParam === 'zh' || explicitParam === 'en') {
@@ -197,6 +263,10 @@ export async function handleGeoLanguageRequest(
 
   const cookieLang = parseLangCookie(request.headers.get('cookie'));
   const preferredLang = resolvePreferredLang(cookieLang, request.cf?.country);
+
+  if (url.pathname === "/" && (!preferredLang || preferredLang === "zh")) {
+    return serveHomeExperiment(request, env);
+  }
 
   if (!preferredLang) {
     const res = await env.ASSETS.fetch(request);

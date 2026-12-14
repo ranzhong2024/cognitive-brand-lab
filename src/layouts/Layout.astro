@@ -1,4 +1,5 @@
 ---
+import HomeExperimentTracking from '../components/home-experiment/HomeExperimentTracking.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileDrawer from '../components/MobileDrawer.astro';
@@ -20,6 +21,7 @@ interface Props {
   type?: 'website' | 'article';
   publishDate?: string;
   currentPath?: string;
+  canonicalPath?: string;
   customSchema?: Record<string, any>;
   lang?: Lang;
 }
@@ -38,6 +40,7 @@ const {
   type = 'website',
   publishDate,
   currentPath = Astro.url.pathname,
+  canonicalPath = Astro.url.pathname,
   customSchema,
 } = Astro.props;
 
@@ -46,8 +49,8 @@ const resolvedOgDescription = ogDescription || description;
 
 const isEn = lang === 'en';
 const siteBase = (Astro.site || 'https://ranbrandos.com').toString();
-const canonicalURL = new URL(Astro.url.pathname, siteBase);
-const alternates = getAlternateUrls(Astro.url.pathname, siteBase);
+const canonicalURL = new URL(canonicalPath, siteBase);
+const alternates = getAlternateUrls(canonicalPath, siteBase);
 const analyticsEnv = import.meta.env as {
   PUBLIC_GA_ID?: string;
   PUBLIC_CLARITY_ID?: string;
@@ -102,6 +105,7 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
       description={description} 
       publishDate={publishDate} 
       customSchema={customSchema}
+      pagePath={canonicalPath}
       lang={lang}
     />
 
@@ -111,6 +115,7 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
         define:vars={{ enableGa, gaMeasurementId, enableClarity, clarityProjectId }}
       >
         (function () {
+          if (location.pathname.startsWith('/qa/')) return;
           if (enableGa && gaMeasurementId) {
             window.dataLayer = window.dataLayer || [];
             window.gtag = function () {
@@ -132,7 +137,6 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
               cScript.src = 'https://www.clarity.ms/tag/' + clarityProjectId;
               document.head.appendChild(cScript);
             }
-
             if (enableGa && gaMeasurementId) {
               var gScript = document.createElement('script');
               gScript.async = true;
@@ -168,6 +172,7 @@ const enableClarity = Boolean(import.meta.env.PROD && clarityProjectId);
       <slot />
     </main>
     <Footer lang={lang} />
+    {canonicalPath === '/' && <HomeExperimentTracking />}
 
     <!-- Anti-copy and Anti-theft Script -->
     <script is:inline>

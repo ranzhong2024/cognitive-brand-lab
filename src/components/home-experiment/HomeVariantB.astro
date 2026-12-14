@@ -1,0 +1,210 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { getModules } from '../../data/modules';
+import { getEssaySlug } from '../../utils/i18n';
+import GrowthCheck from './GrowthCheck.astro';
+import CrackingZero from './CrackingZero.astro';
+import systemArtwork from './brandos-system-editorial.webp';
+import './home-variant-b.css';
+
+const articles = await getCollection('essays', item => item.data.lang === 'zh');
+const available = new Set(articles.map(getEssaySlug));
+function essay(slug: string): string {
+  if (!available.has(slug)) throw new Error(`Homepage B references a missing essay: ${slug}`);
+  return `/essays/${slug}/`;
+}
+const topics = getModules('zh');
+const names = ['勘测心智', '信任质押', '价值定价', '算法共振', '极速转化', '复利留存'];
+const questions = [
+  ['老外到底在什么情况下需要你？', '找到真实需求场景，弄清消费者在什么时候、为了什么开始寻找产品。'],
+  ['一个陌生中国品牌，凭什么让他相信？', '把产品优势转成消费者能理解、能验证的证据，让品牌在同类产品中容易被认出。'],
+  ['为什么你的产品值得这个价格？', '把消费者的支付意愿、产品组合和实际渠道利润放在同一张账上。'],
+  ['如何让真正需要你的人发现你？', '让创意、广告、零售媒体和内容围绕同一个购买场景工作。'],
+  ['他都已经感兴趣了，为什么还没下单？', '找到购买前的疑虑，用清楚的信息、可信的证据和顺畅的体验减少摩擦。'],
+  ['今天的客户，能不能让明天更容易增长？', '把回访、复购和市场反馈带回下一轮决策，验证哪些增长真正属于你。'],
+];
+const moduleItems = topics.map((topic, index) => ({ id: `M${index + 1}`, name: names[index], href: `/modules/${topic.slug}/` }));
+const research = [
+  ['广告后台 ROAS 翻倍，为什么公司账上没多一分钱？', '当平台归因、自然回流和真实增量混在一起，漂亮的广告报表可能掩盖经营问题。', '看 ROAS 与增量研究', essay('roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy')],
+  ['同样卖跑鞋，为什么 Nike 和 On Running 敢走完全不同的渠道路线？', '渠道选择牵涉品牌定位、毛利结构、客户关系和增长阶段。铺更多货之前，先看哪项约束最紧。', '看渠道战略研究', essay('positioning-channels-brand-extension-nike-on-lego')],
+  ['为什么很多品牌广告越投越猛，生意却越做越累？', '当产品、体验、渠道、财务和组织彼此脱节，投放效率再好看，也很难改善整门生意。', '看品牌增长五个齿轮', essay('five-gears-of-brand-growth')],
+];
+const pains = [
+  ['爆款越做越快，护城河越来越短', '选品、打广告、冲排名。刚跑出来，同行就跟。下一轮重新买流量。'],
+  ['产品越做越好，消费者却看不懂区别', '材料、工艺、性能都升级了，页面上最后只剩一堆参数。买家还是先比价格。'],
+  ['ROAS 看起来不错，年底却没留下多少钱', '平台后台告诉你广告赚钱，但佣金、折扣、退货、库存和自然回流没有出现在同一张账里。'],
+  ['红人、PR、官网、包装全做了，品牌还是散的', '每个团队都在优化自己的 KPI，却没有共同回答：我们希望消费者因为什么想起、相信和选择这个品牌？'],
+];
+const paths = [
+  ['产品不错，但卖不上价', '品牌定位 · CBBE · 价值定价', essay('strategic-value-pricing-pocket-margin-engineering')],
+  ['广告越来越贵，利润越来越薄', 'ROAS · 增量实验 · 渠道成本', essay('roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy')],
+  ['做了很多营销，却没有形成品牌', 'BrandOS 总纲 · 增长齿轮 · 组织协同', essay('zero-to-one-brand-framework-architecture')],
+  ['想用 AI 更快理解美国市场', '出海 AI 观察 · 市场研究工作流', '/essays/#Dispatch'],
+];
+const customSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'BrandOS 六大研究模块',
+  itemListElement: moduleItems.map((item, index) => ({
+    '@type': 'ListItem', position: index + 1, name: `${item.id} ${item.name}`,
+    url: new URL(item.href, 'https://ranbrandos.com').href,
+  })),
+};
+---
+
+<Layout lang="zh" canonicalPath="/" currentPath="/" title="品牌科学实验室™ | 从卖货到品牌资产" description="BrandOS Lab 从广告利润、产品感知和消费者信任切入，研究中国企业如何建立能持续积累的品牌资产。" {customSchema}>
+  <div class="home-b" data-home-variant="b">
+    <section class="hb-dark hb-hero" aria-labelledby="hb-title">
+      <div class="hb-wrap">
+        <p class="hb-label">BRANDOS LAB™ / 从卖货到品牌资产</p>
+        <h1 class="hb-ad-ledger" id="hb-title">
+          <span class="hb-ad-card">
+            <span class="hb-ad-condition">不开广告</span>
+            <span class="hb-ad-outcome"><CrackingZero /> 订单</span>
+          </span>
+          <span class="hb-ad-card">
+            <span class="hb-ad-condition">开了广告</span>
+            <span class="hb-ad-outcome"><CrackingZero /> 利润</span>
+          </span>
+          <span class="hb-thesis">
+            <span>同样是中国制造，</span>
+            <span>为什么中国卖家只能<em class="hb-red">卷价格</em>，</span>
+            <span>美国卖家却能拿走<em class="hb-cyan">品牌溢价</em>？</span>
+          </span>
+        </h1>
+        <div class="hb-leak" aria-hidden="true"><i></i></div>
+        <div class="hb-hero-lead">
+          <p>如果产品更好就一定会赢，价格战早就结束了。</p>
+          <ul class="hb-value-chain" aria-label="品牌系统的四个环节">
+            <li>需求场景</li><li>感知价值</li><li>渠道体验</li><li>品牌记忆</li>
+          </ul>
+          <p>消费者愿不愿意多付钱，取决于这些环节能不能连成一个<mark>品牌系统</mark>。</p>
+        </div>
+        <div class="hb-actions">
+          <a class="hb-button hb-primary" href="#pain-ledger">先看你到底卡在哪一环 ↓</a>
+          <a class="hb-button" href="#brandos-matrix">直接了解品牌操作系统 M1–M6 →</a>
+        </div>
+        <p class="hb-credit">钟然 · 12 年中美商业与数字营销实践 · 美国本土全渠道增长 · BrandOS Lab 创始人</p>
+      </div>
+    </section>
+
+    <section class="hb-paper hb-section" id="pain-ledger">
+      <div class="hb-wrap hb-12 hb-ledger">
+        <header><p class="hb-label">经营账单</p><h2>你可能不缺流量。</h2><p class="hb-lead">你缺的是：今天花的钱，能不能让明天更容易卖。</p></header>
+        <ol>{pains.map(([title, description], index) => <li><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
+      </div>
+    </section>
+    <div class="hb-paper hb-pause"><blockquote class="hb-wrap">如果每次增长都必须从头买流量，<br />那过去几年投入的营销费，<strong>到底留下了什么？</strong></blockquote></div>
+
+    <section class="hb-paper hb-section hb-perception">
+      <div class="hb-wrap">
+        <p class="hb-label">价值传递断层</p>
+        <h2>你的产品可能真的更好。<br />消费者买的是他能感知并相信的价值。</h2>
+        <div class="hb-gap">
+          <div><h3>企业视角</h3><p>材料 · 工艺 · 性能 · 成本 · 参数</p></div>
+          <div><h3>价值传到了吗？</h3><p>看懂了吗？<br />相信了吗？<br />值得这个价格吗？</p></div>
+          <div><h3>消费者视角</h3><p>我什么时候需要它？它为什么适合我？买错了怎么办？为什么要多付这笔钱？</p></div>
+        </div>
+        <p class="hb-lead">工厂创造产品价值。品牌要把这些优势翻译成消费者能够理解、验证、记住并愿意付费的理由。</p>
+        <a class="hb-link" href={essay('brand-differentiation-vs-distinctiveness-dba-science')}>读：为什么「高品质、低价格」还不够 →</a>
+      </div>
+    </section>
+
+    <section class="hb-dark hb-section" id="representative-work">
+      <div class="hb-wrap hb-12 hb-research">
+        <header><p class="hb-label">代表性研究</p><h2>美国品牌没有统一答案。<br />但它们都在回答同一组商业问题。</h2></header>
+        <ol>{research.map(([title, description, linkLabel, href], index) => (
+          <li><span class="hb-label" aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{description}</p><a class="hb-link" {href}>{linkLabel} →</a></div></li>
+        ))}<li class="hb-research-footer"><a class="hb-link" href="/essays/">浏览全部 {articles.length} 篇品牌笔记与实例观察 →</a></li></ol>
+      </div>
+    </section>
+
+    <section class="hb-ice hb-section">
+      <div class="hb-wrap hb-12 hb-ai">
+        <header><p class="hb-label">AI 机会窗口</p><h2>过去，我们擅长把产品做出来。<br />现在，可以更早知道为谁做。</h2></header>
+        <div><p class="hb-lead">整理评论、跟踪竞品、测试价值表达，过去往往需要更大的本地团队和更长的研究周期。今天，小团队也能用 AI 更快整理证据，再用访谈、样品和购买数据验证假设。</p>
+        <p>商业判断仍然要回到真实消费者。AI 帮你把值得问的问题，更早带到市场里。</p>
+        <ul><li>发现需求场景</li><li>验证价值表达</li><li>建立反馈循环</li></ul>
+        <a class="hb-link" href="/essays/#Dispatch">进入品牌出海 AI 观察 →</a></div>
+      </div>
+    </section>
+
+    <section class="hb-dark hb-section" data-hb-motion>
+      <div class="hb-wrap">
+        <p class="hb-label">从单点营销到系统经营</p>
+        <h2>品牌动作做了不少。<br />为什么还是各自为战？</h2>
+        <figure class="hb-system">
+          <div class="hb-system-art">
+            <Image src={systemArtwork} width={1180} widths={[480, 820, 1180, 1600]} sizes="(max-width: 1220px) calc(100vw - 40px), 1180px" format="webp" alt="左边分散的几何形，在右边围绕同一个中心形成有序系统。" />
+          </div>
+          <figcaption class="hb-system-caption">
+            <div><h3>各管各的指标</h3><p>产品、广告、红人、官网各自优化，市场反馈回不到下一轮决策。</p></div>
+            <p class="hb-bridge">缺的是中枢<span aria-hidden="true"> →</span></p>
+            <div><h3>BrandOS™</h3><p>消费者洞察贯穿产品、定价、内容、渠道、转化与留存，推动下一轮研究。</p></div>
+          </figcaption>
+        </figure>
+        <p class="hb-lead">红人、PR、官网都有价值。真正值得追问的是：它们是否在强化同一个品牌认知，并把新的市场反馈带回下一轮产品和经营决策？</p>
+      </div>
+    </section>
+
+    <section class="hb-paper hb-section" id="brandos-matrix" data-hb-motion>
+      <div class="hb-wrap hb-12 hb-timeline">
+        <header><p class="hb-label">BrandOS™</p><h2>六个问题，<br />把「做品牌」变成经营系统。</h2><p class="hb-lead">从你最想弄清楚的问题开始。</p></header>
+        <div class="hb-rail">
+          {moduleItems.map((item, index) => <details style={`--step:${index}`}>
+            <summary><span class="hb-node">{item.id}</span><span><b>{item.name}</b><strong>{questions[index][0]}</strong></span></summary>
+            <div class="hb-answer"><p>{questions[index][1]}</p><a class="hb-link" href={item.href}>深入了解 {item.id} →</a></div>
+          </details>)}
+          <p class="hb-return">↻ 市场反馈回到 M1，进入下一轮消费者研究、产品开发和品牌决策。</p>
+          <a class="hb-link" href="/modules/">进入 BrandOS 六大模块总览 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hb-dark hb-section">
+      <div class="hb-wrap hb-12 hb-paths">
+        <header><p class="hb-label">品牌笔记</p><h2>你现在最卡的是什么？</h2><p class="hb-lead">从问题开始，不用从第一页开始学。</p></header>
+        <div><ul>{paths.map(([label, explanation, href]) => <li><a {href}><strong>{label}</strong><span>{explanation}</span><i aria-hidden="true">↗</i></a></li>)}</ul>
+        <p>研究保持开放阅读。希望你做下一次商业决策时，手上多一个值得验证的视角。</p>
+        <a class="hb-link" href="/essays/">进入品牌笔记 →</a></div>
+      </div>
+    </section>
+
+    <section class="hb-paper hb-section">
+      <div class="hb-wrap hb-12 hb-founder">
+        <header><p class="hb-label">关于创始人</p><h2>我是钟然。</h2><p class="hb-lead">从中国出海一线走到美国本土市场。</p></header>
+        <div><p>2014 年从国际贸易开始，到亚马逊跨境电商、B2B 数字营销，再到来纽约一年多获得数字营销硕士与美国本土全渠道增长，我一直在做同一件事：从工作里找问题，用消费者研究、数据和 AI 去理解它，再回到市场验证。</p>
+        <p>我搭建的 AI 工作流辅助市场研究、广告诊断与盈利分析，曾帮助部分零售媒体渠道把 ROAS 提升至接近原来的两倍。这也让我更在意：后台回报好看了，真实增量和净利润有没有跟上？</p>
+        <ul><li>12 年中美市场实践</li><li>数字营销与媒体硕士</li><li>美国本土全渠道增长</li><li>CBAP · NPDP · Amazon Ads / AMC · Google</li></ul>
+        <div class="hb-actions"><a class="hb-link" href="/about/">关于钟然与 BrandOS →</a><a class="hb-link" href="https://www.linkedin.com/in/zhongran/">LinkedIn ↗</a><a class="hb-link" hreflang="en" href="/en/">English →</a></div></div>
+      </div>
+    </section>
+
+    <GrowthCheck items={moduleItems} />
+
+    <section class="hb-dark hb-section hb-final" id="project-contact">
+      <div class="hb-wrap">
+        <h2>爆款可以让你赢一阵。<br />品牌系统，才有机会让今天的投入<span class="hb-cyan">帮助明天继续赢。</span></h2>
+        <p class="hb-lead">如果你正在进入美国市场，或者已经遇到品牌定位、渠道增长、广告归因、盈利分析或 AI 工作流问题，可以把最卡的 1–2 个真实问题发给我。我们先看清问题出在哪里。</p>
+        <div class="hb-actions"><a class="hb-button hb-primary" href="/about/#connect-ran">项目咨询与合作 →</a><a class="hb-button" href="/essays/">继续阅读 BrandOS →</a></div>
+        <p class="hb-credit">职业机会与专业交流 · <a href="/about/">About</a> / <a href="https://www.linkedin.com/in/zhongran/">LinkedIn</a></p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  if (typeof IntersectionObserver !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) {
+          target.classList.add('hb-motion-entered');
+          observer.unobserve(target);
+        }
+      }
+    }, { threshold: 0.18 });
+    document.querySelectorAll('[data-hb-motion]').forEach(section => observer.observe(section));
+  }
+</script>

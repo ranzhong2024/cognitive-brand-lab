@@ -213,3 +213,7 @@ Production runs on **Cloudflare Workers with Static Assets** (`run_worker_first:
    - **Priority 1 (`?lang=zh|en`)**: Strips query param, sets `ranbrandos_lang` cookie (`Max-Age=31536000; SameSite=Lax; Secure`), and issues `302` redirect to localized route (if route exists in `env.ASSETS`).
    - **Priority 2 (`ranbrandos_lang` Cookie)**: Respects user's saved manual toggle across sessions.
    - **Priority 3 (Cloudflare `request.cf.country`)**: Mainland China (`CN`) defaults to `zh` (`/`), all overseas countries default to `en` (`/en/`). Redirects (`302`) only if the localized target route exists in `ASSETS`, with `Cache-Control: private, no-store, max-age=0` and `Vary: CF-IPCountry, Cookie`.
+
+## 中文首页实验
+
+现有 Worker 在中文根路径加入可关闭的 50/50 首页实验，A 与 B 共享 canonical。B 静态产物经资产绑定内部读取，QA 路由与线上测量隔离。实现、缓存与回退参见 [中文首页实验交接](./HOMEPAGE_EXPERIMENT.md)。

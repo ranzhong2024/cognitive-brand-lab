@@ -6,6 +6,7 @@
 import { getLocalizedPath, type Lang } from '../utils/i18n';
 
 interface Props {
+  pagePath?: string;
   type?: 'website' | 'article' | 'module' | 'faq';
   title?: string;
   description?: string;
@@ -29,7 +30,7 @@ const {
 
 const isEn = lang === 'en';
 const siteUrl = 'https://ranbrandos.com';
-const rawPath = Astro.url.pathname || '/';
+const rawPath = Astro.props.pagePath || Astro.url.pathname || '/';
 const canonicalPath =
   rawPath === '/' || rawPath.endsWith('/') || /\.[a-z0-9]+$/i.test(rawPath)
     ? rawPath

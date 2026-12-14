@@ -1,0 +1,48 @@
+<script>
+  import { HOME_EXPERIMENT_ATTRIBUTE, HOME_EXPERIMENT_ID } from '../../utils/homeExperiment';
+  type AnalyticsWindow = Window & { gtag?: (...args: unknown[]) => void };
+
+  const variant = document.documentElement.getAttribute(HOME_EXPERIMENT_ATTRIBUTE);
+  const analytics = window as AnalyticsWindow;
+  const main = document.getElementById('main-content');
+
+  if (main && (variant === 'A' || variant === 'B') && typeof analytics.gtag === 'function') {
+    const params = { experiment_id: HOME_EXPERIMENT_ID, variant_id: variant };
+    let exposed = false;
+
+    function send(name: string) {
+      analytics.gtag?.('event', name, params);
+    }
+    function expose() {
+      if (exposed || document.visibilityState !== 'visible') return;
+      exposed = true;
+      send('experiment_impression');
+      document.removeEventListener('visibilitychange', expose);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(expose));
+    document.addEventListener('visibilitychange', expose);
+
+    document.addEventListener('click', event => {
+      if (!exposed || !(event.target instanceof Element)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+      if (!anchor) return;
+      const path = new URL(anchor.href);
+      if (path.protocol === 'mailto:' || (path.origin === location.origin && path.pathname === '/about/' && path.hash === '#connect-ran')) {
+        send('consult_click');
+      } else if (path.hostname === 'www.linkedin.com') {
+        send('linkedin_click');
+      } else if (path.origin === location.origin && path.pathname === '/about/') {
+        send('about_click');
+      } else if (main?.contains(anchor) && path.origin === location.origin) {
+        if (/^\/modules\/[^/]+\/?$/.test(path.pathname)) send('module_click');
+        else if (/^\/essays\/[^/]+\/?$/.test(path.pathname)) send('essay_click');
+        else if (path.pathname === '/essays/' || path.pathname === '/modules/') send('knowledge_explore');
+        else if (path.pathname === '/' && ['#pain-ledger', '#brandos-matrix', '#brandos-pipeline'].includes(path.hash)) send('home_primary_cta');
+      }
+    });
+
+    const growth = document.querySelector<HTMLFormElement>('[data-hb-growth]');
+    growth?.addEventListener('input', () => { if (exposed) send('growth_check_start'); }, { once: true });
+    growth?.addEventListener('submit', () => { if (exposed) send('growth_check_complete'); });
+  }
+</script>
