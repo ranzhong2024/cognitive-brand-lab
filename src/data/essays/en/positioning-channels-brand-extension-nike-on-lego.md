@@ -38,12 +38,12 @@ relatedSlugs:
 
 Put the second-half 2026 earnings reports of **Nike** and **On Running** side by side on a desk, and one pair of numbers will stop you cold.
 
-Both companies sell athletic running shoes. Both chase the same American shoppers strolling malls and scrolling social feeds. Both operate under the exact same US tariff regime. Yet once you strip out one-time 2026 tariff refunds, their **underlying gross margins** split wide open:
+Both companies sell running shoes in the U.S. Their channel mix, markets, and reporting measures differ. Start with each company’s gross margin for the quarter and note the tariff adjustment separately:
 
 * **Nike** posted a **42.8%** gross margin in Q1 FY27 (ended late August 2026).
 * **On Running** hit a record **66.9%** underlying gross margin in Q3 2026 (ended late September 2026)—and **72.6%** on a reported basis once tariff refunds are included.
 
-Both sell shoes people lace onto their feet. So why does one company keep nearly **$67** in gross profit on every **$100** pair sold, while the other keeps less than **$43**?
+The disclosed figures are roughly **24 percentage points** apart. To see what might help explain the gap, start with where each company sells and how it manages markdowns.
 
 The answer isn't hiding in shoelace fabric or celebrity endorsements. That entire **24-percentage-point** gap lives inside the three crossroads where growing consumer brands most often lose their footing:
 
@@ -125,7 +125,7 @@ What gives On the clout to dictate terms to giant retail chains isn't slick ad c
 | **Channel Mindset** | Treat direct and wholesale as an either-or bet | Cut ~50% of partners; now rebuilding wholesale ties | 11,000+ selective doors paired with 40%+ direct mix |
 | **Supply Discipline** | Ship as much as any retailer will take | Over-supplied classics; now cutting core volume ~20% | Deliberately slowed Q2 2026 wholesale to stop discounting |
 | **Pricing Proof** | Lean on coupons and markdowns for volume | Coasted on heritage hits; refocusing on core running tech | Backed full price with visible tech like Zurich LightSpray |
-| **2026 Underlying Margin** | Thinner every promo until profit vanishes | 42.8% (Q1 FY27 operating gross margin) | 66.9% (Q3 2026 ex-tariff-refund gross margin) |
+| **Disclosed Gross Margin** | Frequent markdowns can compress margin | **42.8%** (Q1 FY2027, as reported) | **66.9%** (Q3 2026, excluding tariff refunds) |
 
 ![Nike, On Running, and LEGO: Where to Expand vs. Where to Hold the Line](/images/essays/nike-on-lego-boundary-map-en.svg)
 *Figure 1: Two gates of brand scaling—where to expand boldly and where to hold the line across 2026 Nike, On Running, and LEGO earnings.*

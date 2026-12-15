@@ -36,7 +36,7 @@ relatedSlugs:
 
 ## You Paid to Get Them in the Door—So Why Is Treating Everyone Equally Draining Your Profit?
 
-In FY2026, **Costco** sold **$297.25 billion** worth of merchandise at a razor-thin **11.09%** product gross margin—yet finished the year with **$9.23 billion** in net income. In Q3 2026, **Duolingo** climbed to **153.1 million** monthly active users, more than **91%** of whom never spent a cent—yet the company still posted a **72.9%** quarterly gross margin. And in **Apple's** FY2026, software and services made up just **25.8%** of total revenue—yet carried **40.2%** of full-year gross profit.
+In FY2026, **Costco** reported **$297.25 billion** in merchandise sales, an **11.09%** merchandise gross margin, and **$9.23 billion** in company-wide net income. In Q3 2026, more than **91%** of **Duolingo’s 153.1 million** monthly active users had no paid subscription, while company gross margin was **72.9%**. **Apple’s** services accounted for **25.8%** of annual revenue and **40.2%** of total gross profit.
 
 Those three freshly filed numbers shred the conventional wisdom many founders have run on for years. Most consumer brands and e-commerce operators live trapped in the same exhausting loop: trying to squeeze five extra margin points out of every single order on Monday, then panicking over slow traffic on Friday and hanging "20% Off Sitewide" banners across the homepage.
 
@@ -48,7 +48,7 @@ Most brands work harder every quarter while keeping less cash—not because the 
 - **Treating every shopper like a clone.** A loyal regular who buys five times a year and a bargain hunter who only clicks during holiday clearance get the exact same coupon and service—so your real profit quietly subsidizes people who never return.
 - **Using markdowns to mask lazy pricing.** Keep slapping red sale tags on a solid product, and you train the market to wait for a deal before pulling out a credit card.
 
-The companies that turn repeat profit into clockwork do the exact opposite. Lay the late-2026 filings of **Costco**, **Duolingo**, and **Apple** side by side on a desk. One sells bulk groceries, one teaches languages, and one builds flagship hardware. Underneath, all three play the exact same hand:
+Put the late-2026 results for **Costco**, **Duolingo**, and **Apple** next to each other and ask the same question of each: where do the core product, membership, and services contribute profit?
 
 > **Know who actually pays the bills, build clean tiers for different budgets, and defend the full-price yardstick sitting inside your customer's head.**
 
@@ -64,7 +64,7 @@ Yet Costco quietly cleared **$9.23 billion** in net income. Where did the profit
 
 Charging an annual fee, however, is only the surface. What competitors still struggle to copy is how cleanly Costco separates the people walking through its aisles. By the end of FY2026, Costco had **84.1 million** paid household memberships worldwide across just two tiers: standard **Gold Star** at **$65** a year, and **Executive** at **$130** a year with a **2%** annual reward on eligible purchases (capped at **$1,250**).
 
-Now look at the split buried inside those 84.1 million households. Roughly half—**42.3 million** households (**50.3%**)—hold Executive memberships. Yet that half alone drove **75.2%** of worldwide net sales. Tap those numbers into a calculator and the gap jumps off the page: **an Executive member spends roughly 3x as much per year as a standard member.**
+Of Costco’s 84.1 million paying households, **42.3 million (50.3%)** held Executive memberships. They accounted for **75.2%** of worldwide merchandise sales. Dividing sales by households in each tier puts **Executive spending per household at about three times the standard tier**.
 
 Then add retention. In FY2026, renewal rates hit **92.3%** in the US and Canada and **89.8%** worldwide. Out of every ten households that join, nine hand over their annual fee again the very next year.
 
@@ -84,7 +84,7 @@ Look at Duolingo's **Q3 2026** shareholder letter and earnings release (publishe
 
 Out of that huge crowd, how many actually pay? Just **13.1 million** subscribers (up **14%** year over year). Put plainly, out of every 100 monthly users, roughly **8.6** open their wallets—and **over 91%** never pay a dime. Plenty of anxious executives would call an emergency meeting on the spot: *"Look at all these freeloaders—put up a strict paywall and lock the app after three days!"*
 
-Thankfully, Duolingo didn't take the bait. Running off that sub-10% core of paying fans alone, Q3 2026 revenue reached **$309 million** (up **14%** year over year), gross margin hit **72.9%**, and Adjusted EBITDA climbed to **$78.7 million** (**25.5%** margin).
+In Q3 2026, Duolingo reported **$309 million** in revenue (up **14%**), a **72.9%** gross margin, and **$78.7 million** in adjusted earnings before interest, taxes, depreciation and amortization (Adjusted EBITDA), a **25.5%** margin.
 
 Why refuse to force the 91% into paying upfront? Because two shoppers staring at the exact same product rarely bring the same budget. A curious first-timer downloading an app starts with a mental budget of zero. Hit them with a mandatory checkout screen on day one, and they don't convert into paying customers—they delete the app.
 
@@ -96,7 +96,7 @@ When Duolingo first launched AI Video Call speaking practice, the compute behind
 
 By late 2026, the underlying cost curve fell off a cliff. Moving onto open-weight AI models slashed per-call cost by **over 96%**, down to **under $0.01**. A short-sighted management team would have kept quiet, held the luxury price tag steady, and pocketed the windfall.
 
-Duolingo did the opposite: **it retired the standalone Max tier**, moved unlimited AI Video Call practice straight into its mainstream paid tier (**Super Duolingo**) and Family plan, and smoothly upgraded existing individual Max subscribers into the Family plan at the same price. Overnight, the number of paying subscribers with access to AI speaking practice expanded roughly **10x**. The flagship plan became dramatically more valuable, renewals locked in tighter, and overall gross margin still held rock-steady at **72.9%**.
+Duolingo **retired the standalone Max tier**, moved unlimited AI Video Call practice into **Super Duolingo** and Family, and moved individual Max subscribers to Family at their existing price. That opened access to roughly **ten times** as many paying users. **The company reported a 72.9% gross margin for the quarter.** Renewal figures from later periods would show whether the change helped keep subscribers.
 
 That single decision lays down two iron rules for every operator:
 

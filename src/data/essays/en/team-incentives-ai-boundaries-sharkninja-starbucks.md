@@ -38,7 +38,7 @@ relatedSlugs:
 
 In the third quarter of 2026, appliance powerhouse **SharkNinja** delivered the kind of scorecard every consumer brand envies: net sales jumped **21.2%** year over year to **$1.976 billion**, locking in its **14th consecutive quarter** of double-digit revenue growth. Over the same stretch, **Starbucks** cut roughly **2,000** corporate headquarters roles, turned around and poured **$500 million** straight back into store frontlines—lifting Q4 FY2026 US comparable store sales **7.7%** and driving non-GAAP operating margin up **450 basis points** to **14.0%**.
 
-On the other side of the ledger, two independent global studies from **McKinsey** and **Boston Consulting Group (BCG)** threw cold water on the loudest hype in business: roughly **88%** of companies now use AI, and more than **80%** of executives feel bullish about its payoff—yet only about **6%** have turned AI into real bottom-line profit gains.
+McKinsey found that roughly **88%** of surveyed companies use AI in at least one business function. Boston Consulting Group (BCG) asked about executive expectations and reported financial returns. Each survey describes a different part of the business.
 
 Put those two sets of numbers side by side, and they point straight to the frustration keeping founders awake at night. You mapped the big picture in [The 5 Gears Behind Real Growth](/en/essays/five-gears-of-brand-growth/), worked through positioning, tiered pricing, and ad-lift testing, and audited fulfillment and cash timing in [Ads Can't Fix a Broken Experience, and Surging Orders Can Drain Cash](/en/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/). Once those first four gears are crystal clear on paper, why does everything still warp the moment it hits your team?
 
@@ -50,7 +50,7 @@ As the finale to our **Marketing & Growth** series, this essay locks in the fift
 
 ## 1. Killing the "All-in-One Director" Myth: From SharkNinja's 14 Double-Digit Quarters to Starbucks Cutting 2,000 Corporate Roles
 
-Hunting for an omniscient marketing savior is usually a founder's shortcut for avoiding real org design.
+Before hiring, decide who owns product trade-offs, who owns margin, and who makes sure the order arrives as promised. The director needs to know which decisions the team can make and who answers for the results.
 
 Picture building a basketball team by spending your entire payroll on one superstar—expecting him to pull down every rebound, bring the ball upcourt, hit every three-pointer, and hand out towels during timeouts. Once the game tips off, the other four players stand around watching. When the team wins, nobody else feels ownership; when it loses, every finger points straight at the star. In real companies, the deep product thinker, the sharp creative mind, and the disciplined ad-math operator are wired completely differently. Stuff all three into one job title, and nine times out of ten you hire a polished slide-deck generalist who talks fluently about everything and moves nothing.
 
@@ -92,7 +92,7 @@ Breaking that cycle comes down to two blunt rules: **first, abolish standalone s
 
 Here is what that looks like on Monday morning: paid-media bonuses tied to revenue growth must also clear a **gross margin floor** and a **new-customer share minimum**; sourcing cost-reduction bonuses must stay inside strict ceilings for **shipping damage** and **quality-defect returns**—breach the cap, and the savings bonus drops to zero; product teams are no longer rewarded on raw SKU launch volume, but on **net profit contribution** and **inventory turn speed** six months after release.
 
-> **Culture slogans framed on office walls mean nothing; what employees actually execute every morning is the rule printed on their payroll sheet.** Reward a single raw number, and a smart team will manufacture it at any cost.
+> **Teams pay attention to what their bonus measures.** Reward a lower purchase price alone, and damage and returns can pile up outside the sourcing scorecard.
 
 ---
 
@@ -129,7 +129,7 @@ For day-to-day brand operations, you can draw a clean boundary today using a sim
 3. **Core brand taste and outgoing quality sign-off:** AI has no physical senses and pays zero legal or reputational price when bad goods ship. Every flagship brand visual and pre-shipment quality release requires a named human signature on the hook.
 4. **High-value, high-emotion customer recovery:** When a product arrives broken or a gift misses a birthday, nothing angers a buyer faster than polite robotic loops. Turning an ugly service miss into a decade-long loyalist still takes a real human with authority to fix it on the spot.
 
-> **AI is built to do what is already right ten times faster—not to decide what is right in the first place.** Every payroll dollar you save by gutting customer experience comes back later as ten dollars in replacement acquisition cost.
+> **Start with work AI can speed up, such as classification, first drafts, and prototype simulations.** Product decisions, service standards, and exceptions still need an owner who understands the customer. Track resolution rates and complaints alongside any support savings.
 
 ---
 

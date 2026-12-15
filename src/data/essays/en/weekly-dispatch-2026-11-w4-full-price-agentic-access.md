@@ -1,6 +1,6 @@
 ---
 title: "Stop 20%-Off Clearance: Full-Price Discipline, Agentic Access & the Double-Gate Paradox (Issue 2)"
-description: "Double-Gate Paradox: Amer Sports 59.3%, Williams-Sonoma 46.2% ex-refund GM, Celsius, XPENG, Stripe WebMCP (-42% tokens/-38% calls), 61.7% ghost citations, Amazon 63% viewability reset."
+description: "Issue 2 looks at when to hold full price and whether supported shopping agents can read stock, prices, and policies. Includes WebMCP and visibility tests."
 seoTitle: "Full-Price Discipline & Stripe WebMCP for AI Agents (W4)"
 seoDescription: "Brand x AI Weekly #2: Stop discounting to humans while blocking AI agents. Unpack Amer Sports (59.3% GM), Stripe WebMCP (-42% tokens) & 61.7% ghost citations."
 module: "Dispatch"
@@ -51,13 +51,13 @@ relatedSlugs:
 
 ## A Peak-Season Campaign Wired Backward: The Double-Gate Paradox
 
-On almost every Black Friday–Cyber Monday debrief table, two scenes collide. Performance buyers tweak bids over a 5% intraday ROAS wiggle while the homepage fires a "20% Off Your First Order" coupon popup. Down the hall, engineering cranks Cloudflare bot protection to maximum, dropping every non-human request at the edge.
+Two things can happen at the same time during a Black Friday debrief. The media team is watching a 5% ROAS swing and running a 20%-off popup, while a shopping agent cannot get far enough to check stock or price.
 
-**I used to think** weak peak-season DTC profitability came down to inflated ad auctions or sluggish checkout copy. **Then I realized** most cross-border brands are bleeding out inside a textbook **Double-Gate Paradox**.
+That is the **Double-Gate Paradox** in this issue. One gate governs who gets a discount. The other governs what a supported shopping agent can read.
 
-Right now, the vast majority of DTC storefronts have welded both gates backward. **For human shoppers, they throw the pricing gate wide open—handing out coupon popups, bundle markdowns, and clearance codes for hollow top-line spikes. For autonomous AI agents showing up with a buyer's tokenized card, they weld the technical gate shut—kicking real revenue out of the store behind blanket bot walls.**
+**Check which products need a discount. Then test whether a supported agent sees the same price and inventory as a shopper.** Keep user approval in the payment flow.
 
-Look back at [ChatGPT taking over checkout](/en/essays/weekly-dispatch-2026-11-w3-brand-ai-commerce/) in Issue #1: OpenAI's `ChatGPT Wallet` and `dots` shopping agents are already live. The payment rails on the buyer side are open for business while merchant backends are busy slamming the door. The operators outperforming across this 2026 peak cycle are inverting both doors: **holding a steel gate on full-price discipline with humans, while tearing down technical and structured-data barriers for AI agents.**
+[Issue #1](/en/essays/weekly-dispatch-2026-11-w3-brand-ai-commerce/) covered the first rollout of ChatGPT Wallet and dots. Here the questions are whether a customer has a reason to pay full price and whether the information they need is available before checkout.
 
 I'm Ran, and welcome to **Issue #2** of *Brand × AI Dispatch* from BrandOS Lab™ (covering November 16–23, 2026). Let's trace this counterintuitive playbook through Q3 public filings, WebMCP engineering benchmarks, and the latest platform resets.
 
@@ -124,7 +124,7 @@ That gap directly splits commercial upside. Observational telemetry from the **P
 
 Snap those numbers together with **SparkToro**'s study of **118,000** US ChatGPT prompts (only **6.9%** carry explicit buying intent, and **87.9%** of answers mention zero brands) and **DEJAN**'s finding that **live Google Search retrieval reshapes 45% of Gemini's named brand shortlists**, and the full causal chain locks in:
 
-> **AI does not invent purchase demand out of thin air—87.9% of answers name no brand at all, while the 6.9% of prompts carrying real buying intent still fire inside concrete life-friction moments → When those high-intent prompts trigger Gemini 4 fan-out and live web retrieval, Google Search authority reshapes 45% of the recommended shortlist → Generic white-label explainers sink straight into the 61.7% ghost-citation graveyard as nameless scaffolding, while only brands armed with scenario-constrained proof, unfakeable engineering evidence, and search authority earn named recommendations and convert seamlessly over WebMCP checkout.**
+> **Being named, being linked to, and completing checkout are separate events.** In the SparkToro sample, **87.9%** of answers named no brand and **6.9%** of prompts signaled buying intent. In DEJAN’s tests, live search changed **45%** of the Gemini brand shortlist. The Semrush study counted a link without a brand mention in **61.7%** of its displays. Use each finding with its own sample.
 
 ---
 

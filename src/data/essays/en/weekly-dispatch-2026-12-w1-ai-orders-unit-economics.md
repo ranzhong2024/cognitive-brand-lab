@@ -1,8 +1,8 @@
 ---
 title: "Shopify Hit $18.1B and 6.6x AI Orders While Amazon Units Rose Only 1.5%: The Mid-Market Ledger (Issue 4)"
-description: "BFCM unit illusion (Amazon +1.5%, Shopify $18.1B/6.6x AI); Klaviyo/PLAUD/SwitchBot/Comfrt/Medicube vs 271d bloat; Dec Google/Meta/Dots/Ergo/MCP."
+description: "Shopify reported $18.1 billion in global merchant sales, while an Amazon seller sample saw 1.5% unit growth. Separate sales dollars, units, and AI-attributed orders before reordering."
 seoTitle: "Shopify 6.6x AI Orders vs Amazon +1.5% Units: BFCM Math (W1)"
-seoDescription: "Brand x AI #4: Amazon's +11% rev / +1.5% unit illusion vs. Shopify's $18.1B & 6.6x AI orders, PLAUD $100M ARR, Medicube & Dec Google/Meta/MCP rules."
+seoDescription: "Separate sales dollars, units ordered, and Shopify’s AI-attributed orders, with examples from a Banff fly-fishing shop and PLAUD."
 module: "Dispatch"
 moduleName: "Brand × AI Dispatch"
 pubDate: 2026-12-07
@@ -58,11 +58,11 @@ relatedSlugs:
 
 ## Look Past the $18.1B Headlines: 2026 BFCM Exposed a Two-Speed Ledger of Unit Illusions and Agentic Orders
 
-Right as Black Friday Cyber Monday (BFCM) closed, cross-border feeds lit up with one glittering set of headlines: **Shopify** merchants hit a record **$18.1 billion** (**+24%** YoY), **Adobe** clocked US Cyber Monday online spend at **$15.6 billion** (**+9.5%** YoY), AI-attributed orders surged **6.6x**, and AI-referred traffic converted **72%** higher than non-AI visits on Cyber Monday.
+Shopify reported **$18.1 billion** in global merchant sales (**+24%**) and **6.6 times as many AI-attributed orders** as a year earlier. Adobe measured **$15.6 billion** in U.S. Cyber Monday spending (**+9.5%**) and **72%** higher conversion for its AI-referred traffic comparison. Each figure has its own merchant base and reporting window.
 
-Before putting this season's two scorecards side by side, **I used to think** double-digit GMV headlines meant real physical demand grew in lockstep—so expanding Q1 factory reorders by **15%** would cleanly capture early-year momentum. **Then I realized** that instinct is steering mid-market brands straight into a Q1 dead-stock and aged-inventory trap.
+Before taking a jump in sales dollars as a reason to raise Q1 factory orders **15%**, check actual units ordered, realized price, and days of inventory cover.
 
-Strip away the top-line gloss, and peak week exposed a violent **Unit-Volume Illusion and Channel Bifurcation**. On Amazon, **Incrementum Digital's** audit shows 4-day seller revenue grew **11%**, **yet actual Units Ordered edged up just 1.5%**—and on Cyber Monday, **+5%** sales growth rested entirely on an **11%** jump in average selling price as **real units fell 5% YoY**, forcing disciplined operators to slash ad spend **9%** and compress TACOS from **7.4%** to **6.1%**. Across the aisle, AI shopping agents skipped megabrand keyword auctions altogether, sending **6.6x** order growth and nearly **2x** new-buyer conversion rates straight to a **2-person** fly-fishing shop in Banff, Canada, before **Shop Pay** swept up **46%** of Shopify checkout volume. And the healthiest P&Ls didn't belong to capital-burning conglomerates—they came from low-discount indie brands inside **Klaviyo** (**+12.3%** repeat revenue), **$100 million** software ARR hardware wedge **PLAUD**, Shenzhen's **RMB 900M-scale** **SwitchBot**, and **Medicube** moving **$51.8 million** on TikTok Shop by binding a **$230** beauty device to recurring refills.
+**Incrementum Digital’s Amazon seller sample** reported four-day revenue growth of **11%** and unit growth of **1.5%**. On Cyber Monday, revenue rose **5%**, the average price rose **11%**, and units fell **5%**. Ad spend fell **9%**, taking total advertising cost of sales (TACOS) from **7.4%** to **6.1%** in that sample.
 
 I'm Ran, and welcome to **Issue #4** of *Brand × AI Dispatch* from BrandOS Lab™ (covering December 1–7, 2026). Building on Issue #3's [inward AI markdown restraint and spec guardrails](/en/essays/weekly-dispatch-2026-11-w5-ai-pricing-conversion-margin/), this week puts the exact mid-market playbook on the table.
 
@@ -80,11 +80,11 @@ I'm Ran, and welcome to **Issue #4** of *Brand × AI Dispatch* from BrandOS Lab�
 
 Seeing through 2026's Black Friday trap takes one simple accounting split: separate "dollars collected" from "physical units shipped."
 
-### Price Inflation Masks Flat Unit Volume—And Dollar-Based Q1 Reorders Will Backfire
+### When Sales Dollars and Units Diverge, How Much Should You Reorder?
 
 Released December 4, [Incrementum Digital's Amazon BFCM audit](https://incrementumdigital.com/blog/advertising/amazon-bfcm-2026-revenue-vs-units/) documented a stark price-volume divergence: over the 4-day holiday window, total seller revenue grew **11%** YoY, **but actual Units Ordered rose only 1.5%**. On Cyber Monday alone, **+5%** revenue came exclusively from an **11%** rise in average transaction price while **real units dropped 5% YoY**. Seasoned marketplace operators pulled back fast—cutting ad spend **9%** and bringing TACOS down from **7.4%** to **6.1%**.
 
-For cash-tight mid-market brands, the failure chain runs cleanly: **marketplace ops celebrates +11% revenue → supply chain scales Q1 factory POs by +15% → real end demand grew 1.5% or shrank → Q1 FBA arrivals hit slow sell-through and aged-inventory fees**. That confirms the iron rule of [causal incrementality auditing](/en/essays/compounding-retention-causal-incrementality-lab/) and [price-waterfall pocket margin engineering](/en/essays/strategic-value-pricing-pocket-margin-engineering/): never mistake price-inflated revenue for real physical unit demand.
+Marketplace operations can see **11%** revenue growth and plan to raise factory orders **15%**, even though units in the sample grew **1.5%**. Before inventory goes to FBA, use the [causal incrementality audit](/en/essays/compounding-retention-causal-incrementality-lab/) and [Price Waterfall](/en/essays/strategic-value-pricing-pocket-margin-engineering/) to check your own unit growth, realized prices, and inventory turnover.
 
 Hold two non-negotiable calendar gates for the rest of December: enforce strict pre-Christmas delivery cutoffs between **December 10 and December 25**, then flip ad copy on **December 26** immediately toward **Gift-Card Self-Purchasers**.
 

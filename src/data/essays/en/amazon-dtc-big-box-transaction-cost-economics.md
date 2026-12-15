@@ -46,9 +46,9 @@ relatedSlugs:
 
 Every consumer founder pitched the same 2015 DTC gospel: *bypass distributors, refuse a 50% wholesale haircut from big-box chains, list at USD 100 MSRP on your own Shopify domain, and pocket every leftover penny.* Then Meta CPMs tripled, parcel carriers stacked residential delivery fees, returns crept toward one in five online orders, and "disintermediated" brands watched their bottom-line EBITDA sink below the legacy wholesale players they used to mock.
 
-Before wiring omnichannel economics into the [BrandOS™ Operating Architecture](/en/essays/zero-to-one-brand-framework-architecture/), **I used to think** skipping a 50% wholesale cut meant a direct-to-consumer brand automatically banked fifty points of extra profit. **Then I realized** that removing a middleman never eliminates the economic work the middleman was performing—customer discovery, local trust certification, palletized freight, physical inspection, and reverse logistics. Those transaction costs simply pack up and move off the retailer's wholesale discount straight onto your income statement as auction-driven CAC, single-parcel 3PL invoices, return write-offs, and fixed retail SG&A.
+Put a USD 100 item into the channel ledger in [BrandOS™ Operating Architecture](/en/essays/zero-to-one-brand-framework-architecture/). A store can avoid a wholesale markdown and still have to pay for customer discovery, parcel delivery, and returns. Across the three channels in this article, the work stays on the ledger and the party paying for it changes.
 
-> **Cheap talk about "cutting out the middleman" mistakes a ledger transfer for free margin. Under Transaction Cost Economics, distribution friction is conserved across channels: if a retailer does not absorb discovery, bulk logistics, and physical verification inside its wholesale cut, your brand pays for that exact friction—often at higher marginal cost—through paid ad auctions, fragmented parcel bills, and unamortized overhead.**
+> **Follow who pays for each step.** A retailer can spread customer discovery, freight, and inspection across many suppliers. A brand selling direct often pays for the same work through advertising, parcel delivery, and its own returns operation.
 
 In our [M3 Strategic Pricing & Margins](/en/modules/m3-strategic-pricing/) module, channel selection is never an ideological badge of honor ("we are pure DTC"). It is a cold engineering calculation over **who absorbs each transaction cost at the lowest marginal dollar per unit**. Below, we strip away channel nostalgia using Nobel-winning Transaction Cost Economics, 2025–2026 U.S. retail filings, cross-border P&Ls, a line-by-line `USD 100` MSRP unit waterfall, and the five cash-flow red lines that keep `USD 10M` brands from dying on Walmart's loading dock.
 
@@ -190,7 +190,7 @@ Court filings revealed that by **December 2025**, roughly **48% of Saks Global's
 
 *(Methodological caveat: the five underwriting gates below are BrandOS™ M3 operational viability thresholds derived from channel P&L and cash-flow modeling—not written retailer onboarding rules.)*
 
-1. **Landed Gross Margin >= 65%–70%**: Anything lower leaves zero mathematical oxygen after a ~50% wholesale discount and ~14%–16% freight/co-op/compliance deductions.
+1. **Landed gross margin of 65%–70% in this example**: Compare that range with the modeled 50% wholesale discount and 14%–16% for freight, co-op, and compliance. Rerun it with the terms the buyer actually offers.
 2. **Verified Organic Pull**: Branded search share and repeat purchase velocity must turn shelves on their own without burning Meta ROAS to prop up store sell-through.
 3. **Automated EDI Stack (<1% Deduction Leakage)**: Integrated EDI `856/810/820` workflows, barcode verification, and HighRadius dispute SOPs live before Pallet #1 leaves the port.
 4. **6+ Months Liquid Cash Runway**: Balance-sheet reserves (or confirmed trade-credit lines) sized to survive the **5–7 month cash hole** and **20%–35% siloed inventory** without starving core channels.
@@ -226,7 +226,7 @@ Put these four concrete mandates directly on your department leads' desks tomorr
 
 1. **For Finance**: *"Stop quoting 70% factory-to-retail paper margins. By Wednesday, deliver a complete three-channel unit P&L waterfall—including 2026 FBA surcharges, marginal DTC acquisition cost, and Net 90 working-capital drag—and run a 5–7 month peak-cash stress test before signing any wholesale contract."*
 2. **For Supply Chain**: *"Benchmark our last 90 days of 3PL dispatches against Walmart's 90% / 98% / 95% OTIF tolerances and SQEP labeling standards. Confirm that automated EDI 856/810/820 flows and HighRadius dispute tracking can cap deduction leakage strictly below 1%."*
-3. **For Product & Pricing**: *"Flag every SKU sitting below the 65%–70% landed gross margin red line as ineligible for 1P wholesale—and lock dedicated retail pack counts or club bundles so brick-and-mortar shelf promos never trigger Amazon Buy-Box collapse."*
+3. **For Product & Pricing**: *"Use this article’s 65%–70% landed margin range to flag items for review. Check actual terms, deductions and payment timing. For items you do take into retail, use dedicated pack counts or bundles and check the identifiers and pricing terms against DTC and marketplace offers."*
 4. **For Brand & Performance**: *"Separate branded organic demand from paid auction volume. Before knocking on Target or Walmart's door, prove we can drive Poppi/Olipop-grade organic shelf pull without subsidizing every store turn at 3.33x ROAS."*
 
 Cutting out the middleman was never a business model—it was an accounting blind spot. Map every transaction cost honestly across Amazon, DTC, and Big-Box aisles, defend your `65%+` margin floor, and let every dollar inside [BrandOS Lab™](/en/) scale into real, unencumbered operating cash.

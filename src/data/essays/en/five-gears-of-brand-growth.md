@@ -42,7 +42,7 @@ The ad dashboard looks great. Return on ad spend is holding steady, monthly top-
 
 When that happens, most teams reach for the same playbook. *Is our creative getting stale? Do we need a better media buyer? Should we test a new social platform?*
 
-Strip the paint off the American consumer brands that actually endure, however, and you run into an uncomfortable truth: **most problems that look like marketing problems are not marketing problems at all.**
+When ad spend rises and cash shrinks, **put media spend, returns, and inventory on the same sheet.** The first line that moved gives you a better starting point than the dashboard alone.
 
 Casual observers talk about brands in terms of clever taglines, glossy visuals, and the first three seconds of a short video. Zoom out one level, and a different picture appears. A brand that survives in the U.S. market—and earns the right to charge a real premium—never runs on a single burst of creative genius. It runs on **five interlocking gears turning in sync**.
 
@@ -67,7 +67,7 @@ Strip any consumer company down to its bones—whether it sells running shoes, c
 
 These five gears share two unforgiving traits: **your weakest gear sets your ceiling, and a broken gear actively drags the others down.**
 
-Loud advertising paired with slow shipping and sloppy quality only spreads one-star reviews faster. Viral sales paired with sloppy pricing and heavy inventory commitments can choke your cash flow in a single quarter. And even the sharpest founder strategy will unravel if bonuses reward only this month's top line—because the team will happily discount the brand into the ground to hit the number.
+Advertising can bring more people to a product and expose more of them to the same delivery or quality issue. A surge in orders makes pricing and inventory decisions more consequential. A bonus tied only to monthly sales makes discounting an easy way to hit the target.
 
 Let's look at five cases unfolding across the U.S. market right now in 2026 to see how top operators turn each gear—and which traps even household giants cannot escape.
 
