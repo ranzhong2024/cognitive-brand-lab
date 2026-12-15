@@ -1,6 +1,6 @@
 ---
-title: "Stop Betting Brands on Demographics: BrandOS™ M1 Demand Radar Uses CEPs & JTBD to Win Mental Availability"
-description: "Beyond demographic personas: BrandOS™ M1 pairs Romaniuk's 4 CEP metrics, JTBD Four Forces, and 58.5% zero-click search with Stanley, Owala, EcoFlow & a 14-day MVT."
+title: "When Will the Buyer Think of You? BrandOS™ M1, Category Entry Points and JTBD"
+description: "Demographics describe the shopper. CEPs and Jobs to Be Done explain when they buy. Apply both with Stanley, Owala, EcoFlow, and a 14-day test."
 seoTitle: "Category Entry Points & JTBD: Win 58.5% Zero-Click Demand"
 seoDescription: "58.5% of Google searches end without a click. Use Romaniuk's 4 CEP metrics, Christensen's JTBD, and Stanley/Owala/EcoFlow ($1B+) cases to win recall—14-day MVT."
 lang: "en"
@@ -49,11 +49,11 @@ relatedSlugs:
 
 Too many product and DTC teams kick off a launch the exact same way: they wire tens of thousands of dollars to a research agency for a 60-page consumer deck stamped *"Core Target: Urban North American Women, 25–38, Loves Coffee & the Outdoors,"* then pin a quarterly OKR to lift "Brand Awareness to 35%." The product hits Shopify, paid ads go live, and conversion rates crater. Every dollar poured into Meta buys idle window-shoppers who browse, bounce, and never touch the checkout button.
 
-Before wiring demand discovery into the M1 foundation of the [BrandOS™ Operating System](/en/essays/zero-to-one-brand-framework-architecture/), **I used to think** sizing a market meant mapping age brackets, household income, and hobbies—then polling a few hundred respondents with hypotheticals like *"Would you buy this if battery life increased 20% in a sleeker shell?"* **Then I realized the failure wasn't a weak survey template; it was mistaking demographic fortune-telling for situational reconnaissance.** Betting real inventory on costless, polite answers given by calm survey-takers—rather than observing the chaotic moment a buyer actually reaches for a wallet—guarantees one outcome: a warehouse full of well-spec'd inventory nobody remembers to buy.
+The [BrandOS™ Operating System](/en/essays/zero-to-one-brand-framework-architecture/) starts demand research with a more specific question. Ask a few hundred people whether they would buy a product with 20% more battery life and a cleaner design, and you get an answer to a hypothetical. Ask about the last time they paid for a solution and you can hear what set off the search, what they were replacing, and what nearly stopped them.
 
-> **Because when static "age + gender + hobby" personas stand in for real Category Entry Points (CEPs), and teams trust zero-tax "I'd totally buy that" survey promises → R&D dumps capital into flashy engineering features (Pull) while staying completely blind to the buyer's incumbent routine (Habit) and fear of getting burned by an unfamiliar store (Anxiety) → Performance marketers receive zero situational conflict to feed into ad platforms, forcing them to pump generic *"Crafted With Quality"* claims into auctions that spike effective CAC → And once zero-click search and AI recommendation boxes intercept buyers upstream at the query bar, your entire product line dies silently in a supply-demand mismatch: killer specs on paper, zero mental recall in real life.**
+> **Start with the buying situation.** Category Entry Points (CEPs) describe when a category comes to mind. Jobs to Be Done (JTBD) helps explain what the buyer is trying to get done. A team working from age, gender, and hobbies alone can overbuild the new feature’s appeal (Pull) and miss the buyer’s existing routine (Habit) or fear of a bad purchase (Anxiety). Those same gaps leave the ad team guessing which situations to show, making acquisition costs harder to control. Shoppers who start with a search summary or an AI recommendation may skip the product altogether.
 
-**Demographics never pull out a credit card. Acute situational pain does.** **Until [M1 Demand Radar](/en/modules/m1-brand-foundations/) pinpoints exactly *when, where, and to escape which headache* a buyer thinks of you first, every visual refresh, ad budget increase, or flash discount downstream is just swinging a shiny hammer in the dark looking for nails.**
+**A demographic label never pulls out a credit card.** [M1 Demand Radar](/en/modules/m1-brand-foundations/) asks when the need comes up and what makes the old solution fall short. The answers guide what you build, what you show in an ad, and what you say when the shopper lands on the page.
 
 ---
 
@@ -95,7 +95,7 @@ Do the unit math: out of every **`1,000` U.S. Google searches**, only roughly **
 
 Strip away the jargon and look at what changed: **with Google AI Overviews, ChatGPT, and Perplexity handing buyers synthesized answers directly on screen, fewer shoppers bother clicking ten blue links to compare spec sheets.** The prompt a buyer types into an AI assistant is rarely an unbranded SKU name—it is a **constrained CEP instruction**: *"Which portable power station under $1,000 reliably keeps a full-size refrigerator running through a 3-day outage?"* or *"Which insulated water bottle can I throw into a gym backpack without soaking my laptop?"*
 
-If your brand hasn't welded those exact CEP associations into customer reviews, Reddit threads, creator torture-tests, and product-page semantics, you don't even make the AI shortlist. **Long before a buyer sees your retargeting ad, category leaders have already captured the purchase inside the zero-click answer box upstream.**
+Reviews, Reddit conversations, creator demos, and product pages give shoppers more ways to connect your brand with a particular use. **When those sources only list specs, it is harder to make the shortlist for a question framed around a situation.**
 
 ![BrandOS M1 Demand Radar: Romaniuk 4 CEP Metrics vs. Supply-Side Blindspots](/images/essays/m1-cep-radar-vs-blindspots-en.svg)
 
@@ -252,7 +252,7 @@ Do not walk out of this essay and wire $50,000 to an agency for a storefront red
 > 4. **Audit the Search-to-Sales Gap & AI Prompts / Analytics & SEO Leads**: *"Plot organic brand search alongside actual unit sales: if search demand is rising while revenue stalls, audit stockouts, retail/marketplace coverage, and checkout drops immediately (Physical Availability). Then run 5 constrained pain prompts inside ChatGPT and Perplexity, screenshot where we rank, and report which CEP the models actually associate with us."*
 > 5. **Lock the 14-Day MVT Budget Gate / Paid Acquisition & Web Leads**: *"Freeze all pure 'brand awareness' anthem video spend until Steps 1–4 clear. Next Monday, split-test one SKU landing page or non-buyer email sequence: Spec Sheet vs. CEP Trigger + Anxiety Killer. Only scale acquisition once high-intent conversion lifts and sustains the [BrandOS™ Matrix](/en/#brandos-matrix) M3 65%+ pocket margin floor."*
 
-Inside the BrandOS™ operating system, M1 Demand Radar is never a framed mission statement hanging over a coffee machine. It is the targeting computer deciding whether every dollar of R&D and every cent poured into Meta auctions disappears into thin air—or hits the exact raw nerve that drives a buyer to pull out their card. Lock the demand radar and map every hidden anxiety first; only then do you pull the triggers on [M2 Costly Trust](/en/essays/brave-brand-framework-modern-cases/), [M3 Value Pricing](/en/essays/strategic-value-pricing-pocket-margin-engineering/), and [M6 Compounding Retention](/en/modules/m6-compounding-retention/) to start compounding brand equity.
+Once you know when a buyer needs the product and what they worry about, ask **what would make them believe your promise**. Continue to [M2: B.R.A.V.E. and the proof behind the brand](/en/essays/brave-brand-framework-modern-cases/), then use [M3 Value Pricing](/en/essays/strategic-value-pricing-pocket-margin-engineering/) to put a cost and a price on that promise. [M6 Compounding Retention](/en/modules/m6-compounding-retention/) takes you back to the original research question by showing which needs bring customers back.
 
 ---
 

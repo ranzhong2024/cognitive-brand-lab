@@ -1,8 +1,8 @@
 ---
-title: "Stop Mistaking Repeat-Buyer Cannibalization for Ad ROAS: Causal Lift via GeoLift, BG/NBD, and Adaptive Retention"
-description: "Exposing fake ROAS via eBay (-63% causal), Airbnb, and Uber—uniting Rubin GeoLift (iROAS >= 1.20, MER 3.5–5.0), BG/NBD, Klaviyo Flows, Chewy, and Peloton."
+title: "Which Sales Did Ads Actually Add? GeoLift, Repeat Buyers, and Retention"
+description: "Use GeoLift to separate added sales from attributed sales, then use BG/NBD and Klaviyo to manage repeat buying without blanket discounts."
 seoTitle: "Fake ROAS vs. GeoLift Incrementality: True iROAS Playbook"
-seoDescription: "eBay saw -63% causal ROI despite 4,000% ROAS. Learn Meta GeoLift holdout tests (iROAS >= 1.20), Wharton BG/NBD scoring, and Klaviyo flows driving 41% revenue."
+seoDescription: "Separate attributed revenue from added sales using the eBay, Airbnb, and Uber cases, then apply GeoLift, BG/NBD, and Klaviyo to retention."
 module: "M6"
 moduleName: "Compounding Retention"
 pubDate: 2026-11-16
@@ -32,7 +32,7 @@ faqs:
   - question: "Why can platform-reported ROAS look stellar even when cutting ad spend leaves revenue and cash flow intact?"
     answer: "Ad platforms routinely claim credit for repeat buyers who would have converted organically anyway (cannibalization). In their 2015 Econometrica study of eBay ('T-Rex'), Blake, Nosko, and Tadelis showed observational regressions inflated non-brand search ROI above 4,000% while randomized experiments revealed -63% causal returns—and 99.5% of paused brand-search clicks shifted straight to organic results. Similarly, Airbnb slashed $600M+ in 2020 marketing spend yet retained 95% of 2019 traffic (~91% direct/organic), while Uber's Kevin Frisch cut $100M–$120M in 2017 mobile ad spend with zero drop in installs. True attribution requires Donald Rubin's Potential Outcomes framework, Yi(1) - Yi(0), under strict SUTVA isolation."
   - question: "How do DTC operators run Meta Open Source GeoLift holdouts, and what iROAS and MER thresholds define real lift?"
-    answer: "Using Meta's open-source GeoLift package (Augmented Synthetic Control), brands split non-overlapping states or postal regions into matched holdout and treatment cells for 14 to 28 days, preventing cross-region spillover to preserve SUTVA validity. BrandOS™ M6 enforces two hard gates: incremental ROAS (iROAS) >= 1.20 audited against M3's 65%+ pocket gross margin floor, and blended Marketing Efficiency Ratio (MER, total revenue divided by total ad spend) sustained between 3.5 and 5.0. Whenever organic repeat purchases absorb a holdout pause and iROAS drops below 1.20, shift budget out of retargeting into net-new prospecting or retention assets."
+    answer: "With Meta GeoLift, use matched regions and a 14- to 28-day holdout or treatment period, checking for spillover. The article illustrates a budget review with iROAS of at least 1.20 and a marketing efficiency ratio of 3.5 to 5.0. Set your own targets using contribution margin, uncertainty in the lift estimate, and alternative uses for the budget."
   - question: "How do Wharton's BG/NBD P(Alive) model and Reforge retention curves prevent discount-driven margin leakage?"
     answer: "Bain & Company and Frederick Reichheld (HBR 1990/2014) established that cutting customer defection by just 5 percentage points boosts profits by 25% to 85% (up to 95% in select cohorts). Rather than blasting blanket coupons, operators first verify whether cohorts flatten or form a Reforge Smile Curve alongside an L30 Power User Curve, then score individual buyers using Fader and Hardie's BG/NBD model (Marketing Science, 2005) to compute posterior P(Alive). Reserve win-back incentives strictly for historically high-value buyers dropping below 0.50 P(Alive), and ban margin-eroding promo codes for active customers above 0.70 P(Alive)."
   - question: "Why do Klaviyo automated flows generate 41% of email revenue from 5.3% of sends while campaign blasts collapse deliverability?"
@@ -46,17 +46,17 @@ relatedSlugs:
   - "experience-inventory-cash-flow-starbucks-amazon-walmart"
 ---
 
-Two shiny trophies sit on almost every DTC founder's Monday scorecard: an ad dashboard flashing a 4.0 ROAS, and a Friday email blast promising 20% off sitewide that spikes single-day revenue. Then year-end cash reconciliation lands on the CFO's desk, and the numbers tell a colder story: the business spent twelve months subsidizing ad platforms, click-fraud networks, and deal hunters.
+On Monday, the ad dashboard shows a 4.0 return on ad spend (ROAS), and Friday’s 20%-off email produced a spike in sales. At year-end, finance still cannot find much extra cash. Start there.
 
-Before welding this final piece into the [BrandOS™ Operating System](/en/essays/zero-to-one-brand-framework-architecture/), **I used to think** that once front-end media hit its target ROAS and retention teams sent scheduled weekly promos to past buyers, LTV would automatically snowball. **Then I realized the fatal flaw wasn't lazy bid management or unpolished email templates—it was counting the ambush of organic demand as ad incrementality, and mistaking discount bribes for retention capability.**
+Two things can make the dashboards look better than the business. An ad may reach a regular who was going to order anyway, and the email may discount a purchase that would have happened at full price. **Both effects can overstate what you are getting from acquisition and retention.** The [BrandOS™ Operating System](/en/essays/zero-to-one-brand-framework-architecture/) puts that question in M6.
 
 Strip away the dashboard jargon, and most DTC stores run two absurd plays every day. First, they hire ten leaflet distributors to stand outside their own coffee shop, ambush loyal neighborhood regulars two seconds before they push open the door, and hand finance an invoice claiming, *"I acquired that customer."* Second, the moment that regular walks in holding a crisp hundred-dollar bill ready to pay full price, the cashier stuffs a 20%-off coupon into their hand.
 
-> **When you mistake correlational platform attribution for true causation and replace adaptive retention with blanket promo blasts → paid budgets and email volume get poured into inframarginal buyers who were already searching your brand or replenishing on schedule → letting platforms and ad-fraud networks skim huge fees while carving straight into the 65%+ pocket gross margin defended in M3 → and feeding low-margin, coupon-spiked order signals back into ad algorithms and unit-economic models, forcing front-end acquisition to pay ever-higher CAC just to refill a leaking bucket.**
+> Shoppers who already search for the brand or reorder on a schedule may still see retargeting or a coupon before they buy. Attribution can give the last touch credit. A holdout helps estimate whether it added anything. On the retention side, include refunds, discounts, and repeat purchases when you compare groups against the [M3 margin ledger](/en/essays/strategic-value-pricing-pocket-margin-engineering/).
 
-**Counting customer ambush as incremental ROAS is the most expensive lie on a brand's P&L.** **Mistaking blanket discounting for compounding retention is slow-motion bleeding of pocket margin.**
+**How many extra orders did the ad bring in? How many full-price orders did the email discount? Track both.**
 
-As the final capstone across BrandOS™ M1–M6, [BrandOS™ M6: Compounding Retention](/en/modules/m6-compounding-retention/) executes two unforgiving engineering mandates: stripping away attribution theater using **Donald Rubin's causal inference and Meta GeoLift synthetic controls** so only verified net lift survives, and turning expensive first-order traffic into weatherproof recurring cash flow via **Reforge Retention Loops, Wharton's BG/NBD probabilistic scoring, and six event-driven lifecycle flows**.
+[M6 Compounding Retention](/en/modules/m6-compounding-retention/) starts with Rubin’s causal framework and **GeoLift holdout tests** to estimate incremental sales. Reforge’s retention loops, the **Beta-Geometric/Negative Binomial Distribution model (BG/NBD)**, and six event-triggered flows help decide whom to remind, whom to win back, and whom to leave to their usual buying rhythm.
 
 ---
 
@@ -97,7 +97,7 @@ On mobile app acquisition, **Kevin Frisch**—Uber's former Head of Performance 
 
 **Total installs barely flinched.** Forensic log audits exposed rampant **attribution hijacking** (click flooding): rogue ad networks piggybacked inside free flashlight and battery-cleaner apps, quietly detecting the instant a user organically searched `"Uber"` in the app store and firing a forged "last-click" ping **2 seconds before installation completed**—laundering 100% organic intent into paid agency commissions.
 
-### 4. Rebuilding the Counterfactual Meter with Meta GeoLift: Lock `iROAS >= 1.20` and `MER 3.5–5.0`
+### 4. Estimating Incremental Sales With Meta GeoLift: An iROAS and MER Example
 
 None of this means shutting off all paid ads on impulse. The engineering fix is installing an independent counterfactual meter outside ad-manager walls using **Meta's open-source GeoLift package** powered by the **Synthetic Control Method**.
 
@@ -107,7 +107,7 @@ Subtracting that synthetic baseline from actual holdout sales yields the only me
 
 `iROAS = Incremental Revenue / Incremental Ad Spend`
 
-In BrandOS™ M6, this gauge locks directly into the **POAS (Profit on Ad Spend)** discipline from [M4 Algorithmic Resonance](/en/essays/algorithmic-resonance-creative-targeting-whitelisting/). **No channel or campaign earns scaling budget unless it clears `iROAS >= 1.20`**, while company-wide **MER** (`MER = Total Revenue / Total Marketing Spend`) holds steady within **`3.5 to 5.0`**. Whenever a campaign bragging about a 4.5 platform ROAS drops below `1.20` iROAS inside a GeoLift holdout, cut its spend without hesitation and reallocate those dollars to M4 creator whitelisting that brings home net-new buyers.
+Read the results alongside the **profit on ad spend (POAS)** measure from [M4 Algorithmic Resonance](/en/essays/algorithmic-resonance-creative-targeting-whitelisting/). This worked example uses **incremental return on ad spend of `iROAS >= 1.20`** and a **marketing efficiency ratio of `MER 3.5–5.0`**. The latter divides total revenue by total marketing spend. If a campaign reports 4.5 ROAS but falls short of the 1.20 example in a geo holdout, check the estimate’s uncertainty and the campaign’s net contribution before moving budget to a creator test.
 
 ---
 
@@ -241,21 +241,21 @@ Just as [M3 Strategic Value Pricing](/en/essays/strategic-value-pricing-pocket-m
 | :--- | :--- | :--- | :--- |
 | **Days 1–3: Hemorrhage Control & Baseline Audit** | Verify SPF/DKIM/DMARC and RFC 8058 headers; score R/F/T `P(Alive)` cohorts and halt promo codes to active regulars | Google Postmaster Tools, order DB BG/NBD scoring, M3 pocket margin ledger | Hold spam complaints `< 0.1%`; 100% block on blanket 20% OFF codes for `P(Alive) > 0.70` buyers |
 | **Days 4–10: Geo-Holdout & Adaptive Flow Launch** | Select 3–5 matched DMAs to pause branded search or repeat retargeting; deploy Post-Purchase Unboxing Flow | Meta GeoLift open-source package, geo holdouts, Klaviyo Post-Purchase & Sunset Flows | Measure actual vs. synthetic counterfactual baseline; suppress zero-engagement profiles cleanly |
-| **Days 11–14: Finance-Led Incrementality Verdict** | Reconcile channel causal lift, automated flow profit share, and blended store marketing efficiency | Finance P&L ledger tracking `iROAS`, blended `MER`, and Flow vs. Campaign RPR | Fund only campaigns proving `iROAS >= 1.20`; anchor blended `MER` at `3.5–5.0` |
+| **Days 11–14: Finance-Led Incrementality Verdict** | Reconcile channel causal lift, automated flow profit share, and blended store marketing efficiency | Finance ledger tracking `iROAS`, blended `MER`, and revenue per recipient (RPR) | Compare the worked example of `iROAS >= 1.20` and `MER 3.5–5.0` with actual costs and experimental results |
 
 ### 2. The Founder's Monday Morning Checklist (5 Non-Negotiable Directives)
 
 > 💡 **Smallest Useful Next Test: At Monday's 9:30 AM standup, place these five mandates directly in front of your department leads:**
 >
-> 1. **For Paid Media & Analytics — Squeeze the Water Out of Brand Search & Repeat Retargeting**: *"By Wednesday, pull trailing 90-day spend across branded search and past-buyer retargeting. Isolate 3 matched low-spillover geographies for a 14-day Meta GeoLift holdout and bring me synthetic-control `iROAS`. Any campaign unable to prove `iROAS >= 1.20` gets cut in half next month."*
+> 1. **Paid Media & Analytics — Brand Search and Retargeting**: *"By Wednesday, pull 90 days of branded search and past-buyer retargeting spend. Run a 14-day geo or brand-search holdout using three low-overlap regions. Use 1.20 as the example iROAS reference and bring the lift estimate, its uncertainty, and net contribution before proposing a budget change."*
 > 2. **For CRM & Deliverability Engineering — Lock the 2024–2025 Inbox Gates**: *"Before end of day, open Google Postmaster Tools and DNS records to verify SPF, DKIM, and domain-aligned DMARC (`p=none` minimum floor, scheduled upgrade to `p=quarantine` or `p=reject`), plus RFC 8058 one-click unsubscribe headers clearing within 2 days. Activate a Sunset Flow to purge unengaged profiles and lock spam complaints under `0.1%`."*
 > 3. **For Retention & Loyalty — Freeze Blanket Coupons on High-`P(Alive)` Regulars**: *"Cancel the Friday sitewide 20% OFF win-back blast immediately. Run Recency, Frequency, and observation window T across our order history to compute `P(Alive)`—any loyal regular sitting inside their normal refill cadence (`P(Alive) > 0.70`) comes off the discount list before they carve another 20 points out of M3's 65%+ pocket margin."*
 > 4. **For Lifecycle Content — Audit 6 Flows Against Klaviyo Benchmarks & L30 Cadence**: *"Pull Flow vs. Campaign RPR side by side to see whether automated flows clear Klaviyo's 41% revenue benchmark and track toward 50%–70% CRM profit. Plot a 30-Day Power User Curve histogram to lock in our true replenishment rhythm—stop annoying durable-goods owners with daily promos, and focus creative energy on Day 1–14 unboxing and timely smart replenishment."*
-> 5. **For the CFO & Brand Operator — Unify the BrandOS™ M1–M6 Cash Meter**: *"Starting next month, remove isolated platform-reported ROAS from weekly exec reviews. Finance signs off on one connected ledger: M1–M2 mental signals and M4–M5 low-friction storefronts acquire clean demand, M3 defends 65%+ pocket gross margin, and M6 audits total enterprise cash on blended `MER 3.5–5.0`, causal `iROAS >= 1.20`, and compounding repeat net cash flow."*
+> 5. **Finance & the Brand Operator — Put Lift and Margin on One Scorecard**: *"Put M1 and M2 demand and proof, M4 and M5 acquisition and conversion, and M3 pocket margin on the same weekly report. Use the example values of MER 3.5–5.0 and iROAS ≥ 1.20 to check the workflow. Use your own margin, lift, and retention figures to make the budget call."*
 
-Step back across the full [BrandOS™ Operating System](/en/essays/zero-to-one-brand-framework-architecture/): M1 maps real Category Entry Points, M2 stakes unfakeable costly proof, M3 guards **65%+ pocket gross margin** across the Price Waterfall and GBB tiers, M4 pairs Meta Andromeda with creator whitelisting at positive POAS, and M5 clears cognitive sludge out of checkout. Here in M6, every front-end promise faces cold counterfactual verification and compounding repeat discipline.
+The [BrandOS™ Operating System](/en/essays/zero-to-one-brand-framework-architecture/) follows one commercial sequence. [M1](/en/essays/demand-radar-ceps-jtbd-mental-availability/) finds the moment someone needs the product, [M2](/en/essays/brave-brand-framework-modern-cases/) gives them proof, [M3](/en/essays/strategic-value-pricing-pocket-margin-engineering/) works out what an order can contribute, [M4](/en/essays/algorithmic-resonance-creative-targeting-whitelisting/) tests which ads are worth funding, and [M5](/en/essays/behavioral-economics-choice-architecture-modern-cases/) helps that shopper buy. M6 checks the result against holdout and repeat-order data.
 
-Stop letting ad platforms claim credit for customers your brand already earned in memory, and stop slicing open your own margin moat with reflexive discount blasts. Replace phantom attribution with geo-holdout water meters, replace batch spamming with cadence-calibrated retention loops—and put [BrandOS Lab™](/en/) to work defending your brand's final line of cash flow.
+Group repeat orders by use case and replenishment cycle, then go back to the first question in [BrandOS Lab™](/en/): **Who came back on their own, and what did they need when they did?** The answer is evidence you can use in the next round of research and creative.
 
 ---
 

@@ -29,7 +29,7 @@ faqs:
 ---
 
 > 我见过太多出海创业者和工厂转型老板，在启动新业务时犯下最昂贵的常识性错误：**花两万美金请设计工作室画一套精致的 VI、选个高级的 Pantone 色卡、起一个洋气的英文名字，然后就自豪地宣布“我们已经有了品牌”**。  
-> 结果一上线投流，Meta ROAS 只要跌破 2.0 就立刻巨额亏损；降价促销就有单，一恢复原价转化率瞬间归零。  
+> 结果一上线投流，Meta 广告支出回报率（ROAS） 只要跌破 2.0 就立刻巨额亏损；降价促销就有单，一恢复原价转化率瞬间归零。  
 > 后来我才彻底想明白：**视觉皮囊（Logo/VI）在品牌资产里的权重连 10% 都不到。真正的品牌，本质是消费者大脑中的“联想记忆网络”，以及在极端信息不对称市场中向用户质押信任的“昂贵信号系统”。**
 
 ---
@@ -168,7 +168,7 @@ faqs:
   - **品类及格线 (POPs)**：进入这个行业必须达标的基础门槛（比如眼镜度数必须准、耐磨防刮；电动车续航必须 400 公里以上）；
   - **必买杀手锏 (PODs)**：真正让用户在货比三家后必须选你、多花钱也愿意的独特价值。
 - **真实标杆案例**：
-  - **Warby Parker (美国平价时尚眼镜 DTC 先锋)**：
+  - **Warby Parker (美国平价时尚眼镜直面消费者（DTC）先锋)**：
     - *及格线*: 优质光学镜片、轻量镜架、防蓝光涂层；
     - *必买杀手锏*: 打破传统眼镜店暴利的 95 美元统一透明平价 + 免费寄 5 副镜架到家试戴 + “买一副捐一副”的社会使命。
 
@@ -240,9 +240,15 @@ faqs:
 
 ## 六、 BrandOS™ 六大工程模块延伸阅读导航
 
-本文确立了从 0 到 1 搭建品牌框架的五层科学蓝图。如果你想把每一层直接拆成可执行的财务账本、实验设计表与高转化页面模板，请按顺序进入以下专题模块与旗舰深析：
+回到开头那个问题：**广告停下来以后，顾客还会在什么情况下想起你，愿意原价买，买完还会回来？** 这篇文章的五层框架，是用来回答这件事的。战略先选定值得做的需求，品牌身份给买家一个认得出的样子。凯勒的顾客品牌资产模型（CBBE）解释认得你之后，顾客怎样一步步形成判断与关系。增长层把「容易想起」和「容易买到」一起做，治理层再用搜索份额、推荐意愿和实际溢价看这些投入有没有留下结果。
 
-- **M1 心智勘测与定位层**：查看 [M1 需求雷达模块](/modules/m1-brand-foundations/)、深度长文《[CEPs 与 JTBD 实战：抢占第一想起权](/essays/demand-radar-ceps-jtbd-mental-availability/)》与《[凯勒 CBBE 模型与营收溢价深度拆解](/essays/cbbe-brand-equity-model-us-legacy-vs-china-global-brands/)》。
-- **M2 信任质押与资产指纹层**：查看 [M2 信任质押模块](/modules/m2-behavioral-science/)、诺奖信号实战《[昂贵信号理论与信任抵押品工程](/essays/information-asymmetry-costly-signaling-us-brand-trust/)》与《[DBA 独特品牌资产与 94% 定价权](/essays/brand-differentiation-vs-distinctiveness-dba-science/)》。
-- **M3 价值定价与全渠道毛利层**：查看 [M3 价值定价模块](/modules/m3-strategic-pricing/)、《[Price Waterfall 价格瀑布与 65%+ 口袋毛利](/essays/strategic-value-pricing-pocket-margin-engineering/)》与《[Amazon、DTC 到商超交易成本生死账](/essays/amazon-dtc-big-box-transaction-cost-economics/)》。
-- **M4–M6 投流、转化与因果留存**：深入 [M4 算法共振](/modules/m4-algorithmic-resonance/)（[Meta Andromeda 与白标授权](/essays/algorithmic-resonance-creative-targeting-whitelisting/)）、[M5 极速转化](/modules/m5-conversion-engineering/)（[选择架构实战](/essays/behavioral-economics-choice-architecture-modern-cases/)）与 [M6 复利留存](/modules/m6-compounding-retention/)（[GeoLift 因果实验与 iROAS](/essays/compounding-retention-causal-incrementality-lab/)）。
+对出海团队来说，**品牌有没有留下东西，要在下一次购买里看。** 买家能在一个具体场景里想起你，能查到证据，也能顺利下单。等首单的新鲜劲过去，再看他还会不会回来。视觉、渠道和广告都能帮上这个忙，前提是产品和服务兑现了买家记住的那句话。
+
+下面的 M1–M6 是把五层框架用到一笔具体生意里的顺序。第一次读，可以选一个主推款，顺着六篇一起算。已经在经营的团队，可以从最先漏掉订单或利润的那一步进，再往前找原因。
+
+- **M1 勘测心智｜先找到买家什么时候需要你。** 用 [CEPs 与 JTBD 实战](/essays/demand-radar-ceps-jtbd-mental-availability/) 定义购买场景，结合 [M1 需求雷达模块](/modules/m1-brand-foundations/) 和 [凯勒 CBBE 品牌资产模型](/essays/cbbe-brand-equity-model-us-legacy-vs-china-global-brands/) 检查这个场景能不能留下记忆。
+- **M2 建立信任｜接着给出买家能核验的证据。** 从 [B.R.A.V.E.：声量如何变成信任](/essays/brave-brand-framework-modern-cases/) 继续，再看 [M2 信任质押模块](/modules/m2-behavioral-science/)、[昂贵信号与信任抵押品](/essays/information-asymmetry-costly-signaling-us-brand-trust/) 和 [独特品牌资产（DBA）](/essays/brand-differentiation-vs-distinctiveness-dba-science/)，决定该拿什么证明、该让买家记住什么。
+- **M3 价值定价｜把这个承诺算进每一单。** 用 [价格瀑布与 GBB 三档定价](/essays/strategic-value-pricing-pocket-margin-engineering/) 算实收和口袋毛利，再对照 [M3 价值定价模块](/modules/m3-strategic-pricing/) 和 [Amazon、独立站到商超的交易成本](/essays/amazon-dtc-big-box-transaction-cost-economics/)。
+- **M4 算法共振｜确认每单能承受多少获客费，再去买量。** 用 [Meta Andromeda 与创作者授权](/essays/algorithmic-resonance-creative-targeting-whitelisting/) 测买家会不会停下来、进站，账户和测试办法见 [M4 模块](/modules/m4-algorithmic-resonance/)。
+- **M5 转化｜让进站的人顺利完成原本想做的选择。** 用 [行为经济学与选择架构](/essays/behavioral-economics-choice-architecture-modern-cases/) 查价格、证据和结账障碍，对照 [M5 转化模块](/modules/m5-conversion-engineering/) 逐项处理。
+- **M6 复利留存｜最后用增量和复购回验前五步。** 用 [GeoLift 因果实验与留存](/essays/compounding-retention-causal-incrementality-lab/) 弄清哪一单是投放带来的、哪一单本来就会发生，再用 [M6 复利留存模块](/modules/m6-compounding-retention/) 把真实回购场景带回 M1。
