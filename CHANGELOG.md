@@ -5,6 +5,18 @@
 
 ---
 
+## [2026-12-17] Disable Deep-Route Geo-IP Redirects & Add Root `Accept-Language: zh` Priority (`src/worker.ts`)
+
+- **Baseline Reference**: Built directly atop remote `main` commit `6c19205fbc55498d2f8fd3174f9cbce20a48be54` (2026-12-15).
+- **Motivation (GA4 Audit `properties/564295260`)**: Primary consulting audience is China cross-border founders and operators who routinely browse via overseas VPN nodes (US/SG/HK/EU). Previously, any non-`CN` browser without a `ranbrandos_lang` cookie hitting `/` or Chinese `/essays/*`, `/modules/*`, and `/about/` routes was 302-redirected to `/en/*`, breaking shared Chinese links, hurting Chinese SEO/probe UX, and bypassing the `/` ZH homepage A/B experiment (`homepage_brand_story_2026q4`).
+- **Changes**:
+  - Added `hasChineseAcceptLanguage()` and extended `resolvePreferredLang(cookieLang, countryCode, acceptLanguage)` in `src/worker.ts` so any `Accept-Language` header containing an active `zh` language tag (`zh`, `zh-CN`, `zh-TW`, `zh-HK`, `zh-Hans`, etc. with `q > 0`) keeps `/` on Simplified Chinese (`zh`) regardless of Cloudflare IP country.
+  - Restricted automatic language redirection (`cookie` / `Accept-Language` / `CF-IPCountry`) strictly to `normalizedPath === '/'`; all non-root routes (`/essays/*`, `/modules/*`, `/about/`, `/en/*`) now serve `200 OK` directly (`Vary: Cookie`) without Geo-IP or cookie redirects (explicit `?lang=zh|en` overrides remain active across all routes).
+  - Updated `Vary` headers on root redirect and experiment responses to `Accept-Language, CF-IPCountry, Cookie`.
+  - Co-updated `ARCHITECTURE.md` (Section 6.3) and `DESIGN_SYSTEM.md` (Section 7.2).
+
+---
+
 ## [2026-12-14] ZH Homepage A/B Timing & Dwell Telemetry Upgrade, Variant B Fixes, GA4 Admin Setup & Branch Cleanup (`#23`)
 
 - **Baseline Reference**: Built on `6ac3ba6d39c0636627658329e9e8bd93462345c6` (`main` after PR #22 merge) and `b412a17d7113797211e92160291bc048d316a09b`.

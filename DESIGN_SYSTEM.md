@@ -193,7 +193,7 @@ To support sharp scaling, dark-mode harmony, tiny payloads (<10 KB), and safe UT
    - *(Note: Always preserve these protections unless the user explicitly asks to change them.)*
 2. **Bilingual Switcher Persistence (`Header.astro`, `MobileDrawer.astro`, `Layout.astro`)**:
    - Language switcher links include `data-set-lang="zh"` or `data-set-lang="en"`.
-   - Clicking sets cookie `ranbrandos_lang=zh|en; Path=/; Max-Age=31536000; SameSite=Lax` so `src/worker.ts` respects explicit choice over Geo-IP country detection.
+   - Clicking sets cookie `ranbrandos_lang=zh|en; Path=/; Max-Age=31536000; SameSite=Lax` so `src/worker.ts` respects explicit choice on `/` over `Accept-Language` and Geo-IP country detection.
 3. **Smart Same-Origin Prefetch (`Layout.astro`)**:
    - On `pointerenter` / `touchstart`, injects `<link rel="prefetch" as="document">` once per same-origin path (skipping `saveData`, `2g`, `data-set-lang`, `_blank`, anchors, `mailto:`).
 4. **Interactive Widgets**:

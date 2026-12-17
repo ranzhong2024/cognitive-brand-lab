@@ -217,9 +217,9 @@ Production runs on **Cloudflare Workers with Static Assets** (`run_worker_first:
 2. **Crawler / AI Bot Pass-Through**:
    - Requests matching `CRAWLER_UA_PATTERN` (`googlebot`, `gptbot`, `oai-searchbot`, `chatgpt-user`, `claudebot`, `perplexitybot`, `bingbot`, `bytespider`, `baiduspider`, `lighthouse`, etc.) receive `200 OK` directly from `env.ASSETS.fetch(request)` with zero Geo-IP redirect so both `/` and `/en/` remain independently indexed.
 3. **Human Visitor Language Negotiation (`handleGeoLanguageRequest`)**:
-   - **Priority 1 (`?lang=zh|en`)**: Strips query param, sets `ranbrandos_lang` cookie (`Max-Age=31536000; SameSite=Lax; Secure`), and issues `302` redirect to localized route (if route exists in `env.ASSETS`).
-   - **Priority 2 (`ranbrandos_lang` Cookie)**: Respects user's saved manual toggle across sessions.
-   - **Priority 3 (Cloudflare `request.cf.country`)**: Mainland China (`CN`) defaults to `zh` (`/`), all overseas countries default to `en` (`/en/`). Redirects (`302`) only if the localized target route exists in `ASSETS`, with `Cache-Control: private, no-store, max-age=0` and `Vary: CF-IPCountry, Cookie`.
+   - **Priority 1 (`?lang=zh|en`, all HTML routes)**: Strips query param, sets `ranbrandos_lang` cookie (`Max-Age=31536000; SameSite=Lax; Secure`), and issues `302` redirect to localized route (if route exists in `env.ASSETS`).
+   - **Deep / Localized Route Pass-Through (`normalizedPath !== '/'`)**: Direct links to `/essays/*`, `/modules/*`, `/about/`, and `/en/*` **never** trigger Geo-IP, `Accept-Language`, or cookie redirects—ensuring shared Chinese URLs always open in Chinese even for overseas or VPN-routed visitors (and vice versa for `/en/*`).
+   - **Root `/` Negotiation (`normalizedPath === '/')**: Evaluates in order via `resolvePreferredLang()` -> (1) `ranbrandos_lang` cookie; (2) browser `Accept-Language` containing `zh` with `q > 0` (`hasChineseAcceptLanguage()`, defaulting VPN/overseas Chinese browsers to `/`); (3) `request.cf.country` (`CN` -> `zh`, valid non-`CN` -> `en` `302` to `/en/`, missing/`XX` -> `/`). Redirects only when `/en/` exists in `ASSETS`, with `Cache-Control: private, no-store, max-age=0` and `Vary: Accept-Language, CF-IPCountry, Cookie`. Root `/` Chinese visitors proceed through `serveHomeExperiment()`.
 
 ## 中文首页实验
 

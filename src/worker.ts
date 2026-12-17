@@ -134,18 +134,41 @@ export function parseLangCookie(cookieHeader: string | null): Lang | null {
   return null;
 }
 
+export function hasChineseAcceptLanguage(acceptLanguage: string | null | undefined): boolean {
+  if (!acceptLanguage) return false;
+  for (const rawPart of acceptLanguage.split(',')) {
+    const [rawTag, ...params] = rawPart.trim().split(';');
+    const tag = rawTag?.trim().toLowerCase();
+    if (!tag || !/^zh(?:$|[-_])/.test(tag)) continue;
+    let q = 1;
+    for (const param of params) {
+      const match = param.trim().match(/^q\s*=\s*([0-9.]+)$/i);
+      if (match) {
+        const parsed = Number(match[1]);
+        if (Number.isFinite(parsed)) q = parsed;
+      }
+    }
+    if (q > 0) return true;
+  }
+  return false;
+}
+
 export function resolvePreferredLang(
   cookieLang: Lang | null,
-  countryCode: string | undefined
+  countryCode: string | undefined,
+  acceptLanguage?: string | null
 ): Lang | null {
   if (cookieLang) {
     return cookieLang;
+  }
+  if (hasChineseAcceptLanguage(acceptLanguage)) {
+    return 'zh';
   }
   const country = typeof countryCode === 'string' ? countryCode.trim().toUpperCase() : '';
   if (!/^[A-Z]{2}$/.test(country) || country === 'XX') {
     return null;
   }
-  // Only Mainland China (CN) defaults to Simplified Chinese; all overseas regions default to English.
+  // Without a language cookie or Chinese Accept-Language, only Mainland China (CN) defaults to zh on `/`.
   return country === 'CN' ? 'zh' : 'en';
 }
 
@@ -158,7 +181,7 @@ function createRedirectResponse(location: string, setCookie?: string): Response 
   const headers = new Headers({
     Location: location,
     'Cache-Control': 'private, no-store, max-age=0',
-    Vary: 'CF-IPCountry, Cookie',
+    Vary: 'Accept-Language, CF-IPCountry, Cookie',
   });
   if (setCookie) {
     headers.set('Set-Cookie', setCookie);
@@ -206,7 +229,7 @@ async function serveHomeExperiment(request: WorkerRequest, env: WorkerEnv): Prom
   const asset = selectedHtml ? selected : await fetchHomeAsset(request, env, '/');
   const headers = new Headers(asset.headers);
   headers.set('Cache-Control', 'private, no-store');
-  headers.set('Vary', 'CF-IPCountry, Cookie');
+  headers.set('Vary', 'Accept-Language, CF-IPCountry, Cookie');
 
   if (selectedHtml && isGet && !existing) {
     const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
@@ -261,33 +284,27 @@ export async function handleGeoLanguageRequest(
     );
   }
 
-  const cookieLang = parseLangCookie(request.headers.get('cookie'));
-  const preferredLang = resolvePreferredLang(cookieLang, request.cf?.country);
+  if (normalizedPath === '/') {
+    const cookieLang = parseLangCookie(request.headers.get('cookie'));
+    const preferredLang = resolvePreferredLang(
+      cookieLang,
+      request.cf?.country,
+      request.headers.get('accept-language')
+    );
 
-  if (url.pathname === "/" && (!preferredLang || preferredLang === "zh")) {
+    if (preferredLang === 'en' && (await targetRouteExists(env, url.origin, '/en/'))) {
+      const targetUrl = new URL(url.toString());
+      targetUrl.pathname = '/en/';
+      return createRedirectResponse(targetUrl.toString());
+    }
+
     return serveHomeExperiment(request, env);
   }
 
-  if (!preferredLang) {
-    const res = await env.ASSETS.fetch(request);
-    return withCacheHeaders(res, HTML_BROWSER_CACHE, 'Cookie');
-  }
-
-  const currentLang = getRouteLang(normalizedPath);
-  if (preferredLang === currentLang) {
-    const res = await env.ASSETS.fetch(request);
-    return withCacheHeaders(res, HTML_BROWSER_CACHE, 'Cookie');
-  }
-
-  const targetPath = getLocalizedPath(normalizedPath, preferredLang);
-  if (targetPath === url.pathname || !(await targetRouteExists(env, url.origin, targetPath))) {
-    const res = await env.ASSETS.fetch(request);
-    return withCacheHeaders(res, HTML_BROWSER_CACHE, 'Cookie');
-  }
-
-  const targetUrl = new URL(url.toString());
-  targetUrl.pathname = targetPath;
-  return createRedirectResponse(targetUrl.toString());
+  // Deep/localized routes (/essays/*, /modules/*, /about/, /en/*) serve
+  // the exact requested language directly without Geo-IP or Accept-Language redirects.
+  const res = await env.ASSETS.fetch(request);
+  return withCacheHeaders(res, HTML_BROWSER_CACHE, 'Cookie');
 }
 
 export default {
