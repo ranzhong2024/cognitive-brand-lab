@@ -1,12 +1,12 @@
 ---
 title: "别再用打折换伪销量：用价格瀑布和 GBB 阶梯定价算清口袋毛利"
 description: "销量涨了，扣完折扣、履约、退货和关税还剩多少？用价格瀑布和 GBB 三档定价拆开一单的账，再看 YETI、Apple 和 WHOOP 怎么定价。"
-seoTitle: "价格瀑布与 GBB 阶梯定价：算清口袋毛利"
-seoDescription: "价格每提 1% 营业利润增 11.1%，企业平均价格实现率却仅 43%。拆解麦肯锡 10 阶价格瀑布、GBB 三碗面定价与 YETI 关税突围（57.4% 毛利），附 14 天测试。"
+seoTitle: "跨境电商怎么提价不打折？关税下阶梯定价与 65%+ 毛利账"
+seoDescription: "美国关税升级、小包免税取消，靠打折只会越卖越亏。拆解 1% 提价撬动 11.1% 利润杠杆、43% 价格实现率陷阱、三档阶梯定价与 YETI 57.4% 毛利突围，附 14 天测试。"
 module: "M3"
 moduleName: "价值定价与毛利工程"
 pubDate: 2026-10-05
-readingTime: "15 min read"
+readingTime: "15 分钟深度研读"
 tags:
   - "价值定价"
   - "Value Pricing"
@@ -57,7 +57,7 @@ relatedSlugs:
 
 ---
 
-## 一、为什么“表面卖爆、年底白干”？定价杠杆、43% 价格实现率与关税分水岭
+## 一、美国关税上涨怎么涨价？为什么 57% 的提价收益在后台悄悄漏光
 
 ### 1. 定价微积分：1% 调价凭什么爆出 11.1% 营业利润？
 
@@ -154,7 +154,7 @@ WSJ 与 TechInsights 拆解显示，过往周期中从 256GB 升级到 1TB 的�
 
 ---
 
-## 四、M3 核心工程武器：GBB 三碗面阶梯、四道防套利围栏与 支付意愿（WTP）量化工具
+## 四、不打折怎么卖高价？三档阶梯套餐（GBB）、四道价格围栏与 WTP 测算
 
 ### 1. Rafi Mohammed 的“三碗面阶梯定价法”与 4 道防套利隔离墙
 
@@ -215,7 +215,7 @@ WSJ 与 TechInsights 拆解显示，过往周期中从 256GB 升级到 1TB 的�
 
 ---
 
-## 八、 权威信源与 BrandOS™ 关联深读
+## 六、 权威信源与 BrandOS™ 关联深读
 
 - **定价原典与财务实证**：[哈佛商业评论：Marn & Rosiello *Managing Price, Gaining Profit* (1992，1% 提价与 11.1% 营业利润杠杆)](https://hbr.org/1992/09/managing-price-gaining-profit)、[Kantar BrandZ：定价权对冲关税冲击研究](https://www.kantar.com/inspiration/brands/the-unseen-armour-how-pricing-power-shields-brands-in-trade-wars)、[SEC EDGAR 公开财报档案（YETI / Apple 等）](https://www.sec.gov/edgar/searchedgar/companysearch)。
 - **站内关联模块**：[M3 全渠道交易成本：Amazon、DTC 到商超毛利生死账](/essays/amazon-dtc-big-box-transaction-cost-economics/)、[从 Costco 到 Duolingo：老客分层与阶梯定价](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)、[M2 诺奖昂贵信号支撑 50% 溢价](/essays/information-asymmetry-costly-signaling-us-brand-trust/)、[M6 用 GeoLift 因果实验守住净利](/essays/compounding-retention-causal-incrementality-lab/)。
