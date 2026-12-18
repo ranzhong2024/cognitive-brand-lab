@@ -72,7 +72,7 @@ const collectionSchema = {
       <div class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400 mb-3">
         {isEn ? 'BRANDOS GUIDES // PLAYBOOKS + INTERACTIVE TOOLS' : 'BRANDOS GUIDES // 旗舰实战指南 × 免费诊断工具'}
       </div>
-      <h1 class="font-sans font-black text-3xl sm:text-5xl text-slate-100 tracking-tight leading-tight mb-4">
+      <h1 class={`font-sans font-black text-3xl sm:text-5xl text-slate-100 tracking-tight ${isEn ? 'leading-[1.2]' : 'leading-[1.38]'} mb-4`}>
         {isEn ? 'Flagship DTC & AI Growth Guides' : '跨境电商品牌出海旗舰实战指南'}
       </h1>
       <p class="font-sans text-sm sm:text-base text-slate-400 max-w-3xl leading-relaxed">
@@ -108,7 +108,7 @@ const collectionSchema = {
                     </span>
                     <span class="font-mono text-xs text-slate-500">⏱ {g.data.readingTime}</span>
                   </div>
-                  <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 group-hover:text-cyan-300 leading-snug mb-3 transition-colors">
+                  <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 group-hover:text-cyan-300 leading-[1.45] mb-3 transition-colors">
                     {g.data.title}
                   </h2>
                   <p class="font-sans text-sm text-slate-400 leading-relaxed mb-5">

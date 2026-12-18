@@ -199,7 +199,7 @@ const customSchema = {
         </span>
       </div>
 
-      <h1 class="font-sans font-black text-2xl sm:text-4xl md:text-[46px] text-slate-100 leading-[1.18] tracking-tight mb-4">
+      <h1 class={`font-sans font-black text-2xl sm:text-4xl md:text-[44px] text-slate-100 ${isEn ? 'leading-[1.22] tracking-tight' : 'leading-[1.42] tracking-[-0.01em]'} mb-5`}>
         {guide.data.title}
       </h1>
 
@@ -314,7 +314,7 @@ const customSchema = {
             {tocHeadings.map((h, idx) => (
               <a
                 href={`#${h.slug}`}
-                class="block text-xs sm:text-[13px] text-slate-400 hover:text-cyan-300 leading-snug py-1 transition-colors"
+                class="block text-xs sm:text-[13px] text-slate-400 hover:text-cyan-300 leading-relaxed py-1.5 transition-colors"
               >
                 <span class="font-mono text-[11px] text-slate-600 mr-1.5">0{idx + 1}</span>
                 {h.text}
@@ -353,7 +353,7 @@ const customSchema = {
 
       <!-- Right Editorial Prose -->
       <article class="min-w-0 flex-1 max-w-[76ch] w-full">
-        <div class="prose-custom">
+        <div class="prose-custom guide-prose">
           <Content />
         </div>
       </article>
@@ -366,7 +366,7 @@ const customSchema = {
           <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-2">
             {isEn ? 'AUTHOR & RESEARCH LEAD' : '作者与研究实证背书'}
           </div>
-          <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 mb-2">
+          <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-[1.45] mb-2">
             {isEn ? 'Ran Zhong · Founder of BrandOS Lab™' : '钟然 (Ran) · BrandOS Lab™ 发起人'}
           </h2>
           <p class="font-sans text-sm text-slate-300 leading-relaxed mb-4">
@@ -440,7 +440,7 @@ const customSchema = {
         <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-2">
           {isEn ? 'DIRECT ADVISORY // 1-ON-1 FUNNEL & MARGIN AUDIT' : '1 对 1 漏斗与利润复核 // 创始人亲自回复'}
         </div>
-        <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-snug mb-2">
+        <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-[1.45] mb-2">
           {isEn
             ? 'Bring Your Real Shopify, GA4 & Margin Numbers'
             : '带上你的 Shopify、GA4 和广告账本，先锁定最值钱的 3 个修复点'}
@@ -503,7 +503,7 @@ const customSchema = {
             <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-1.5">
               {isEn ? 'TOPIC CLUSTER // DEEP-DIVE SPOKES' : '专题延展 // 底层机制与分模块拆账'}
             </div>
-            <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100">
+            <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-[1.45]">
               {isEn ? 'Continue Reading Across the BrandOS System' : '配合本指南延伸精读的品牌笔记'}
             </h2>
           </div>
@@ -531,7 +531,7 @@ const customSchema = {
                   <span class="inline-block font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400 mb-2">
                     {essay.data.module} · {essay.data.moduleName}
                   </span>
-                  <h3 class="font-sans font-bold text-sm sm:text-[15px] text-slate-100 group-hover:text-cyan-300 leading-snug mb-2 transition-colors">
+                  <h3 class="font-sans font-bold text-sm sm:text-[15px] text-slate-100 group-hover:text-cyan-300 leading-[1.45] mb-2 transition-colors">
                     {essay.data.title}
                   </h3>
                   <p class="font-sans text-xs text-slate-400 line-clamp-3 leading-relaxed">
@@ -603,3 +603,12 @@ const customSchema = {
     });
   })();
 </script>
+
+<style is:global>
+  .guide-prose h2 {
+    line-height: 1.5;
+  }
+  .guide-prose h3 {
+    line-height: 1.5;
+  }
+</style>
