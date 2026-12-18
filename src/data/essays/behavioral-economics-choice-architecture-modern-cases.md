@@ -1,8 +1,8 @@
 ---
 title: "别把行为经济学当“割韭菜外挂”：从暗黑淤泥（Sludge）到 BrandOS™ 选择架构的转化跃迁"
 description: "假倒计时、隐藏运费和默认勾选能催出一些订单，也会让买家开始提防。用 Anker eufy、Oura Ring 4 和 Airbnb 的案例拆解选择架构，附两周减阻测试。"
-seoTitle: "行为经济学独立站转化实战：告别暗黑套路，破解 70.2% 弃购率"
-seoDescription: "Amazon 因强制退订被罚 25 亿美元，独立站平均弃购率高达 70.22%。拆解前景理论、助推选择架构与 Anker eufy、Oura Ring 4、Airbnb（转化率 9%→23%）实战与 14 天减阻测试。"
+seoTitle: "Shopify 独立站怎么降低 70.2% 弃购率？告别假倒计时实战"
+seoDescription: "独立站平均弃购率 70.22%，假倒计时与隐藏运费正在赶跑高客单买家。拆解 Amazon 25 亿罚单教训，及 Anker eufy、Oura Ring 4 与 Airbnb（转化 9%→23%）减阻实战。"
 module: "M5"
 moduleName: "行为经济学与选择架构"
 pubDate: 2026-11-02
@@ -93,7 +93,7 @@ relatedSlugs:
 
 ---
 
-## 二、 把五个行为经济学原理用在 BrandOS™ M1–M6 的选择架构里
+## 二、 不靠降价催单：用五个行为经济学原理做独立站结账减阻
 
 选择架构（Choice Architecture）关心的是买家在哪里看到总价、怎样比较选项、遇到顾虑能不能找到答案。下面用 [BrandOS™ 六大核心模块矩阵](/#brandos-matrix) 对照五个原理，看看它们各自能改善哪个决定。
 
@@ -194,7 +194,7 @@ relatedSlugs:
 
 ---
 
-## 四、 别再装倒计时插件了：2 周“摩擦归零”最小可行性测试（MVT）与周一早会清单
+## 四、 别再装假倒计时插件了：2 周降低独立站弃购率测试（MVT）与周一早会清单
 
 正如我们在 [从 0 到 1 品牌系统架构指南](/essays/zero-to-one-brand-framework-architecture/) 中反复强调的，真正的转化跃迁不需要推翻重做整套源码。只要把 [M1 心智地基与品牌定位](/modules/m1-brand-foundations/) 的场景洞察与 [M4 算法共振与内容投流](/modules/m4-algorithmic-resonance/) 的流量承接对齐，你的团队完全可以在两周内跑完这场“**摩擦归零**”**最小可行性测试**（MVT）：
 
@@ -218,7 +218,7 @@ relatedSlugs:
 
 ---
 
-## 七、 权威实证信源与 BrandOS™ 关联深读
+## 五、 权威实证信源与 BrandOS™ 关联深读
 
 - **学术与监管一手信源**：[Baymard Institute 全球独立站 70.22% 弃购率基准研究](https://baymard.com/lists/cart-abandonment-rate)、[美国 FTC 消费者评价与暗黑模式监管条例 16 CFR Part 465](https://www.ecfr.gov/current/title-16/part-465)、[FTC 官方反欺骗评价规则专页](https://www.ftc.gov/legal-library/browse/rules/rulemapping-use-of-consumer-reviews-and-testimonials)、[Google Core Web Vitals 物理速度底线](https://web.dev/articles/vitals)。
 - **站内关联模块**：[M2 诺奖昂贵信号与信任抵押品](/essays/information-asymmetry-costly-signaling-us-brand-trust/)、[体验、库存与现金流：Starbucks、Amazon 后端真相](/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/)、[M3 价值定价与透明总价纪律](/essays/strategic-value-pricing-pocket-margin-engineering/)、[M6 GeoLift 因果增量与复利留存](/essays/compounding-retention-causal-incrementality-lab/)。

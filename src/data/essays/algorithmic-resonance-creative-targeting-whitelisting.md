@@ -1,8 +1,8 @@
 ---
 title: "别再切 20 个兴趣组当“精细化投手”了：Meta Andromeda 时代，素材即定向探针，红人白标才是信任套利"
 description: "把预算拆进十几个兴趣组之后，每组还能积累多少成交？本文用 Meta Andromeda 和创作者合作广告解释素材如何参与定向，以及怎么用 14 天测试检查成效。"
-seoTitle: "Meta Andromeda 投流实战：红人白标授权如何降低 45% CPA"
-seoDescription: "切 20 个兴趣组已失效。拆解 Meta Andromeda 每秒 10 亿次广告检索引擎、Broad 1-CBO 架构、1:3:6 爆款素材矩阵与 Partnership Ads（-45% CPA / +35% iROAS）14 天实操。"
+seoTitle: "红人白标授权怎么投 Meta 广告？宽受众素材降 45% CPA 实战"
+seoDescription: "切 20 个兴趣组只会推高 Meta 广告 CPA。拆解 Andromeda 算法、Broad 1-CBO 架构、1:3:6 素材矩阵与红人白标授权（-45% CPA / +35% iROAS），附 14 天测试。"
 module: "M4"
 moduleName: "算法共振与创作者套利"
 pubDate: 2026-10-19
@@ -51,7 +51,7 @@ relatedSlugs:
   - "behavioral-economics-choice-architecture-modern-cases"
 ---
 
-## 一、现场复盘：把预算切进 20 个兴趣组之后
+## 一、现场复盘：把 Meta 预算切进 20 个兴趣组后，CPA 为什么反而飙升？
 
 不少跨境团队还在 Meta 后台切 10 到 20 个兴趣广告组（Ad Set），层层排除人群，再花几十万拍一套棚拍素材。有的账户却越跑越贵：千次展示成本（CPM）上升，原来的爆款素材跑三天就衰退，每次获客成本（CPA）也跟着上去。
 
@@ -91,7 +91,7 @@ relatedSlugs:
 
 跨行业研究同步印证：对比常规棚拍品牌广告，Partnership Ads 可降低 **19%–40% CPA**，点击率（CTR）提升 **53%–180%+**，落地页转化率提升 **10%–15%**，带来约 **63% 的净新增触达人群**（Net-New Reach），且抗疲劳寿命翻倍——官方广告往往在频次 **3–4** 时迅速衰减，而双信号驱动的 Partnership Ads 在频次 **6–8** 时仍保持稳健转化。
 
-## 三、M4 的投放设置：精简账户、1:3:6 素材矩阵与广告利润回报
+## 三、Broad 宽投、1:3:6 素材矩阵与红人白标授权（Whitelisting）实操设置
 
 把规律变成可复制的流水线，BrandOS™ M4 由三台硬核工程系统咬合运转。
 
@@ -166,7 +166,7 @@ M4 强制执行 **1:3:6 素材测试矩阵**：围绕 **1 个核心 CEPs 痛点*
 
 ---
 
-## 七、 官方工程信源与 BrandOS™ 关联深读
+## 六、 官方工程信源与 BrandOS™ 关联深读
 
 - **平台工程论文与归因工具**：[Meta Engineering 官方博客：*Meta Andromeda* 新一代个性化广告检索引擎](https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/)、[Meta Open Source *GeoLift* 合成控制因果增量库](https://facebookincubator.github.io/GeoLift/)、[Ehrenberg-Bass 独特品牌资产研究](https://www.marketingscience.info/)。
 - **站内关联模块**：[M2 DBA 独特品牌资产：2 秒抓住滑屏注意力](/essays/brand-differentiation-vs-distinctiveness-dba-science/)、[M6 撕掉虚假 ROAS：GeoLift 因果增量实验](/essays/compounding-retention-causal-incrementality-lab/)、[拆穿数字营销最大的幻觉：广告后台 ROAS 与零售媒体](/essays/roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy/)、[M5 行为经济学选择架构与转化跃迁](/essays/behavioral-economics-choice-architecture-modern-cases/)。

@@ -1,8 +1,8 @@
 ---
 title: "别再迷信“砍掉中间商赚差价”：拆解 Amazon、DTC 独立站到美国线下商超的交易成本与毛利生死账"
 description: "BrandOS™ M3 拆解 Coase 与 Williamson 交易成本及美国零售 82% 实体底座；对比 Warby Parker、Allbirds、Poppi、Govee 与 BESQI；精算 USD 100 三渠道毛利瀑布、OTIF、Saks Global 防线与 14 天 MVT。"
-seoTitle: "独立站 vs 亚马逊 vs 商超：用交易成本算清 3 渠道生死账"
-seoDescription: "美国 82% 零售仍在线下。基于 Coase 交易成本经济学，对比 Warby Parker、Allbirds、Poppi 与 Govee，精算 USD 100 三渠道单件净利瀑布与 Walmart OTIF 罚款防线。"
+seoTitle: "独立站 vs 亚马逊 vs 美国商超：算清 3 渠道单件利润与账期"
+seoDescription: "美国 82% 零售仍在线下。拆解 Warby Parker、Govee 案例，精算 USD 100 单品在亚马逊、Shopify 独立站与美国商超单件净利，避开 5–7 个月现金黑洞与 OTIF 罚单。"
 module: "M3"
 moduleName: "价值定价与毛利工程"
 pubDate: 2026-12-12
@@ -43,7 +43,7 @@ relatedSlugs:
   - "roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy"
 ---
 
-## 砍掉中间商却越卖越亏：为什么纯 DTC 正在被全渠道交易成本反噬？
+## 亚马逊卖家转纯 DTC 独立站为什么越卖越亏？被低估的全渠道交易成本
 
 过去十年，出海圈和创投圈最流行的一句洗脑口号，叫做“砍掉中间商赚差价（Cut out the middleman）”。逻辑听起来天衣无缝：既然沃尔玛、百思买要抽走一半零售毛利，那我自己在 Shopify 建个直接面向消费者销售（DTC）的站、开个亚马逊店直接卖给美国消费者，不就能把原本送给商超的 50% 利润全装进自己口袋吗？
 
@@ -134,7 +134,7 @@ relatedSlugs:
 
 ---
 
-## 四、算清这笔账：USD 100 MSRP 商品在 Amazon、Shopify DTC 与 Big-Box 的交易成本瀑布
+## 四、算清这笔利润账：100 美元单品在亚马逊、Shopify 独立站与美国商超净剩多少？
 
 为了彻底戳穿“省掉批发价差等于多赚”的算术幻觉，我们统一设定一套**标准化测算假设**：假设同一件消费品，**终端建议零售价（MSRP）为 USD 100.00**，**含海运头程与关税的到岸成本（Landed COGS）为 USD 24.00**（即 76% 物理毛利底盘）。下面我们逐层剥开它在三大渠道里的真实损益去向：
 
@@ -171,7 +171,7 @@ relatedSlugs:
 
 ---
 
-## 五、魔鬼代言人：年销 USD 10M 品牌冲进大商超为何会断流？OTIF 罚单、Saks Global 破产与五道红线
+## 五、进美国商超为何会断流？5–7 个月账期黑洞、OTIF 罚单与 Saks Global 破产警示
 
 算通了规模效率，千万别明天就脑门一热去见买手。正如我们在 [广告救不了坏体验：后端履约与现金流生死账](/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/) 里反复强调的：**账面利润看损益表，公司活命只看垫钱出去和现金回笼的时间差**。年销千万美元级别的跨境品牌，若在后端毫无准备时硬闯美国 Big-Box，大概率会死在三大现金绞杀陷阱里：
 

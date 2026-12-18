@@ -1,8 +1,8 @@
 ---
 title: "别再把“老客截胡”当广告 ROAS，用 GeoLift 因果实验与自适应流算清复利留存真利润"
 description: "后台有广告回报，账上却没多出现金？用 eBay、Airbnb 和 Uber 的案例解释 GeoLift 地理对照实验，再用 BG/NBD 复购模型和 Klaviyo 自动化分清自然回购与新增贡献。"
-seoTitle: "告别虚假 ROAS：用 GeoLift 因果实验算清 iROAS 真利润"
-seoDescription: "eBay 品牌词实验发现大量点击可被自然搜索替代。用 GeoLift 算增量广告回报，再用 BG/NBD 复购模型与 Klaviyo 管理留存。"
+seoTitle: "Klaviyo 邮件自动化与 GeoLift 实验：算清独立站留存真利润"
+seoDescription: "邮件群发越发越死，广告还在截胡老客？拆解 Klaviyo 自动化流贡献 41% 邮件营收、eBay/Airbnb 停投实验与 GeoLift 增量测算，配合 BG/NBD 复购模型守住毛利。"
 module: "M6"
 moduleName: "复利留存"
 pubDate: 2026-11-16
@@ -159,7 +159,7 @@ Reforge 诊断体系强制团队每月死盯两张结构图谱：
 
 ---
 
-## 三、 别对高活性熟客挥刀发券：沃顿 BG/NBD 模型与 M3 毛利保卫战
+## 三、 别对活跃老客乱发折扣券：用沃顿 BG/NBD 复购模型守住毛利
 
 ### 1. 非契约制电商的“生死盲区”
 
@@ -193,7 +193,7 @@ BG/NBD 之所以能在全球零售巨头与数据团队落地生根，正因为�
 
 ---
 
-## 四、 进箱物理红线、6 大自适应流与 Chewy / Peloton 复利护城河
+## 四、 Klaviyo 6 大自动化邮件流、进箱红线与 Chewy/Peloton 复购拆解
 
 ### 1. 2024–2025 Gmail & Yahoo 发信铁律：进不了主收件箱，一切叙事归零
 
@@ -275,7 +275,7 @@ BG/NBD 之所以能在全球零售巨头与数据团队落地生根，正因为�
 
 ---
 
-## 八、 学术原典、开源工具与关联深读
+## 六、 学术原典、开源工具与关联深读
 
 - **因果推断与概率模型原典**：[Blake, Nosko & Tadelis (2015) *Econometrica* eBay 品牌词停投实验](https://doi.org/10.3982/ecta12423)、[Meta Open Source *GeoLift* 合成控制因果实验官方文档](https://facebookincubator.github.io/GeoLift/)、[Fader, Hardie & Lee (2005) *Marketing Science* BG/NBD 客户估值模型](https://doi.org/10.1287/mksc.1040.0098)、[哈佛商业评论：Reichheld 5% 留存利润杠杆原典](https://hbr.org/2003/12/the-one-number-you-need-to-grow)。
 - **站内关联专著**：[拆穿 ROAS 幻觉与 710 亿美元零售媒体真相](/essays/roas-illusion-retail-media-incrementality-amazon-walmart-bestbuy/)、[Costco、Duolingo 与 Apple 老客分级定价账](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)、[M4 Meta Andromeda 算法投流与白标授权](/essays/algorithmic-resonance-creative-targeting-whitelisting/)、[体验、库存与现金流后端真相](/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/)。

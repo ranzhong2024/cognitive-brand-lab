@@ -5,6 +5,17 @@
 
 ---
 
+## [2026-12-17] Batch 1 Chinese SEO Keyword Alignment (`seoTitle` / `seoDescription` / Surgical `H2` Refresh)
+
+- **Baseline Reference**: Built atop remote `main` commit `239ed3e93cdb10e9c970341a0a35c9234485866f` (P0 anti-302 Worker routing fix).
+- **Motivation**: Live Google Chinese SERP research revealed severe semantic hijacking (`CEPs` -> German compression socks, `DBA` -> US Doing Business As filing, `选择架构` -> IT microservices architecture) and near-zero coverage of real Chinese cross-border buyer search terms (`出海品牌定位`, `出海品牌顾问`, `独立站定价策略`, `独立站转化率优化`, `独立站复购率提升`, `Shopify 降低弃购率`, `Meta 红人白标广告`, `ROAS 虚高排查`).
+- **Changes**:
+  - Aligned `<title>` and `<meta name="description">` across 4 core ZH routes (`HomePage.astro` & `HomeVariantB.astro` unified `<head>` while locking both visual `<h1>` variants, `AboutPage.astro`, `EssaysIndexPage.astro` with dynamic `${essays.length}` replacing hardcoded `21`, and `src/pages/modules/index.astro`), all 6 ZH engineering modules (`src/data/modules.ts`), and 10 high-consulting-intent flagship ZH essays (`zero-to-one`, `amazon-dtc-big-box`, `strategic-value-pricing`, `information-asymmetry`, `behavioral-economics`, `algorithmic-resonance`, `compounding-retention`, `roas-illusion`, `demand-radar`, `brand-differentiation`).
+  - Applied surgical Chinese `H2` subheading search-intent refinements across the 10 flagship essays while fixing skipped/duplicated section numbering and normalizing `readingTime` in `strategic-value-pricing`.
+  - Kept all visible editorial `<h1>` headlines, core prose voice, and AEO JSON-LD structure intact (`seoTitle` <= 29u, `seoDescription` <= 79u; `0` errors / `0` warnings).
+
+---
+
 ## [2026-12-17] Disable Deep-Route Geo-IP Redirects & Add Root `Accept-Language: zh` Priority (`src/worker.ts`)
 
 - **Baseline Reference**: Built directly atop remote `main` commit `6c19205fbc55498d2f8fd3174f9cbce20a48be54` (2026-12-15).
