@@ -1,8 +1,8 @@
 ---
 title: "广告后台 ROAS 翻倍，为什么公司账上没多一分钱？拆穿数字营销最大的幻觉"
 description: "广告报表里的成交，有多少是投放带来的？看 eBay、Uber 的停投案例，再用 Amazon、Walmart 和 Best Buy 的财报拆开零售媒体与真实增量。"
-seoTitle: "ROAS 翻倍账上却没钱？拆穿数字广告归因幻觉与零售媒体"
-seoDescription: "用 eBay 和 Uber 的停投案例拆解广告支出回报率（ROAS），对照 Amazon、Walmart 与 Best Buy 的零售媒体财报。"
+seoTitle: "广告 ROAS 虚高怎么排查？拆穿归因幻觉与亚马逊零售媒体税"
+seoDescription: "广告后台 ROAS 翻倍，对公账户却没多钱？复盘 eBay（99.5% 自然回流）、Uber 与 Airbnb 停投实证，对照 Amazon、Walmart 零售媒体财报，用 14 天挤干归因水分。"
 module: "Growth"
 moduleName: "营销增长"
 pubDate: 2026-11-25T18:00:00Z
@@ -42,7 +42,7 @@ relatedSlugs:
 
 在这个专栏的前三篇里，我们顺着[营销增长的五个齿轮](/essays/five-gears-of-brand-growth/)，拆完了前两颗齿轮——怎么靠[定位、渠道与品牌延伸](/essays/positioning-channels-brand-extension-nike-on-lego/)抢占顾客心智，又怎么算清[老客账与阶梯定价](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)里的复购红利。进入后端交付与现金流之前，我们必须先停下来拆穿数字营销里最烧钱的一场幻觉——**广告后台报出来的 ROAS，到底有多少真实增量**。下面这三笔糊涂账如果不算清，你砸进去的广告费越多，往往只是在替平台打工。
 
-## 一、第一层幻觉：广告后台最爱把“本来就会买的单”算成自己功劳
+## 一、ROAS 虚高第一层幻觉：广告归因如何把自然复购算成自己功劳？
 
 报表上的成交是怎么记进来的？**顾客的浏览或点击落在设定的归因窗口里，平台就可能把订单计入广告报表。** 这笔订单也可能在没看到广告时照常发生，要靠对照才能估计新增了多少。
 
@@ -118,7 +118,7 @@ relatedSlugs:
 ![2026 年美国三大零售媒体广告账本与平台 ROAS 幻觉拆解](/images/essays/roas-illusion-retail-media-ledger-zh.svg)
 *图 1：2026 年美国三大零售巨头站内广告账本与平台 ROAS 幻觉拆解。数据来源：Amazon 2025 10-K 与 2026 Q3 10-Q、Walmart FY2027 Q3 财报、Best Buy FY2027 Q3 财报及 eMarketer 2026 统计。*
 
-## 五、下周一就能干的 4 件事：用 14 天挤干广告报表里的水分
+## 五、不靠高价归因工具：盯紧 MER 与 14 天停投对照，挤干广告报表水分
 
 看清了平台的算盘，不是让你明天把广告账户全关掉，而是把花钱的主动权从算法手里抢回来。从下周一开始，照着下面这 4 步给你的广告账本动一次真手术，14 天就能挤出藏在报表里的水分。
 
