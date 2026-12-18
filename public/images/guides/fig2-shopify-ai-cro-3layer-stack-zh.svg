@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" role="img" aria-label="2026 Shopify 原生 AI 与人工 CRO 护栏三层协同架构图">
+  <defs>
+    <linearGradient id="bgF2Zh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <pattern id="gridF2Zh" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="wmF2Zh" width="280" height="145" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <text x="12" y="60" fill="#F8FAFC" fill-opacity="0.032" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.5">BRANDOS LAB™ · 品牌科学实验室</text>
+      <text x="90" y="122" fill="#F8FAFC" fill-opacity="0.026" font-family="monospace" font-size="10.5" letter-spacing="1.5">RANBRANDOS.COM</text>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgF2Zh)"/>
+  <rect width="800" height="500" fill="url(#gridF2Zh)"/>
+  <rect width="800" height="500" fill="url(#wmF2Zh)"/>
+  <rect x="24" y="24" width="752" height="452" rx="12" fill="none" stroke="#232B3E" stroke-width="1.2"/>
+
+  <text x="44" y="54" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="1.5">SYSTEM ARCHITECTURE · SHOPIFY 2026 NATIVE AI × HUMAN CRO GUARDRAILS</text>
+  <text x="756" y="54" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10.5">FIG 02 / 3-LAYER AI-CRO STACK</text>
+  <text x="44" y="82" fill="#F8FAFC" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="800">2026 Shopify AI-CRO 三层协同架构：原生底座该用满，结构性盲区必须人兜底</text>
+
+  <rect x="44" y="102" width="712" height="92" rx="10" fill="#111622" stroke="#38BDF8" stroke-width="1.2"/>
+  <rect x="58" y="114" width="166" height="22" rx="4" fill="#0C4A6E"/>
+  <text x="141" y="129" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="10.5" font-weight="700">L1 · AI 代理获客与目录层</text>
+  <text x="238" y="129" fill="#F8FAFC" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" font-weight="700">让 ChatGPT / Google AI Mode / Perplexity 读得懂你的规格与库存</text>
+
+  <rect x="58" y="146" width="212" height="36" rx="6" fill="#09090B" stroke="#232B3E"/>
+  <text x="164" y="168" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12" font-weight="600">UCP 协议 + Agentic Storefronts</text>
+  <text x="282" y="168" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="14">→</text>
+  <rect x="294" y="146" width="212" height="36" rx="6" fill="#09090B" stroke="#232B3E"/>
+  <text x="400" y="168" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12" font-weight="600">Shopify Catalog (超 10 亿商品)</text>
+  <text x="518" y="168" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="14">→</text>
+  <rect x="530" y="146" width="212" height="36" rx="6" fill="#083344" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="636" y="168" text-anchor="middle" fill="#67E8F9" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700">转化 2x 于爬虫 · 75% 利基订单</text>
+
+  <path d="M 400 194 L 400 212" stroke="#00F2FE" stroke-width="1.6"/>
+  <polygon points="395,210 405,210 400,217" fill="#00F2FE"/>
+
+  <rect x="44" y="218" width="712" height="106" rx="10" fill="#111622" stroke="#00F2FE" stroke-width="1.2"/>
+  <rect x="58" y="230" width="198" height="22" rx="4" fill="#083344"/>
+  <text x="157" y="245" text-anchor="middle" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700">L2 · SHOPIFY 原生免费/内置引擎</text>
+  <text x="270" y="245" fill="#F8FAFC" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" font-weight="700">替代臃肿第三方插件，消除 60% 加载时间与页面闪烁</text>
+
+  <g transform="translate(58, 262)">
+    <rect width="164" height="48" rx="6" fill="#09090B" stroke="#232B3E"/>
+    <text x="82" y="20" text-anchor="middle" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">Sidekick &amp; Pulse</text>
+    <text x="82" y="38" text-anchor="middle" fill="#94A3B8" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">/checkout-drops 诊断</text>
+  </g>
+  <g transform="translate(231, 262)">
+    <rect width="164" height="48" rx="6" fill="#09090B" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <text x="82" y="20" text-anchor="middle" fill="#FCD34D" font-family="monospace" font-size="11" font-weight="700">SimGym (仅预演)</text>
+    <text x="82" y="38" text-anchor="middle" fill="#94A3B8" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">Liquid 扫盲 · 防误判</text>
+  </g>
+  <g transform="translate(404, 262)">
+    <rect width="164" height="48" rx="6" fill="#09090B" stroke="#232B3E"/>
+    <text x="82" y="20" text-anchor="middle" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">Search &amp; Horizon</text>
+    <text x="82" y="38" text-anchor="middle" fill="#94A3B8" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">Grow+ 语义搜索+轻主题</text>
+  </g>
+  <g transform="translate(577, 262)">
+    <rect width="165" height="48" rx="6" fill="#09090B" stroke="#232B3E"/>
+    <text x="82" y="20" text-anchor="middle" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">Rollouts &amp; Shop Pay</text>
+    <text x="82" y="38" text-anchor="middle" fill="#94A3B8" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">原生 A/B + 4 亿支付网</text>
+  </g>
+
+  <path d="M 400 324 L 400 342" stroke="#10B981" stroke-width="1.6"/>
+  <polygon points="395,340 405,340 400,347" fill="#10B981"/>
+
+  <rect x="44" y="348" width="712" height="94" rx="10" fill="#064E3B" fill-opacity="0.22" stroke="#10B981" stroke-width="1.3"/>
+  <rect x="58" y="360" width="198" height="22" rx="4" fill="#065F46"/>
+  <text x="157" y="375" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="10.5" font-weight="700">L3 · 人工 CRO 护栏与利润裁判</text>
+  <text x="270" y="375" fill="#F8FAFC" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" font-weight="700">Shopify 原生 AI 算不清的四件事，必须靠人工与外部工具兜底</text>
+
+  <g transform="translate(58, 391)">
+    <rect width="222" height="38" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="111" y="23" text-anchor="middle" fill="#ECFDF5" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600">CXL ResearchXL 真实用户定性</text>
+  </g>
+  <g transform="translate(289, 391)">
+    <rect width="222" height="38" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="111" y="23" text-anchor="middle" fill="#ECFDF5" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600">广告承诺一致 + 真实流量统计显著</text>
+  </g>
+  <g transform="translate(520, 391)">
+    <rect width="222" height="38" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="111" y="23" text-anchor="middle" fill="#ECFDF5" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600">退货/折扣/3PL 后的真净利 CM3</text>
+  </g>
+
+  <text x="44" y="462" fill="#64748B" font-family="monospace" font-size="10">VERIFIED: SHOPIFY WINTER/SPRING/FALL '26 EDITIONS · Q3 2026 EARNINGS · CHANGELOG</text>
+  <text x="756" y="462" text-anchor="end" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700">BRANDOS LAB™ // RANBRANDOS.COM</text>
+</svg>

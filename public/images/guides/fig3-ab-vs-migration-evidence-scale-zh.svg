@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" role="img" aria-label="A级受控A/B实验与B级迁移案例转化变动标尺对照图">
+  <defs>
+    <linearGradient id="bgF3Zh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <pattern id="gridF3Zh" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="wmF3Zh" width="280" height="145" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <text x="12" y="60" fill="#F8FAFC" fill-opacity="0.032" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.5">BRANDOS LAB™ · 品牌科学实验室</text>
+      <text x="90" y="122" fill="#F8FAFC" fill-opacity="0.026" font-family="monospace" font-size="10.5" letter-spacing="1.5">RANBRANDOS.COM</text>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgF3Zh)"/>
+  <rect width="800" height="500" fill="url(#gridF3Zh)"/>
+  <rect width="800" height="500" fill="url(#wmF3Zh)"/>
+  <rect x="24" y="24" width="752" height="452" rx="12" fill="none" stroke="#232B3E" stroke-width="1.2"/>
+
+  <text x="44" y="54" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="1.5">ATTRIBUTION HYGIENE · TIER A CONTROLLED A/B VS. TIER B MIGRATION LIFTS</text>
+  <text x="756" y="54" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10.5">FIG 03 / EVIDENCE SCALE</text>
+  <text x="44" y="82" fill="#F8FAFC" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="800">别把平台迁移红利当单按钮奇迹：真实 A/B 实验有涨有跌，且大概率不显著</text>
+
+  <rect x="44" y="96" width="12" height="12" rx="2" fill="#00F2FE"/>
+  <text x="62" y="106" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">A 级受控正向胜出</text>
+  <rect x="176" y="96" width="12" height="12" rx="2" fill="#FB7185"/>
+  <text x="194" y="106" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">A 级受控负向翻车</text>
+  <rect x="308" y="96" width="12" height="12" rx="2" fill="#64748B"/>
+  <text x="326" y="106" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">B 级多变量迁移/单功能前后对比（含混杂因素）</text>
+
+  <line x1="310" y1="124" x2="310" y2="394" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="248" y1="124" x2="248" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="403" y1="124" x2="403" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="496" y1="124" x2="496" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="589" y1="124" x2="589" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="682" y1="124" x2="682" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+
+  <text x="44" y="136" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700">TIER A · 单变量受控 A/B 实验（真因果）</text>
+
+  <text x="238" y="160" text-anchor="end" fill="#E2E8F0" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">北美补剂 H2 体感结果标题</text>
+  <rect x="310" y="148" width="359" height="16" rx="3" fill="#00F2FE"/>
+  <text x="676" y="160" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">+115.9% CVR</text>
+
+  <text x="238" y="186" text-anchor="end" fill="#E2E8F0" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">Rakuten 24 提速 CWV 实验</text>
+  <rect x="310" y="174" width="103" height="16" rx="3" fill="#00F2FE"/>
+  <text x="420" y="186" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">+33.1% CVR (RPV +53.4%)</text>
+
+  <text x="238" y="212" text-anchor="end" fill="#E2E8F0" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">Magic Spoon 订阅权益 UI</text>
+  <rect x="310" y="200" width="28" height="16" rx="3" fill="#00F2FE"/>
+  <text x="345" y="212" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">+9.0% 全站 CVR (订阅 +29%)</text>
+
+  <text x="238" y="238" text-anchor="end" fill="#FDA4AF" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">Rollouts 白底主图替换</text>
+  <rect x="296" y="226" width="14" height="16" rx="3" fill="#FB7185"/>
+  <text x="318" y="238" fill="#FDA4AF" font-family="monospace" font-size="11" font-weight="700">-4.0% 结账完成 (尽管 CTR +6%)</text>
+
+  <text x="238" y="264" text-anchor="end" fill="#FDA4AF" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">北美补剂 H4 俏皮玩梗标题</text>
+  <rect x="282" y="252" width="28" height="16" rx="3" fill="#FB7185"/>
+  <text x="318" y="264" fill="#FDA4AF" font-family="monospace" font-size="11" font-weight="700">-9.0% 全站 CVR (弃购升至 75%)</text>
+
+  <line x1="44" y1="280" x2="756" y2="280" stroke="#232B3E" stroke-dasharray="4,4"/>
+  <text x="44" y="298" fill="#94A3B8" font-family="monospace" font-size="10.5" font-weight="700">TIER B · 迁移 / 多模块同步 / 单功能前后对比（不可归因为单一按钮）</text>
+
+  <text x="238" y="320" text-anchor="end" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">Murad 迁移 + AI 肤质问答</text>
+  <rect x="310" y="308" width="174" height="15" rx="3" fill="#64748B"/>
+  <text x="492" y="320" fill="#CBD5E1" font-family="monospace" font-size="11">+56.0% 全站 CVR (含迁移红利)</text>
+
+  <text x="238" y="344" text-anchor="end" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">Mor Furniture 迁移 + Shop Pay</text>
+  <rect x="310" y="332" width="96" height="15" rx="3" fill="#64748B"/>
+  <text x="414" y="344" fill="#CBD5E1" font-family="monospace" font-size="11">+31.0% 全站 CVR (结账 +49%)</text>
+
+  <text x="238" y="368" text-anchor="end" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">Dermalogica 切回 Horizon 主题</text>
+  <rect x="310" y="356" width="28" height="15" rx="3" fill="#64748B"/>
+  <text x="346" y="368" fill="#CBD5E1" font-family="monospace" font-size="11">+9.0% CVR (提速 12%)</text>
+
+  <text x="238" y="392" text-anchor="end" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11.5">Stellar Eats 单页结账 / FragranceNet</text>
+  <rect x="310" y="380" width="12" height="15" rx="3" fill="#10B981"/>
+  <text x="330" y="392" fill="#6EE7B7" font-family="monospace" font-size="11" font-weight="700">+3.4%–3.5% CVR（最真实单杠杆锚点）</text>
+
+  <text x="248" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">-20%</text>
+  <text x="310" y="408" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10">0%</text>
+  <text x="403" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+30%</text>
+  <text x="496" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+60%</text>
+  <text x="589" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+90%</text>
+  <text x="682" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+120%</text>
+
+  <rect x="44" y="418" width="712" height="26" rx="5" fill="#111622" stroke="#232B3E"/>
+  <text x="60" y="435" fill="#CBD5E1" font-family="system-ui, 'PingFang SC', sans-serif" font-size="11">规律验证：Ron Kohavi 大样本实证 66%–90% 实验无正向显著；dtcpages 170 项 Shopify 社会证明测试中 19.4% 反降转化。</text>
+
+  <text x="44" y="464" fill="#64748B" font-family="monospace" font-size="10">SOURCES: SHOPIFY CASE STUDIES · WEB.DEV · SUCCESSION MEDIA · KARANGOYAL · KOHAVI</text>
+  <text x="756" y="464" text-anchor="end" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700">BRANDOS LAB™ // RANBRANDOS.COM</text>
+</svg>

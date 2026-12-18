@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" role="img" aria-label="2026 Baymard Checkout Abandonment Causes and Klaviyo Top 10 Percent Recovery RPR">
+  <defs>
+    <linearGradient id="bgF4En" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <pattern id="gridF4En" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="wmF4En" width="280" height="145" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <text x="12" y="60" fill="#F8FAFC" fill-opacity="0.032" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.5">BRANDOS LAB™ · RESEARCH</text>
+      <text x="90" y="122" fill="#F8FAFC" fill-opacity="0.026" font-family="monospace" font-size="10.5" letter-spacing="1.5">RANBRANDOS.COM</text>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgF4En)"/>
+  <rect width="800" height="500" fill="url(#gridF4En)"/>
+  <rect width="800" height="500" fill="url(#wmF4En)"/>
+  <rect x="24" y="24" width="752" height="452" rx="12" fill="none" stroke="#232B3E" stroke-width="1.2"/>
+
+  <text x="44" y="54" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="1.5">CHECKOUT LEAK × RECOVERY ECONOMICS · BAYMARD 2026 &amp; KLAVIYO 2026 (&gt;110K STORES)</text>
+  <text x="756" y="54" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10.5">FIG 04 / ABANDONMENT &amp; RPR</text>
+  <text x="44" y="82" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="800">Pre-Checkout Prevention × Post-Abandonment Recovery: High-AOV RPR Hits $24–$35</text>
+
+  <rect x="44" y="102" width="346" height="334" rx="10" fill="#111622" stroke="#232B3E"/>
+  <text x="62" y="128" fill="#FB7185" font-family="monospace" font-size="11" font-weight="700">A. TOP 5 CHECKOUT ABANDONMENT CAUSES</text>
+  <text x="62" y="146" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Baymard Oct 2026 · Excl. "just browsing" (Avg 70.22%)</text>
+
+  <text x="62" y="176" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. Extra costs too high (shipping / tax)</text>
+  <rect x="62" y="184" width="236" height="16" rx="4" fill="#FB7185"/>
+  <text x="306" y="196" fill="#FDA4AF" font-family="monospace" font-size="12" font-weight="800">40%</text>
+
+  <text x="62" y="222" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">2. Delivery was too slow / unclear</text>
+  <rect x="62" y="230" width="118" height="16" rx="4" fill="#F59E0B"/>
+  <text x="188" y="242" fill="#FCD34D" font-family="monospace" font-size="12" font-weight="700">20%</text>
+
+  <text x="62" y="268" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">3. Didn't trust site with card info</text>
+  <rect x="62" y="276" width="112" height="16" rx="4" fill="#F59E0B"/>
+  <text x="182" y="288" fill="#FCD34D" font-family="monospace" font-size="12" font-weight="700">19%</text>
+
+  <text x="62" y="314" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">4. Forced account creation</text>
+  <rect x="62" y="322" width="106" height="16" rx="4" fill="#38BDF8"/>
+  <text x="176" y="334" fill="#7DD3FC" font-family="monospace" font-size="12" font-weight="700">18%</text>
+
+  <text x="62" y="360" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">5. Long checkout / site errors</text>
+  <rect x="62" y="368" width="100" height="16" rx="4" fill="#38BDF8"/>
+  <text x="170" y="380" fill="#7DD3FC" font-family="monospace" font-size="12" font-weight="700">17%</text>
+
+  <rect x="62" y="398" width="310" height="26" rx="5" fill="#09090B" stroke="#FB7185" stroke-opacity="0.35"/>
+  <text x="72" y="415" fill="#FDA4AF" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">US avg 23.48 form elements → 12–14 unlocks +35.26% CVR</text>
+
+  <rect x="406" y="102" width="350" height="334" rx="10" fill="#111622" stroke="#232B3E"/>
+  <text x="424" y="128" fill="#10B981" font-family="monospace" font-size="11" font-weight="700">B. TOP 10% ABANDONED CART RPR (USD)</text>
+  <rect x="424" y="138" width="10" height="10" rx="2" fill="#00F2FE"/>
+  <text x="439" y="147" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10.5">Email Flow Top 10%</text>
+  <rect x="554" y="138" width="10" height="10" rx="2" fill="#10B981"/>
+  <text x="569" y="147" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10.5">SMS Flow Top 10%</text>
+
+  <text x="424" y="175" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Hardware &amp; Home Improvement</text>
+  <rect x="424" y="182" width="225" height="11" rx="3" fill="#00F2FE"/>
+  <text x="656" y="191" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">$35.24</text>
+  <rect x="424" y="196" width="181" height="11" rx="3" fill="#10B981"/>
+  <text x="612" y="205" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">$28.27</text>
+
+  <text x="424" y="229" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Home &amp; Garden</text>
+  <rect x="424" y="236" width="184" height="11" rx="3" fill="#00F2FE"/>
+  <text x="615" y="245" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">$28.76</text>
+  <rect x="424" y="250" width="106" height="11" rx="3" fill="#10B981"/>
+  <text x="537" y="259" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">$16.57</text>
+
+  <text x="424" y="283" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Automotive</text>
+  <rect x="424" y="290" width="176" height="11" rx="3" fill="#00F2FE"/>
+  <text x="607" y="299" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">$27.48</text>
+  <rect x="424" y="304" width="120" height="11" rx="3" fill="#10B981"/>
+  <text x="551" y="313" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">$18.77</text>
+
+  <text x="424" y="337" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Consumer Electronics</text>
+  <rect x="424" y="344" width="158" height="11" rx="3" fill="#00F2FE"/>
+  <text x="589" y="353" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">$24.72</text>
+  <rect x="424" y="358" width="113" height="11" rx="3" fill="#10B981"/>
+  <text x="544" y="367" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">$17.72</text>
+
+  <text x="424" y="391" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">All Verticals Top 10% (Avg Email $6.77)</text>
+  <rect x="424" y="398" width="88" height="11" rx="3" fill="#64748B"/>
+  <text x="519" y="407" fill="#CBD5E1" font-family="monospace" font-size="11">$13.70</text>
+  <rect x="424" y="412" width="56" height="11" rx="3" fill="#475569"/>
+  <text x="487" y="421" fill="#94A3B8" font-family="monospace" font-size="11">$8.69</text>
+
+  <text x="44" y="462" fill="#64748B" font-family="monospace" font-size="10">SOURCES: BAYMARD INSTITUTE (OCT 2026) · KLAVIYO 2026 ABANDONED CART BENCHMARKS</text>
+  <text x="756" y="462" text-anchor="end" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700">BRANDOS LAB™ // RANBRANDOS.COM</text>
+</svg>

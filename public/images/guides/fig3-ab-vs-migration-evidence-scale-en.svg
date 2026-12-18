@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" role="img" aria-label="Tier A Controlled A/B Tests vs Tier B Migration Conversion Lifts Scale">
+  <defs>
+    <linearGradient id="bgF3En" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <pattern id="gridF3En" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="wmF3En" width="280" height="145" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <text x="12" y="60" fill="#F8FAFC" fill-opacity="0.032" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.5">BRANDOS LAB™ · RESEARCH</text>
+      <text x="90" y="122" fill="#F8FAFC" fill-opacity="0.026" font-family="monospace" font-size="10.5" letter-spacing="1.5">RANBRANDOS.COM</text>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgF3En)"/>
+  <rect width="800" height="500" fill="url(#gridF3En)"/>
+  <rect width="800" height="500" fill="url(#wmF3En)"/>
+  <rect x="24" y="24" width="752" height="452" rx="12" fill="none" stroke="#232B3E" stroke-width="1.2"/>
+
+  <text x="44" y="54" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="1.5">ATTRIBUTION HYGIENE · TIER A CONTROLLED A/B VS. TIER B MIGRATION LIFTS</text>
+  <text x="756" y="54" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10.5">FIG 03 / EVIDENCE SCALE</text>
+  <text x="44" y="82" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="800">Never Confuse Migration Gains with Single-Button Miracles: Real A/B Tests Swing Both Ways</text>
+
+  <rect x="44" y="96" width="12" height="12" rx="2" fill="#00F2FE"/>
+  <text x="62" y="106" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Tier A Causal Win</text>
+  <rect x="176" y="96" width="12" height="12" rx="2" fill="#FB7185"/>
+  <text x="194" y="106" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Tier A Causal Loss</text>
+  <rect x="312" y="96" width="12" height="12" rx="2" fill="#64748B"/>
+  <text x="330" y="106" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Tier B Pre/Post Replatforming or Feature Rollout (Confounded)</text>
+
+  <line x1="310" y1="124" x2="310" y2="394" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="248" y1="124" x2="248" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="403" y1="124" x2="403" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="496" y1="124" x2="496" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="589" y1="124" x2="589" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+  <line x1="682" y1="124" x2="682" y2="394" stroke="#1E293B" stroke-dasharray="3,3"/>
+
+  <text x="44" y="136" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700">TIER A · CONTROLLED SINGLE-VARIABLE A/B TESTS</text>
+
+  <text x="238" y="160" text-anchor="end" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">US Supp Brand H2 Felt-Outcome</text>
+  <rect x="310" y="148" width="359" height="16" rx="3" fill="#00F2FE"/>
+  <text x="676" y="160" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">+115.9% CVR</text>
+
+  <text x="238" y="186" text-anchor="end" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">Rakuten 24 CWV Speed Test</text>
+  <rect x="310" y="174" width="103" height="16" rx="3" fill="#00F2FE"/>
+  <text x="420" y="186" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">+33.1% CVR (RPV +53.4%)</text>
+
+  <text x="238" y="212" text-anchor="end" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">Magic Spoon Sub Benefits UI</text>
+  <rect x="310" y="200" width="28" height="16" rx="3" fill="#00F2FE"/>
+  <text x="345" y="212" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">+9.0% Store CVR (Subs +29%)</text>
+
+  <text x="238" y="238" text-anchor="end" fill="#FDA4AF" font-family="system-ui, sans-serif" font-size="11.5">Rollouts White-BG Hero Swap</text>
+  <rect x="296" y="226" width="14" height="16" rx="3" fill="#FB7185"/>
+  <text x="318" y="238" fill="#FDA4AF" font-family="monospace" font-size="11" font-weight="700">-4.0% Checkout (despite +6% CTR)</text>
+
+  <text x="238" y="264" text-anchor="end" fill="#FDA4AF" font-family="system-ui, sans-serif" font-size="11.5">US Supp Brand H4 Clever Pun</text>
+  <rect x="282" y="252" width="28" height="16" rx="3" fill="#FB7185"/>
+  <text x="318" y="264" fill="#FDA4AF" font-family="monospace" font-size="11" font-weight="700">-9.0% CVR (Abandonment → 75%)</text>
+
+  <line x1="44" y1="280" x2="756" y2="280" stroke="#232B3E" stroke-dasharray="4,4"/>
+  <text x="44" y="298" fill="#94A3B8" font-family="monospace" font-size="10.5" font-weight="700">TIER B · REPLATFORMING / MULTI-CHANGE / SINGLE-LEVER ROLLOUTS</text>
+
+  <text x="238" y="320" text-anchor="end" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">Murad Migration + AI Quiz</text>
+  <rect x="310" y="308" width="174" height="15" rx="3" fill="#64748B"/>
+  <text x="492" y="320" fill="#CBD5E1" font-family="monospace" font-size="11">+56.0% Store CVR (compound)</text>
+
+  <text x="238" y="344" text-anchor="end" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">Mor Furniture + Shop Pay</text>
+  <rect x="310" y="332" width="96" height="15" rx="3" fill="#64748B"/>
+  <text x="414" y="344" fill="#CBD5E1" font-family="monospace" font-size="11">+31.0% CVR (+49% checkout)</text>
+
+  <text x="238" y="368" text-anchor="end" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">Dermalogica → Horizon Theme</text>
+  <rect x="310" y="356" width="28" height="15" rx="3" fill="#64748B"/>
+  <text x="346" y="368" fill="#CBD5E1" font-family="monospace" font-size="11">+9.0% CVR (12% faster load)</text>
+
+  <text x="238" y="392" text-anchor="end" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">Stellar Eats / FragranceNet</text>
+  <rect x="310" y="380" width="12" height="15" rx="3" fill="#10B981"/>
+  <text x="330" y="392" fill="#6EE7B7" font-family="monospace" font-size="11" font-weight="700">+3.4%–3.5% CVR (clean single-lever anchor)</text>
+
+  <text x="248" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">-20%</text>
+  <text x="310" y="408" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10">0%</text>
+  <text x="403" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+30%</text>
+  <text x="496" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+60%</text>
+  <text x="589" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+90%</text>
+  <text x="682" y="408" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">+120%</text>
+
+  <rect x="44" y="418" width="712" height="26" rx="5" fill="#111622" stroke="#232B3E"/>
+  <text x="60" y="435" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Empirical Base Rate: 66%–90% of A/B tests fail to lift metrics (Kohavi); 19.4% of 170 Shopify social-proof tests cut CVR (dtcpages).</text>
+
+  <text x="44" y="464" fill="#64748B" font-family="monospace" font-size="10">SOURCES: SHOPIFY CASE STUDIES · WEB.DEV · SUCCESSION MEDIA · KARANGOYAL · KOHAVI</text>
+  <text x="756" y="464" text-anchor="end" fill="#00F2FE" font-family="monospace" font-size="10.5" font-weight="700">BRANDOS LAB™ // RANBRANDOS.COM</text>
+</svg>
