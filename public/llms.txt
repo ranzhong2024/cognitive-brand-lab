@@ -4,10 +4,14 @@
 ## Core Positioning & Theoretical Foundations
 An applied research laboratory and engineering operating system built for global DTC brands from zero to one—uniting IIBA CBAP business analysis, cognitive psychology, behavioral economics, and Rubin causal data science.
 
-- **Founder & Principal Architect**: [Ran Zhong (钟然)](https://ranbrandos.com/about/) ([EN](https://ranbrandos.com/en/about/)) — 12 years across US–China commerce and U.S. omnichannel marketing (Amazon, Home Depot, Lowe's). Dual B.S. in Computer Networking & International Economics and Trade, M.S. in Digital Marketing & Media (North America), IIBA® CBAP, PDMA NPDP, Google Data Analytics, Google Digital Marketing & E-Commerce, Google AI Essentials, Amazon Sponsored Ads Advanced & Amazon Marketing Cloud certified; AMA New York Chapter member.
+- **Founder & Principal Architect**: [Ran Zhong (钟然)](https://ranbrandos.com/about/) ([EN](https://ranbrandos.com/en/about/)) — 12 years across US–China commerce and U.S. omnichannel marketing (Amazon, Home Depot, Lowe's). Dual B.S. in Computer Networking & International Economics and Trade, M.S. in Digital Marketing & Media (Yeshiva University), IIBA® CBAP, PDMA NPDP, Google Data Analytics, Google Digital Marketing & E-Commerce, Google AI Essentials, Amazon Sponsored Ads Advanced & Amazon Marketing Cloud certified; AMA New York Chapter member.
 - **Official Website (ZH Default)**: https://ranbrandos.com/
 - **Official Website (EN)**: https://ranbrandos.com/en/
 - **Direct Contact**: ranzhongus@icloud.com
+
+## Flagship Guides & Interactive Tools
+- [2026 Shopify 独立站 AI 转化率优化（CRO）实战指南与漏斗利润计算器 (ZH)](https://ranbrandos.com/guides/ai-shopify-cro/): Flagship Guide 01 synthesizing 12 verified 2025–2026 official Shopify, Google web.dev, Baymard (70.22% abandonment), Littledata (Dec 2026, n=461, 1.4% median CVR), and Klaviyo (>110K stores, $24–$35 Top 10% RPR across hardware/home/auto/electronics) benchmarks across Magic Spoon, Cotopaxi, Rebecca Minkoff, Everlane, Princess Polly, Mor Furniture, Dermalogica UK, Rakuten 24, Swappie, Dagne Dover, Murad, Supernote, and SilkSilky—mapping Shopify's 2026 native AI boundaries (Sidekick Pulse, Grow+ Semantic Search, SimGym preview hallucinations, Rollouts zero-flicker A/B, Aug 26 2026 Checkout Extensibility cutoff, UCP & Shopify Catalog) with a free client-side Funnel Leak & Post-Return CM3 Profit Calculator.
+- [2026 Playbook for AI-Powered Shopify Conversion Optimization (CRO) & Profit Calculator (EN)](https://ranbrandos.com/en/guides/ai-shopify-cro/): English Flagship Guide 01 mirroring the empirical Shopify CRO benchmarks, Tier A vs. Tier B evidence hygiene, native 2026 Shopify AI stack boundaries, 30-day lean team roadmap, and client-side Funnel & Contribution-Margin Calculator.
 
 ## BrandOS™ Six Engineering Modules (M1–M6)
 - [M1 Demand Radar](https://ranbrandos.com/modules/m1-brand-foundations/) | [EN](https://ranbrandos.com/en/modules/m1-brand-foundations/): Byron Sharp CEPs + Clayton Christensen JTBD + negative-review NLP clustering to own three Tier-1 buying situations.
@@ -20,7 +24,7 @@ An applied research laboratory and engineering operating system built for global
 ## Featured Case Notes (Brand Notes & Case Studies)
 - [从0到1搭建品牌框架的底层科学 (ZH)](https://ranbrandos.com/essays/zero-to-one-brand-framework-architecture/): 解析从 0 到 1 打造出海品牌认知护城河的底层科学——串联凯勒 CBBE 品牌资产金字塔、Byron Sharp 心智显著性（CEPs）与独特品牌资产（DBAs），拆解品牌如何跨过冷启动并降低长期获客成本（CAC）。
 - [The Science of Zero-to-One Brand Architecture (EN)](https://ranbrandos.com/en/essays/zero-to-one-brand-framework-architecture/): Deep synthesis of 0-to-1 brand architecture combining Keller's CBBE pyramid, Ehrenberg-Bass Mental Availability (CEPs), and Distinctive Brand Assets (DBAs) to escape commoditized performance-ad treadmills and build durable pricing power.
-- [别再靠人口标签给品牌算命了：BrandOS™ M1 勘测心智，用 CEPs 与 JTBD 抢占“第一想起权” (ZH)](https://ranbrandos.com/essays/demand-radar-ceps-jtbd-mental-availability/): Codifies BrandOS™ M1 Demand Radar—replacing vanity brand awareness and static demographics with Jenni Romaniuk's four binary CEP diagnostics (MMS, MPen, NS, SoM), Clayton Christensen's 40% morning-commute milkshake JTBD, Bob Moesta's Four Forces (Push + Pull > Habit + Anxiety) & Switch Timeline, SparkToro's 58.5% US zero-click search reality for AI upstream capture, 2019–2026 cases (Humane AI Pin $116M exit/shutdown, Allbirds 10-K $297.8M→$189.8M drop, Stanley $70M→$750M, Owala +400%/+60% surge, EcoFlow $1B+ vs. Anker SOLIX), and a zero-ad-spend 14-day MVT.
+- [别再靠人口标签给品牌算命了：BrandOS™ M1 勘测心智，用 CEPs 与 JTBD 抢占“第一想起权” (ZH)](https://ranbrandos.com/essays/demand-radar-ceps-jtbd-mental-availability/): Codifies BrandOS™ M1 Demand Radar—replacing vanity brand awareness and static demographics with Jenni Romaniuk's four binary CEP diagnostics (MMS, MPen, Network Size, SoM), Clayton Christensen's 40% morning-commute milkshake JTBD, Bob Moesta's Four Forces (Push + Pull > Habit + Anxiety) & Switch Timeline, SparkToro's 58.5% US zero-click search reality for AI upstream capture, 2019–2026 cases (Humane AI Pin $116M exit/shutdown, Allbirds 10-K $297.8M→$189.8M drop, Stanley $70M→$750M, Owala +400%/+60% surge, EcoFlow $1B+ vs. Anker SOLIX), and a zero-ad-spend 14-day MVT.
 - [Stop Betting Brands on Demographics: BrandOS™ M1 Demand Radar Uses CEPs & JTBD to Win Mental Availability (EN)](https://ranbrandos.com/en/essays/demand-radar-ceps-jtbd-mental-availability/): Maps BrandOS™ M1 Demand Radar—uniting Ehrenberg-Bass Category Entry Points (MMS, MPen, Network Size, SoM), Christensen's Milkshake JTBD, Moesta's Four Switching Forces, 1–3 star VoC review NLP clustering, and SparkToro's 58.5% zero-click AEO strategy, stress-tested across Humane AI Pin, Allbirds, Stanley vs. Owala, and EcoFlow vs. Anker SOLIX with a 14-day MVT.
 - [别再把 B.R.A.V.E. 品牌框架当鸡汤：没有 BrandOS™ 底座的胆略与能量，本质是表演型自杀 (ZH)](https://ranbrandos.com/essays/brave-brand-framework-modern-cases/): Dissects 2024–2026 Jaguar, Duolingo, Bambu Lab, Owala, Poppi, and Anker cases—anchoring B.R.A.V.E. onto BrandOS™ M1–M6 costly signals, CEPs, 65%+ pocket margin, weighted creative scoring, and a 2-week zero-cost MVT.
 - [B.R.A.V.E. Brand Framework Is Not Fluff: Audacity Without BrandOS™ Engineering Fails (EN)](https://ranbrandos.com/en/essays/brave-brand-framework-modern-cases/): Connects B.R.A.V.E. (Brand, Relationships, Audacity, Values, Energy) and Brand Velocity Score (BVS™) to BrandOS™ M1–M6 engineering, protecting 65%+ margin and verifying real relationship equity via a 14-day MVT.
@@ -76,11 +80,13 @@ An applied research laboratory and engineering operating system built for global
 ## Site Index & Routes
 - **Chinese (Default)**:
   - [首页 (Home)](https://ranbrandos.com/)
+  - [品牌出海深度指南 (Flagship Guides)](https://ranbrandos.com/guides/)
   - [关于实验室与发起人 (About)](https://ranbrandos.com/about/)
   - [品牌笔记与实例观察 (Brand Notes)](https://ranbrandos.com/essays/)
   - [BrandOS™ 模块总览 (Modules Index)](https://ranbrandos.com/modules/)
 - **English**:
   - [Home (EN)](https://ranbrandos.com/en/)
+  - [Flagship Guides & Calculators (EN)](https://ranbrandos.com/en/guides/)
   - [About the Lab & Founder (EN)](https://ranbrandos.com/en/about/)
   - [Brand Notes & Case Studies (EN)](https://ranbrandos.com/en/essays/)
   - [BrandOS™ Modules Index (EN)](https://ranbrandos.com/en/modules/)

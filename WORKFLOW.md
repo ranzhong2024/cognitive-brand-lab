@@ -61,7 +61,7 @@ This verifies across **100% of built HTML pages**, `public/llms.txt`, and `dist/
 - `Errors: 0` and `Warnings: 0` target
 - Zero broken internal `href`s in `dist/`
 - Zero ZH/EN cross-route leaks
-- Zero leaked `**`, `$$`, `mermaid`, `<br>` inside tables, `<a>` inside `<h3>`, `M01`–`M06`, `PMP`, or `Yeshiva`
+- Zero leaked `**`, `$$`, `mermaid`, `<br>` inside tables, `<a>` inside `<h3>`, `M01`–`M06`, or private employer names
 - `Organization`, `Person`, `DefinedTermSet`, `ScholarlyArticle`/`TechArticle`, and `FAQPage` JSON-LD integrity.
 
 *(Note for **Codex Cloud / isolated clones** where parent-directory Antigravity scripts are unavailable: still run `npx tsc --noEmit` + `npm run build` and inspect compiled `dist/` HTML for broken internal links or leaked forbidden strings; before merging to production `main`, run the full `audit_site_aeo.mjs` + visual QA pass locally via Antigravity.)*
@@ -98,7 +98,6 @@ Choose the appropriate GitHub sync path based on environment & changed file type
 ### 3.2 Local Environment Setup (When `.git` / `git` CLI Is Missing)
 
 At the time of this documentation baseline, the local workstation copy had no `.git` directory and `git` was not in `PATH`. To bind this local directory to `ranzhong2024/cognitive-brand-lab`:
-
 ```powershell
 # Install Git for Windows if not present:
 # winget install --id Git.Git -e --source winget

@@ -70,10 +70,17 @@ const organizationNode = {
     "url": `${siteUrl}${getLocalizedPath('/about', lang)}`,
     "sameAs": [
       "https://www.linkedin.com/in/zhongran/",
+      "https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ",
       "https://www.credly.com/badges/ed02588e-fae3-4fec-93f5-177251e7725e/linked_in_profile",
       "https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
     ],
     "knowsLanguage": ["zh-CN", "en"],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Yeshiva University",
+      "url": "https://www.yu.edu/",
+      "sameAs": "https://www.wikidata.org/wiki/Q771005"
+    },
     "worksFor": { "@id": orgId },
     "memberOf": {
       "@type": "Organization",
@@ -98,7 +105,7 @@ const organizationNode = {
         "name": "CBAP (Certified Business Analysis Professional)",
         "credentialCategory": "certification",
         "recognizedBy": { "@type": "Organization", "name": "IIBA (International Institute of Business Analysis)" },
-        "url": `${siteUrl}/images/cbap_certificate.jpg`
+        "url": "https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ"
       },
       {
         "@type": "EducationalOccupationalCredential",

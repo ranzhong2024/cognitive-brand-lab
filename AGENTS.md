@@ -79,8 +79,8 @@ Migrated from Ran's historical governance rules into cross-AI invariants:
    - Always write `M1`–`M6` (NEVER zero-padded `M01`–`M06`).
 2. **Founder Identity, Approved Anonymization & Strict Privacy Boundary**:
    - Public naming: `Ran` / `Ran Zhong` (EN) and `Ran (然)` / `钟然 (Ran)` / `钟然 (Ran Zhong)` (ZH), matching the context of each template (`AboutPage.astro`, `EssayDetailPage.astro`, `AeoKnowledgeGraph.astro`).
-   - Approved anonymized education & career phrasing (use instead of real institution/employer names): `北美数字营销与媒体硕士`, `计算机网络与国际经济贸易双学士`, `纽约本土服务企业`, `美国华盛顿州本土家居建材企业` (do NOT add unverified city names).
-   - **Zero-Tolerance Forbidden Strings**: NEVER mention `PMP`, `Yeshiva`, personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal compensation, immigration/visa details, or family/medical details anywhere in code, essays, metadata, alt text, or JSON-LD.
+   - Approved education & career phrasing: `Yeshiva University` (allowed for verifiable `alumniOf` / AEO entity authority where helpful) or `北美数字营销与媒体硕士`, `计算机网络与国际经济贸易双学士`; keep employers anonymized as `纽约本土服务企业` and `美国华盛顿州本土家居建材企业` (do NOT add unverified city names).
+   - **Zero-Tolerance Forbidden Strings**: NEVER mention personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal compensation, immigration/visa details, or family/medical details anywhere in code, essays, metadata, alt text, or JSON-LD. (`Yeshiva University` and `PMP` are no longer blocked; use `Yeshiva University` where it strengthens E-E-A-T/AEO entity disambiguation, and avoid gratuitously emphasizing `PMP` since it is not core to brand/marketing positioning.)
    - **Credential Verification Hygiene**: Only cite verified public profile/credential URLs present in `AboutPage.astro` and `AeoKnowledgeGraph.astro` (`linkedin.com/in/zhongran/`, `https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ` for CBAP®, and the two official Credly links). Keep non-linked credentials (`NPDP`, `Google AI Essentials`, `Amazon Sponsored Ads Advanced`, `Amazon Marketing Cloud`, `AMA NY`) as clean static badges with zero dead links or clunky `"点击查看证书"` micro-copy.
 3. **Frontend-Backend AEO Separation**:
    - Keep reader-facing prose clean, high-signal, and editorial (`Stripe Press` register). NEVER dump keyword-stuffed SEO blocks or visible FAQ accordions inside essay bodies.
@@ -105,7 +105,7 @@ Before reporting any task complete:
    Both MUST exit `0` with zero Zod schema or Astro build errors.
 2. **AEO / Hygiene Audit**:
    - If the workspace has `audit_site_aeo.mjs` (or `verify_blog_post.mjs` for new essays), run it against `dist/` and verify `Errors: 0` (see [`WORKFLOW.md`](./WORKFLOW.md)).
-   - Manually verify in built `dist/` HTML that there are zero leaked `**`, `$$`, `mermaid`, `M01`–`M06`, `PMP`, or `Yeshiva` tokens and zero broken internal links.
+   - Manually verify in built `dist/` HTML that there are zero leaked `**`, `$$`, `mermaid`, `M01`–`M06`, or private employer tokens and zero broken internal links.
 3. **Visual & Responsive Regression Check**:
    - Inspect changed routes in headless/live browser at desktop (`1440×900`) and mobile (`390×844`): verify `scrollWidth <= innerWidth` (no horizontal overflow), all images/SVGs load (`complete && naturalWidth > 0`) without clipped text, and typography/cards match `reference-screenshots/`.
 4. **Production Push Hold**:

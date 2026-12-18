@@ -16,7 +16,7 @@ Every published article MUST have matching Chinese and English Markdown files sh
 | **LLM Discovery Index** | `public/llms.txt` | Two dense summary lines (ZH + EN) added under `## Featured Case Notes` |
 
 - **Slug Naming**: Lowercase English kebab-case (`a-z0-9-`), e.g. `amazon-dtc-big-box-transaction-cost-economics`.
-- **Transcreation, Not Literal Translation**: English essays (`src/data/essays/en/<slug>.md`) must read like native `Stripe Press` executive prose while preserving 100% of verified data, tables, 14-day MVTs, and internal/external references—remapping all internal links to `/en/essays/...` and `/en/modules/...`.
+- **Transcreation, Not Literal Translation**: English essays (`src/data/essays/en/<slug>.md`) must read like crisp, natural American commercial prose while preserving 100% of the author's judgments, metric scopes/denominators, caveats, illustrative unit-economics ledgers, tables, and internal/external references—remapping all internal links to `/en/essays/...` and `/en/modules/...`.
 
 ---
 
@@ -76,8 +76,8 @@ citations: # Optional per-essay primary sources merged with MODULE_AEO_MAP (max 
 BrandOS Lab™ publishes across three distinct editorial tracks—never mix their register rules:
 
 ### Track A: `BrandOS` & `M1`–`M6` Monographs
-- **Voice (`ranwrite` + `ranweb` + `ranbrand`)**: First-person battle-tested operator (`"我原来以为……后来我才发现……"`), concrete hook in the opening 3 sentences, explicit causal-chain reasoning, vivid commercial metaphors replacing jargon (e.g., *"cheap talk carries zero tax"*, *"leaky price waterfall"*), empirical benchmarks (`EcoFlow`, `YETI`, `Patagonia`, `Anker`, `Chewy`, `Warby Parker`), a **14-day Minimal Viable Test (MVT)**, and **`周一早会布置清单` / Monday Morning Checklist**.
-- **Target Depth**: ~2,800–4,200+ Chinese characters (structured into `##` sections).
+- **Voice (`ranwrite` v4.0)**: Grounded practitioner-researcher analysis led by Ran's inquiry order (what triggered the buyer's last purchase, what remains in pocket margin after every fee/return, what share of attributed sales is truly incremental, and what the denominator/period of each number actually measures). Keep vivid business analogies that clarify a mechanism (*"cheap talk carries zero tax"*, *"leaky price waterfall"*, *"handing a 20%-off coupon to a regular at the door"*), distinguish empirical benchmarks (`EcoFlow`, `YETI`, `Patagonia`, `Anker`, `Chewy`, `Warby Parker`) from illustrative unit-economics examples (`算例`), state at least one explicit boundary condition, and let openings and endings fit the material naturally (do NOT force repetitive `"我原来以为……后来我才发现……"` openings or mechanical 4-director Monday 9:30 checklists). Every monograph must stand on its own as rigorous commercial analysis even if the `BrandOS™` label were removed.
+- **Target Depth**: ~2,800–4,200+ Chinese characters (structured into sequentially numbered `##` sections).
 
 ### Track B: `Dispatch` (`品牌出海 AI 观察` / `Brand × AI Dispatch`)
 - **Rule & Case-Selection Lens**: Weekly intelligence synthesis focused on **replicable mid-market, profitable DTC, and unlisted Chinese/global cross-border brands** (avoiding generic mega-cap conglomerates as primary hero case studies), paired with agentic commerce (`ChatGPT Wallet`, `WebMCP`, `Meta Muse`, `Google UCP`) and platform updates (`Amazon`, `Meta Ads`, `Google Ads`, `GA4`, `TikTok Shop`) + Monday operator actions.
@@ -90,7 +90,7 @@ BrandOS Lab™ publishes across three distinct editorial tracks—never mix thei
 
 ### Universal Prose Blacklist (All Tracks)
 - **Forbidden Clichés**: `众所周知`, `随着时代的发展`, `综上所述`, `从多个维度来看`, `赋能闭环`, `抓手矩阵`, `在当今竞争激烈的市场`, `遥遥领先`, `情怀无价`, or stiff AI translationese (*"deeply empower"*, *"form a closed loop"*).
-- **Zero-Tolerance Privacy & Forbidden Tokens**: `PMP`, `Yeshiva`, `M01`–`M06`, personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal salary/visa/family/medical details.
+- **Zero-Tolerance Privacy & Forbidden Tokens**: `M01`–`M06`, personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal salary/visa/family/medical details. (`Yeshiva University` is allowed for AEO `alumniOf` entity verification; `PMP` is allowed though not proactively added unless directly relevant.)
 - **Fact Integrity**: Cite only verified primary filings (`SEC 10-K/10-Q`), peer-reviewed DOIs, official engineering/regulator disclosures, or verified industry reports. Distinguish hypothetical unit-economics examples explicitly from reported financials.
 
 ---
@@ -120,7 +120,7 @@ Because Astro renders essays via Remark/CommonMark into `.prose-custom` without 
 
 ### 5.1 Frontend-Backend Separation Mandate
 
-- **Frontend (Visible Page)**: Pure editorial writing (`Stripe Press` discipline). No keyword-stuffed SEO boxes, no "What is X?" boilerplate filler, no visible FAQ blocks inside essay Markdown.
+- **Frontend (Visible Page)**: Pure editorial writing (`Stripe Press` discipline). No keyword-stuffed SEO boxes, no "What is X?" boilerplate filler, no visible FAQ blocks inside essay bodies.
 - **Backend (`<head>` JSON-LD + `public/llms.txt`)**: `EssayDetailPage.astro` + `AeoKnowledgeGraph.astro` automatically inject `TechArticle` / `ScholarlyArticle` / `BlogPosting`, `FAQPage`, `BreadcrumbList`, `DefinedTerm` (`about`), `speakable`, and up to 6 `citation` nodes.
 
 ### 5.2 SERP Metadata Budgets (`audit_site_aeo.mjs`)
