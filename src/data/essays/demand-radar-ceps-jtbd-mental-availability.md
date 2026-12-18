@@ -1,8 +1,8 @@
 ---
 title: "别再靠人口标签给品牌算命了：BrandOS™ M1 勘测心智，用 CEPs 与 JTBD 抢占“第一想起权”"
 description: "一份用户画像能告诉你买家是谁，却很难告诉你她什么时候会买。本文用 CEP（品类进入点）和 JTBD（待办任务）拆解 Stanley、Owala、EcoFlow 等案例，附 14 天最小可行测试。"
-seoTitle: "CEPs 与 JTBD 实战：抢占 58.5% 零点击时代的第一想起权"
-seoDescription: "靠人口年龄标签猜需求早已失效。拆解 Romaniuk CEP 四维审计、奶昔 JTBD 与四力模型，复盘 Stanley、Owala 暴涨 400% 与 EcoFlow 破 10 亿美金路径，附 14 天 MVT。"
+seoTitle: "北美消费者需求怎么挖？从 Stanley 到 EcoFlow 的场景破局"
+seoDescription: "靠年龄性别画像做北美定位早已失效。结合 58.5% 零点击搜索趋势与差评痛点挖掘，复盘 Stanley、Owala 暴涨 400% 与 EcoFlow 破 10 亿美元路径，附 14 天测试。"
 module: "M1"
 moduleName: "勘测心智"
 pubDate: 2026-09-07
@@ -88,7 +88,7 @@ relatedSlugs:
 | :--- | :--- | :--- | :--- |
 | **MMS 心智市场份额** | `品牌 A 的 CEP 联想总数 / 全品类竞品 CEP 联想总数` | 揭示心智份额与销量份额的剪刀差：心智高、销量低，说明卡在物理可得性 | 排查断货、亚马逊/零售铺货与 [M5 结账转化摩擦](/modules/m5-conversion-engineering/)，别冤枉广告部 |
 | **MPen 心智渗透率** | `至少将 1 个 CEP 连到你品牌的品类买家占比` | 衡量广谱破圈盘子的主引擎：渗透低，说明死守铁粉导致非买家触达瘫痪 | 扩展广谱轻度买家触发点，借高唤醒场景切入 [M4 Broad 流量池](/modules/m4-algorithmic-resonance/) |
-| **NS 心智网络宽度** | `知道你品牌的买家人均联想到的独立 CEP 数量` | 预警“单一场景锁死症”：季节一过或潮流一退，销量立刻断崖腰斩 | 横向挖掘 3 个互补 Tier-1 CEPs，用使用教程和红人场景撑大记忆网 |
+| **NS 心智网络宽度** | `知道你品牌的买家人均能联想到的独立 CEP 数量` | 预警“单一场景锁死症”：季节一过或潮流一退，销量立刻断崖腰斩 | 横向挖掘 3 个互补 Tier-1 CEPs，用使用教程和红人场景撑大记忆网 |
 | **SoM 心智独占度** | `记住你某 CEP 的买家中，同一槽位挤入的竞品数` | 监测核心脑内领地是否被竞品稀释蚕食，防止领先槽位变成红海公共厕所 | 升级差异化痛点解法，并立刻衔接 M2 昂贵信号锁死心智排他性 |
 
 ### 3. 2024–2026 搜索终局：58.5% 零点击时代，谁占领 CEP 谁就拦截 AI 上游
@@ -107,7 +107,7 @@ relatedSlugs:
 
 ---
 
-## 二、 别再问用户“喜不喜欢”：奶昔 JTBD 真相、四力推拉与 Switch 差评矿脉
+## 二、 别再靠问卷问“喜不喜欢”：用亚马逊 1–3 星差评与换新四力挖出真痛点
 
 知道了要用 CEP 抓场景，接下来最容易踩的坑是**怎么挖出真场景、真痛点**。绝大多数团队的做法是坐在办公室里头脑风暴，或者发一份给优惠券诱导填写的问卷。想要拿回带血腥味的真需求，必须换上哈佛教授 Clayton Christensen 与实战派架构师 Bob Moesta 的两把解剖刀。
 
@@ -176,7 +176,7 @@ Clayton Christensen 在 2005 年《哈佛商业评论》经典论文 *Marketing 
 
 ---
 
-## 三、 2019–2026 四大实战战局：有“心智雷达”和“闭眼造锤子”差多远？
+## 三、 Stanley、Owala 暴涨 400% 与 EcoFlow 破 10 亿：踩准北美购买场景的四大战局
 
 理论硬不硬，拉到 2019 至 2026 年的真金白银战局里一验便知。下面这四个截然不同的真实案例，把“拿着锤子乱找钉子”、“忘本稀释心智”，以及“用 CEP 雷达精准狙击”的结局拉出了天壤之别。
 
@@ -278,7 +278,7 @@ Clayton Christensen 在 2005 年《哈佛商业评论》经典论文 *Marketing 
 
 ---
 
-## 七、 实证信源与 BrandOS™ 关联深读
+## 五、 实证信源与 BrandOS™ 关联深读
 
 - **学术原典与零点击数据**：[Ehrenberg-Bass Institute（Byron Sharp *How Brands Grow*）](https://www.marketingscience.info/)、[Jenni Romaniuk CEP 与心智显著性研究主页](https://www.jenniromaniuk.com/)、[哈佛商业评论：Clayton Christensen *Know Your Customers' Jobs to Be Done* (2016)](https://hbr.org/2016/09/know-your-customers-jobs-to-be-done)、[SparkToro 2024 美国零点击搜索实证报告（58.5%）](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/)。
 - **站内关联模块**：[BrandOS™ 0 到 1 品牌架构全景蓝图](/essays/zero-to-one-brand-framework-architecture/)、[凯勒 CBBE 模型与营收溢价深度拆解](/essays/cbbe-brand-equity-model-us-legacy-vs-china-global-brands/)、[DBA 独特品牌资产与 94% 定价权](/essays/brand-differentiation-vs-distinctiveness-dba-science/)、[M4 算法共振：素材即定向探针](/essays/algorithmic-resonance-creative-targeting-whitelisting/)。
