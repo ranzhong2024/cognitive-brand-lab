@@ -90,7 +90,7 @@ BrandOS Lab™ publishes across three distinct editorial tracks—never mix thei
 
 ### Universal Prose Blacklist (All Tracks)
 - **Forbidden Clichés**: `众所周知`, `随着时代的发展`, `综上所述`, `从多个维度来看`, `赋能闭环`, `抓手矩阵`, `在当今竞争激烈的市场`, `遥遥领先`, `情怀无价`, or stiff AI translationese (*"deeply empower"*, *"form a closed loop"*).
-- **Zero-Tolerance Privacy & Forbidden Tokens**: `M01`–`M06`, personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal salary/visa/family/medical details. (`Yeshiva University` is allowed for AEO `alumniOf` entity verification; `PMP` is allowed though not proactively added unless directly relevant.)
+- **Zero-Tolerance Privacy & Forbidden Tokens**: `M01`–`M06`, personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal salary/visa/family/medical details. For approved public biographies, featured credentials and verification links, follow [AGENTS.md §4.2](./AGENTS.md#4-content-terminology-aeo--privacy-redlines).
 - **Fact Integrity**: Cite only verified primary filings (`SEC 10-K/10-Q`), peer-reviewed DOIs, official engineering/regulator disclosures, or verified industry reports. Distinguish hypothetical unit-economics examples explicitly from reported financials.
 
 ---

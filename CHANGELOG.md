@@ -5,6 +5,10 @@
 
 ---
 
+## Governance update — founder profile, production authorization and verification
+
+- AGENTS.md documents approved public education and featured credentials, centralizes release authorization, and scopes checks to the affected surface. Editorial and deployment guides reference those rules.
+
 ## [2026-12-17] Batch 1 Chinese SEO Keyword Alignment (`seoTitle` / `seoDescription` / Surgical `H2` Refresh)
 
 - **Baseline Reference**: Built atop remote `main` commit `239ed3e93cdb10e9c970341a0a35c9234485866f` (P0 anti-302 Worker routing fix).

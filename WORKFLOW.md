@@ -15,7 +15,7 @@
 3. **Concurrent Same-Page Edit Resolution**: If both Antigravity and Codex have modified the same page/file (`HomePage.astro`, `AboutPage.astro`, `public/llms.txt`, etc.), diff against the latest remote `main` commit first and **preserve all valid committed changes** from the other side before committing.
 4. **Same-PR Co-Update Mandate**: Any PR/commit changing visual design, components, bilingual routes, editorial/AEO schemas, or workflows MUST update the corresponding root governance file(s) and `CHANGELOG.md` (plus `reference-screenshots/` for approved UI changes) in the **same PR**.
 5. **Mandatory Handoff Format**: Report (1) Baseline commit SHA started from, (2) Modified files & affected bilingual ZH/EN routes, (3) Completed verification checks, and (4) Pending PRs, merges, or deployments awaiting authorization.
-6. **Production Release Hold**: Wait for explicit user authorization before site-wide design/architectural changes or pushing/merging into `main`.
+6. Follow [Production authorization](./AGENTS.md#production-authorization) for the release decision.
 
 ---
 
@@ -42,9 +42,9 @@ npx.cmd astro preview --port 4321 --host 127.0.0.1
 
 ---
 
-## 2. Mandatory Pre-Commit Verification Gates
+## 2. Verification commands
 
-No edit is complete until all relevant checks pass against a fresh `dist/` build:
+Select the applicable checks using [Verification by scope](./AGENTS.md#verification-by-scope).
 
 ### 2.1 Typecheck & Build
 ```powershell
@@ -64,7 +64,7 @@ This verifies across **100% of built HTML pages**, `public/llms.txt`, and `dist/
 - Zero leaked `**`, `$$`, `mermaid`, `<br>` inside tables, `<a>` inside `<h3>`, `M01`–`M06`, or private employer names
 - `Organization`, `Person`, `DefinedTermSet`, `ScholarlyArticle`/`TechArticle`, and `FAQPage` JSON-LD integrity.
 
-*(Note for **Codex Cloud / isolated clones** where parent-directory Antigravity scripts are unavailable: still run `npx tsc --noEmit` + `npm run build` and inspect compiled `dist/` HTML for broken internal links or leaked forbidden strings; before merging to production `main`, run the full `audit_site_aeo.mjs` + visual QA pass locally via Antigravity.)*
+For a full-site check in an isolated clone, run typecheck and build, inspect the compiled HTML, and record any unavailable audit. Complete outstanding full-site checks in the shared workspace.
 
 For newly added/edited bilingual essays, also run (when available in `~/.gemini/config/skills/ranblog/`):
 ```powershell
@@ -132,9 +132,9 @@ git push origin main
 - **Static assets output**: `./dist` (`wrangler.json`: `"assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true }`)
 - **Edge Worker entrypoint**: `./src/worker.ts` (handles Geo-IP language redirects, `ranbrandos_lang` cookie, crawler pass-through, and cache headers).
 
-### 4.2 Production Safety Gate
-- **NEVER push major structural, design, navigation, or deployment changes to `main` without explicit user confirmation.**
-- After an authorized push to `main`, wait ~1–2 minutes for Cloudflare deployment completion, then verify live URLs (`https://ranbrandos.com/`, `/en/`, `/about/`, `/essays/`, changed routes) with hard reload (`Ctrl+Shift+R`) and check `<head>` JSON-LD + `Cache-Control` headers.
+### 4.2 Verify the release
+
+After a push, confirm the expected commit on remote `main`. For reader-facing changes, allow Cloudflare to build and verify the affected production response or behavior. Check headers and structured data when the change touches them.
 
 ---
 

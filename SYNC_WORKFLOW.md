@@ -5,25 +5,18 @@
 
 ---
 
-## 标准 4 步更新流程（每次改动严格按顺序执行）
+## 网站更新与发布流程
 
 ### Step 1：先在本地存档修改
 所有文案、页面、样式、博客文章（`src/data/essays/*.md`）、配图（`public/images/`）全部只在本目录修改，严禁跳过本地直接改线上或只在 GitHub 网页单向修补（否则会再次造成本地与 GitHub 分叉覆盖）。
 
-### Step 2：本地构建与页面验收（必跑）
-在当前目录运行构建并检查 `dist/`：
+### Step 2：按改动范围验收
 
-```powershell
-cd "c:\Users\zr447\Desktop\RANBRAND OS\cognitive-brand-lab"
-npm.cmd run build
-npm.cmd run preview
-```
-
-确认：
-1. `npm.cmd run build` 返回 `0` 报错，所有路由静态生成成功；
-2. 浏览器打开 `http://localhost:4321/essays/zero-to-one-brand-framework-architecture/` 等改动页面，检查排版间隔、图表显示、无乱码/未渲染公式、控制台无 404 图片。
+按 [AGENTS.md 验收表](./AGENTS.md#verification-by-scope)选择检查项，命令见 [WORKFLOW.md](./WORKFLOW.md)。
 
 ### Step 3：推送到 GitHub (`ranzhong2024/cognitive-brand-lab` `main`)
+
+发布权限统一见 [AGENTS.md](./AGENTS.md#production-authorization)。
 
 > ⚠️ **关键技术注意**：
 > - Antigravity 内置的 GitHub MCP (`push_files` / `create_or_update_file`) **只能推送 UTF-8 文本文件**（`.astro`, `.md`, `.css`, `.svg`, `.ts`, `.mjs`, `.txt`），**不能直接推送二进制图片**（`.jpg`, `.png`, `.ico`）。
@@ -60,4 +53,4 @@ git push origin main
 ```
 
 ### Step 4：Cloudflare Workers Static Assets 自动同步上线
-GitHub `main` 分支收到新提交后，Cloudflare Workers Static Assets CI/CD（`wrangler.json` + `src/worker.ts` + `./dist`）会自动触发构建（Build command: `npm run build`）并发布至 `https://ranbrandos.com`。建议等待约 1–2 分钟后访问线上 URL（Ctrl+Shift+R 强刷或无痕窗口验证）确认生效。*(注：重大设计、架构改动或正式上线前须先获得用户明确授权，并在同 PR 同步更新对应共享文档与 `CHANGELOG.md`。)*
+GitHub `main` 分支收到新提交后，Cloudflare Workers Static Assets CI/CD（`wrangler.json` + `src/worker.ts` + `./dist`）会自动触发构建（Build command: `npm run build`）并发布至 `https://ranbrandos.com`。建议等待约 1–2 分钟后访问线上 URL（Ctrl+Shift+R 强刷或无痕窗口验证）确认生效。治理文档和变更日志按 AGENTS.md 的同步规则维护。

@@ -25,7 +25,11 @@ This repository implements the bilingual (**Simplified Chinese default `/` + Eng
    - **Modified Files & Bilingual Pages** (exact paths + ZH/EN routes affected)
    - **Completed Verification** (`tsc --noEmit`, `npm run build`, AEO/HTML audits, browser viewport checks)
    - **Pending Merges / Deployments** (open PRs, manual Web UI binary uploads, or changes awaiting production authorization)
-5. **Production Authorization Gate**: Explicitly wait for user confirmation before site-wide visual/architectural changes or pushing/merging changes into production `main`.
+### Production authorization
+
+- A request to analyze or propose authorizes review. A request to edit authorizes implementation and verification within the named scope.
+- An explicit request to publish, deploy, push or merge to production `main` authorizes that release, including verification. Reuse authorization already given for the same change. Ask before publishing if authorization is missing or the release would include additional changes.
+- A site-wide redesign or architectural change also requires explicit authorization for that implementation scope. A local edit or a previous release does not grant it.
 
 ---
 
@@ -79,8 +83,10 @@ Migrated from Ran's historical governance rules into cross-AI invariants:
    - Always write `M1`–`M6` (NEVER zero-padded `M01`–`M06`).
 2. **Founder Identity, Approved Anonymization & Strict Privacy Boundary**:
    - Public naming: `Ran` / `Ran Zhong` (EN) and `钟然` (ZH author bylines on all Chinese essays, guides, cards, and archive descriptions, never `Ran (然)`), with `钟然 (Ran Zhong)` reserved for `AboutPage.astro` and entity disambiguation in `AeoKnowledgeGraph.astro`.
-   - Approved education & career phrasing: `Yeshiva University` (allowed for verifiable `alumniOf` / AEO entity authority where helpful) or `北美数字营销与媒体硕士`, `计算机网络与国际经济贸易双学士`; keep employers anonymized as `纽约本土服务企业` and `美国华盛顿州本土家居建材企业` (do NOT add unverified city names).
-   - **Zero-Tolerance Forbidden Strings**: NEVER mention personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal compensation, immigration/visa details, or family/medical details anywhere in code, essays, metadata, alt text, or JSON-LD. (`Yeshiva University` and `PMP` are no longer blocked; use `Yeshiva University` where it strengthens E-E-A-T/AEO entity disambiguation, and avoid gratuitously emphasizing `PMP` since it is not core to brand/marketing positioning.)
+   - **Public founder biography (ZH/EN)**: About pages, author bios and professional introductions may name Yeshiva University in reader-facing text as well as in `alumniOf`. Use verified degree descriptions such as `北美数字营销与媒体硕士` and `计算机网络与国际经济贸易双学士`.
+   - **Featured credentials**: When highlighting credentials, prioritize Google Digital Marketing & E-commerce, Google Data Analytics, and CBAP. PMP is also a public credential. Use verified titles and credential links.
+   - **Employer anonymity**: Use `纽约本土服务企业` and `美国华盛顿州本土家居建材企业`; omit unverified city names.
+   - **Zero-Tolerance Forbidden Strings**: NEVER mention personal employer names (`Roadway Moving`, `GTR`, `Homewerks`), personal compensation, immigration/visa details, or family/medical details anywhere in code, essays, metadata, alt text, or JSON-LD.
    - **Credential Verification Hygiene**: Only cite verified public profile/credential URLs present in `AboutPage.astro` and `AeoKnowledgeGraph.astro` (`linkedin.com/in/zhongran/`, `https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ` for CBAP®, and the two official Credly links). Keep non-linked credentials (`NPDP`, `Google AI Essentials`, `Amazon Sponsored Ads Advanced`, `Amazon Marketing Cloud`, `AMA NY`) as clean static badges with zero dead links or clunky `"点击查看证书"` micro-copy.
 3. **Frontend-Backend AEO Separation**:
    - Keep reader-facing prose clean, high-signal, and editorial (`Stripe Press` register). NEVER dump keyword-stuffed SEO blocks or visible FAQ accordions inside essay bodies.
@@ -93,22 +99,15 @@ Migrated from Ran's historical governance rules into cross-AI invariants:
 
 ---
 
-## 5. Mandatory Verification & Production Safety Gates
+## Verification by scope
 
-Before reporting any task complete:
+Select checks for the surfaces affected. Combine rows for mixed changes.
 
-1. **Typecheck & Static Build**:
-   ```powershell
-   npx.cmd tsc --noEmit
-   npm.cmd run build
-   ```
-   Both MUST exit `0` with zero Zod schema or Astro build errors.
-2. **AEO / Hygiene Audit**:
-   - If the workspace has `audit_site_aeo.mjs` (or `verify_blog_post.mjs` for new essays), run it against `dist/` and verify `Errors: 0` (see [`WORKFLOW.md`](./WORKFLOW.md)).
-   - Manually verify in built `dist/` HTML that there are zero leaked `**`, `$$`, `mermaid`, `M01`–`M06`, or private employer tokens and zero broken internal links.
-3. **Visual & Responsive Regression Check**:
-   - Inspect changed routes in headless/live browser at desktop (`1440×900`) and mobile (`390×844`): verify `scrollWidth <= innerWidth` (no horizontal overflow), all images/SVGs load (`complete && naturalWidth > 0`) without clipped text, and typography/cards match `reference-screenshots/`.
-4. **Production Push Hold**:
-   - Pushing to GitHub `main` (`ranzhong2024/cognitive-brand-lab`) triggers automatic Cloudflare build & live deployment to `https://ranbrandos.com`.
-   - **NEVER** push major code/design changes or binary assets directly to production `main` without explicit user confirmation.
-   - Note: GitHub MCP UTF-8 APIs (`push_files` / `create_or_update_file`) corrupt binary files (`.jpg`, `.png`, `.ico`, `.woff2`)—always use native `git`, GitHub Desktop, or Staging PR + Web Upload for binary assets (see [`WORKFLOW.md`](./WORKFLOW.md)).
+| Change | Acceptance checks |
+| --- | --- |
+| Read-only review or repository documentation | Verify the baseline, wording, references and requested diff. For governance changes, check dependent instructions for contradictions. |
+| Article copy, founder biography or page metadata | Review the diff, names, credential titles, metric definitions and sources as relevant. Build and inspect the affected page, including changed metadata in rendered HTML and links touched by the edit. |
+| Local layout, typography or interaction | Build and test the affected routes at desktop (1440×900) and mobile (390×844). Check the changed behavior, overflow and affected assets. Cover language variants and other consumers when the component is shared. |
+| Routing, schema, global components, SEO templates or deployment workflow | Run typecheck, static build and full AEO/hygiene checks on the generated output. Exercise affected routes, languages and published behavior. For presentation changes include responsive QA. |
+
+For commands, audit fallback, binary handling and deployment checks, see [WORKFLOW.md](./WORKFLOW.md). Report checks actually performed and any verification still pending.
