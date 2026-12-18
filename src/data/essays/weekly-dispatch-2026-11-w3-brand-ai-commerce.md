@@ -32,7 +32,7 @@ tags:
   - "Google Ads"
   - "GA4"
 featured: false
-author: "Ran (然)"
+author: "钟然"
 lang: "zh"
 coverImage: "/images/essays/cover-weekly-dispatch-2026-11-w3-zh.svg"
 coverAlt: "BrandOS Lab™《品牌出海 AI 观察》第 1 期全景架构图解：聚焦 ChatGPT Wallet 生物代付与 Gemini 4 扩链重构的代理结账漏斗，映射 Garmin、SharkNinja、YETI、安克创新与石头科技高毛利实证及 Amazon、Meta、Google Ads、GA4 实战防线"
@@ -58,7 +58,7 @@ relatedSlugs:
 
 本期对照 2026 年 10 月底至 11 月中旬的三组材料：硬件品牌第三季度财报、生成式搜索和经用户确认的代付，以及四个出海平台的规则变化。
 
-**一边看顾客为什么愿意原价买，一边看商品信息能不能被读准。** 我是 Ran (然)，这是 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》第 1 期。沿用[从 0 到 1 品牌科学底层架构](/essays/zero-to-one-brand-framework-architecture/)的思路，下面把品牌财报和平台变化分别放回自己的账里。
+**一边看顾客为什么愿意原价买，一边看商品信息能不能被读准。** 我是钟然，这是 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》第 1 期。沿用[从 0 到 1 品牌科学底层架构](/essays/zero-to-one-brand-framework-architecture/)的思路，下面把品牌财报和平台变化分别放回自己的账里。
 
 ---
 

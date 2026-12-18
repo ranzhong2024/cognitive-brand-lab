@@ -32,7 +32,7 @@ tags:
   - "Gemini 4 Carbon"
   - "Microsoft Ads"
 featured: false
-author: "Ran (然)"
+author: "钟然"
 lang: "zh"
 coverImage: "/images/essays/cover-weekly-dispatch-2026-11-w4-zh.svg"
 coverAlt: "BrandOS Lab™《品牌出海 AI 观察》第 2 期封面图解：对比“对人类买家守死全价铁门”与“对 AI 代理拆掉 Stripe WebMCP 技术门禁”的双门禁破局模型，映射 Amer Sports、Williams-Sonoma、Celsius、小鹏汽车与 Amazon、Google、Microsoft 最新规则"
@@ -62,7 +62,7 @@ relatedSlugs:
 
 上一期的 [ChatGPT 代理结账](/essays/weekly-dispatch-2026-11-w3-brand-ai-commerce/) 写了 ChatGPT Wallet 与 dots 的首批开放范围。这一期继续查两件事：顾客有没有值得原价买的理由，结账前的信息能不能被正确读取。
 
-我是 Ran (然)，欢迎来到 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》**第 2 期**（2026.11.16–11.23）。下面我们把这组反直觉战法，拆进本周财报实证、工程测试与平台新规里。
+我是钟然，欢迎来到 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》**第 2 期**（2026.11.16–11.23）。下面我们把这组反直觉战法，拆进本周财报实证、工程测试与平台新规里。
 
 ---
 

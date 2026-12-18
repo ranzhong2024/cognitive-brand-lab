@@ -36,7 +36,7 @@ tags:
   - "Amazon Selling Partner & Ads MCP"
   - "AWS Quick Plus"
 featured: false
-author: "Ran (然)"
+author: "钟然"
 lang: "zh"
 coverImage: "/images/essays/cover-weekly-dispatch-2026-12-w1-zh.svg"
 coverAlt: "BrandOS Lab™《品牌出海 AI 观察》第 4 期封面图解：三柱拆解“销量错觉与 AI 接单”（Shopify 181 亿美元与 AI 订单翻 6.6 倍直达班夫 2 人飞钓店、Shop Pay 占 46%、OpenAI Dots 20 美元套餐 vs 亚马逊营收 +11% 但实销仅 +1.5%、网一 -5%）、“中型出海盈利样本”（Klaviyo 中小队列低折 +12.1%/老客复购 +12.3%/1/9 成单、PLAUD 200 万+台与 1 亿美元软件 ARR、卧安 SwitchBot 模块化套件、Comfrt 与 Medicube 美容仪加耗材复购，警示 271 天滞销呆货）及“12 月新规与算力”（Google 精确词入 AI 与新 PMax 强抓 PDP 图、Meta 创意多样性与 5 条自然贴混投、Amazon Ergo 降本九成与 12.31 前免费 AWS Quick Plus 及 MCP）"
@@ -64,7 +64,7 @@ relatedSlugs:
 
 **Incrementum Digital** 跟踪的一组亚马逊卖家在四天内营收增长 **11%**，下单件数增长 **1.5%**。网一当天营收增长 **5%**，成交均价上升 **11%**，件数下降 **5%**。该复盘样本的广告开支下降 **9%**，总广告销售成本比（TACOS，广告费占总销售额）从 **7.4%** 降到 **6.1%**。
 
-我是 Ran (然)，欢迎来到 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》**第 4 期**（2026.12.01–12.07）。接续上一期的[全价控折与防错防线](/essays/weekly-dispatch-2026-11-w5-ai-pricing-conversion-margin/)，本周我们专看中型品牌能直接抄作业的真账本。
+我是钟然，欢迎来到 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》**第 4 期**（2026.12.01–12.07）。接续上一期的[全价控折与防错防线](/essays/weekly-dispatch-2026-11-w5-ai-pricing-conversion-margin/)，本周我们专看中型品牌能直接抄作业的真账本。
 
 | 品牌 / 平台样本 | 2026 旺季 / 经营实证 | 盈利与复购机制 | 对中型出海团队的启发 |
 | :--- | :--- | :--- | :--- |

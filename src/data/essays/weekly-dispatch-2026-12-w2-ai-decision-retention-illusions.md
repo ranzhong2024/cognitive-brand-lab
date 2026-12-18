@@ -31,7 +31,7 @@ tags:
   - "Google AI Max & AI Brief"
   - "Amazon AMC"
 featured: false
-author: "Ran (然)"
+author: "钟然"
 lang: "zh"
 coverImage: "/images/essays/cover-weekly-dispatch-2026-12-w2-zh.svg"
 coverAlt: "BrandOS Lab™《品牌出海 AI 观察》第 5 期封面图解：三柱拆解“AI 决策与假看板”（Adobe 导流 +91%、Forter 代理订单 116 至 205 倍且客单 221 至 223 美元对比 Adyen 真自主结账不足 0.5%，Help Center 跃升预筛选漏斗，Rent the Runway 42% AI 交互却订户降 2.9% 并净亏 1,310 万美元与 Shopify 统计改版压低表观转化率）、“真续购 vs 退订泥沼”（Rocket Money 15 页退订吃 2,750 万美元罚单对比 Chewy Autoship 贡献 84.7% 销售额即 28.6 亿美元及 2.174 亿美元自由现金流，并结合 Muse 与 UCP 直付）及“边界与 12.31 死线”（Lululemon 退鞋履且营利跌 39%、退税虚抬 3.6 个百分点、Krave 快闪护主价、TikTok 美区增 84% 但自然互动跌超 40%、Google AI Max 七成改写标题与 12 月 31 日 AMC 五年免费数据截止）。"
@@ -59,7 +59,7 @@ relatedSlugs:
 
 **Adyen 与 Bain** 相关材料给出的是自主结账的估计，占比 **不足 0.5%**（约 **0.4%**）。20 至 29 岁人群中 **72%** 表示愿尝试，属于调查意愿。本期接下来也按这个思路查三类指标：互动和实际成交、续购和退订障碍，以及社交销售和扣完费用的净贡献。
 
-我是 Ran (然)，欢迎来到 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》**第 5 期**（2026.12.07–12.13）。接着上一期的[销量错觉与双速账本](/essays/weekly-dispatch-2026-12-w1-ai-orders-unit-economics/)，本周我们逐行验算 12 月第二周的真实账本。
+我是钟然，欢迎来到 BrandOS Lab™（品牌科学实验室™）《品牌出海 AI 观察》**第 5 期**（2026.12.07–12.13）。接着上一期的[销量错觉与双速账本](/essays/weekly-dispatch-2026-12-w1-ai-orders-unit-economics/)，本周我们逐行验算 12 月第二周的真实账本。
 
 | 本周核心冲突 / 样本 | 表面狂欢或表面报警 | 底层真实财务与因果账本 | 出海团队下周必改动作 |
 | :--- | :--- | :--- | :--- |
@@ -146,7 +146,7 @@ TikTok Shop 则暴露出另一场剧烈的流量背离。[TikTok Shop 美国官�
 
 ---
 
-## 五、14 天四项最小可行性测试（MVT）与下周一早会清单
+## 五、14 天四项最小可行性测试（MVT）及下周一早会清单
 
 未来两周，团队无需推翻现有架构，用低成本先跑通这四项 14 天最小可行性测试：
 
