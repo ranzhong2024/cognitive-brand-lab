@@ -1,0 +1,144 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { getLocalizedPath, type Lang } from '../../utils/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.lang === lang)
+  .sort((a, b) => a.data.guideNumber.localeCompare(b.data.guideNumber));
+
+const homePath = getLocalizedPath('/', lang);
+const indexPath = getLocalizedPath('/guides', lang);
+const essaysPath = getLocalizedPath('/essays', lang);
+const indexUrl = `https://ranbrandos.com${indexPath}`;
+
+const title = isEn
+  ? 'Flagship Global DTC Playbooks & Tools | BrandOS Lab™'
+  : '品牌出海旗舰指南与交互诊断工具 | BrandOS Lab™';
+const description = isEn
+  ? 'Data-backed flagship playbooks and interactive unit-economics calculators for Shopify AI CRO, Amazon-to-DTC transitions, and global brand building.'
+  : 'BrandOS Lab 旗舰级跨境品牌实战指南合集：覆盖 Shopify AI 转化率优化、亚马逊转独立站盈利算账与出海品牌从 0 到 1 搭建，内置免费交互计算工具。';
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${indexUrl}#collection`,
+      inLanguage: isEn ? 'en' : 'zh-CN',
+      name: title,
+      description,
+      url: indexUrl,
+      publisher: { '@id': 'https://ranbrandos.com/#organization' },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: guides.length,
+        itemListElement: guides.map((g, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: g.data.title,
+          url: `https://ranbrandos.com${getLocalizedPath(`/guides/${g.id.replace(/^en\//, '')}`, lang)}`,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${indexUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : '首页', item: `https://ranbrandos.com${homePath}` },
+        { '@type': 'ListItem', position: 2, name: isEn ? 'Flagship Guides' : '深度指南', item: indexUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout lang={lang} title={title} description={description} customSchema={collectionSchema}>
+  <div class="max-w-5xl mx-auto px-5 md:px-8 py-14 sm:py-20 relative z-10">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-xs text-slate-500 uppercase tracking-widest mb-8">
+      <a href={homePath} class="hover:text-cyan-400 transition-colors">BRANDOS LAB™</a>
+      <span>/</span>
+      <span class="text-cyan-400">{isEn ? 'FLAGSHIP GUIDES' : '品牌出海深度指南'}</span>
+    </nav>
+
+    <header class="border-b border-[#232B3E] pb-10 mb-12">
+      <div class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400 mb-3">
+        {isEn ? 'BRANDOS GUIDES // PLAYBOOKS + INTERACTIVE TOOLS' : 'BRANDOS GUIDES // 旗舰实战指南 × 免费诊断工具'}
+      </div>
+      <h1 class="font-sans font-black text-3xl sm:text-5xl text-slate-100 tracking-tight leading-tight mb-4">
+        {isEn ? 'Flagship DTC & AI Growth Guides' : '跨境电商品牌出海旗舰实战指南'}
+      </h1>
+      <p class="font-sans text-sm sm:text-base text-slate-400 max-w-3xl leading-relaxed">
+        {isEn
+          ? 'Every flagship guide combines verified 2026 primary benchmarks, U.S. & cross-border case teardowns, and zero-gate interactive calculators built directly for operating founders.'
+          : '每篇旗舰指南均围绕真实经营瓶颈构建：用 2026 一手官方案例、行为科学与交互算账工具把单件利润和增长路径算透，并与全站品牌笔记协同互链。'}
+      </p>
+    </header>
+
+    <div class="space-y-6">
+      {guides.map((g) => {
+        const gSlug = g.id.replace(/^en\//, '');
+        const gHref = getLocalizedPath(`/guides/${gSlug}`, lang);
+        return (
+          <a
+            href={gHref}
+            class="group block rounded-2xl border border-[#232B3E] bg-[#111622] hover:border-cyan-400/60 overflow-hidden transition-all shadow-lg hover:shadow-[0_0_35px_rgba(0,242,254,0.09)]"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <div class="md:col-span-5 bg-[#09090B] border-b md:border-b-0 md:border-r border-[#232B3E] flex items-center justify-center p-4">
+                <img
+                  src={g.data.coverImage}
+                  alt={g.data.coverAlt}
+                  class="w-full h-auto rounded-lg"
+                  loading="lazy"
+                />
+              </div>
+              <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                    <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-cyan-950/50 border border-cyan-500/40 text-cyan-300 uppercase">
+                      {g.data.categoryLabel}
+                    </span>
+                    <span class="font-mono text-xs text-slate-500">⏱ {g.data.readingTime}</span>
+                  </div>
+                  <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 group-hover:text-cyan-300 leading-snug mb-3 transition-colors">
+                    {g.data.title}
+                  </h2>
+                  <p class="font-sans text-sm text-slate-400 leading-relaxed mb-5">
+                    {g.data.description}
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-[#232B3E]">
+                  <span class="font-mono text-xs text-emerald-400">
+                    {g.data.calculatorType !== 'none'
+                      ? isEn ? 'Includes Free Interactive Calculator' : '内置免费漏斗与利润计算器'
+                      : isEn ? 'Full Playbook' : '完整实战指南'}
+                  </span>
+                  <span class="font-mono text-xs font-extrabold text-cyan-400 group-hover:translate-x-1 transition-transform">
+                    {isEn ? 'Read Playbook →' : '阅读全文 →'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-[#232B3E] flex items-center justify-between">
+      <span class="font-sans text-sm text-slate-400">
+        {isEn ? 'Looking for individual theory teardowns & weekly dispatches?' : '想继续精读各模块理论拆解与每周 AI 观察？'}
+      </span>
+      <a href={essaysPath} class="font-mono text-xs font-bold text-cyan-400 hover:text-cyan-300">
+        {isEn ? 'Browse Brand Notes ↗' : '查阅品牌笔记 ↗'}
+      </a>
+    </div>
+  </div>
+</Layout>

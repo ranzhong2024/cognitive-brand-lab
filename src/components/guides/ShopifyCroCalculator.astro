@@ -1,0 +1,681 @@
+---
+import type { Lang } from '../../utils/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+
+const t = isEn
+  ? {
+      eyebrow: 'INTERACTIVE DIAGNOSTIC WORKBENCH // ZERO BACKEND · ZERO EMAIL GATE',
+      title: 'Shopify Funnel Leak & Contribution-Margin Leverage Calculator',
+      subtitle:
+        'Enter your 30-day Shopify funnel and unit economics. Separates open-funnel rates from closed step-to-step conversion, benchmarks against Littledata 2026 (n=461), and projects true post-return net profit lift.',
+      presetsLabel: 'Load Benchmark Preset:',
+      preset1: 'Home / Hardware DTC ($100 AOV)',
+      preset2: 'Mid-Ticket Consumer ($65 AOV)',
+      preset3: 'High-Ticket Gear ($280 AOV)',
+      funnelHeading: '1. Monthly Traffic & Funnel (30 Days)',
+      sessionsLabel: 'Monthly Sessions',
+      atcLabel: 'Sessions with Add-to-Cart',
+      checkoutLabel: 'Sessions Reached Checkout',
+      ordersLabel: 'Completed Orders',
+      econHeading: '2. Unit Economics & Fixed Media Spend',
+      aovLabel: 'Average Order Value (USD)',
+      cogsLabel: 'Landed Product COGS / Unit (USD)',
+      fulfillLabel: '3PL / Shipping Fulfillment / Order (USD)',
+      payFeeLabel: 'Payment & Platform Fee (%)',
+      returnLabel: 'Return & Refund Loss Rate (%)',
+      adSpendLabel: 'Monthly Fixed Ad Spend (USD)',
+      diagHeading: 'A. Funnel Bottleneck Diagnosis (Closed Step-to-Step vs. 2026 Benchmarks)',
+      cvrLabel: 'Overall Store CVR',
+      atcRateLabel: 'Add-to-Cart Rate',
+      cartToCheckoutLabel: 'Cart → Checkout (Closed)',
+      checkoutCompleteLabel: 'Checkout → Order (Closed)',
+      bottleneckTag: 'PRIMARY LEAK DETECTED',
+      profitHeading: 'B. Conversion Lift Profit Leverage (Same Traffic · Same Ad Spend)',
+      colScenario: 'CVR Scenario',
+      colOrders: 'Orders / Mo',
+      colRev: 'Gross Rev / Mo',
+      colCm3: 'Post-Ad Net CM3',
+      colDelta: 'Incremental Profit',
+      colPoas: 'POAS',
+      scenarioNow: 'Current Baseline',
+      ctaBtn: 'Send This Diagnosis to Ran for a 30-Min Audit →',
+      formulaTitle: 'Transparent Formula & Methodology (Auditable Static HTML)',
+      formulaText:
+        'Open-funnel rates divide each step by total sessions (Shopify default); closed conditional step rates compute Cart-to-Checkout = Reached Checkout ÷ ATC and Checkout Completion = Orders ÷ Reached Checkout. Unit CM1 = AOV × (1 − Payment Fee% − Return Loss%) − Landed COGS − 3PL Fulfillment. Post-Ad Net Contribution (CM3) = (Orders × Unit CM1) − Fixed Ad Spend. POAS = (Orders × Unit CM1) ÷ Fixed Ad Spend. Benchmark anchors: Littledata Dec 2026 (n=461: 1.4% median CVR, 2.9% Top 20%, 7.3% median ATC, 47% median checkout completion).',
+      unitCmLabel: 'Unit CM1 / Order',
+      cm1PctLabel: 'CM1 Margin',
+      beRoasLabel: 'Break-Even ROAS',
+    }
+  : {
+      eyebrow: '免费交互式诊断工作台 // 浏览器本地实时算账 · 免留邮箱即出结果',
+      title: 'Shopify 转化漏斗失血诊断 & 利润杠杆计算器',
+      subtitle:
+        '输入你最近 30 天的漏斗和单件成本，自动拆清 Shopify 开放式与封闭式条件转化率，对照 Littledata 2026（n=461）标红全店第一失血点，并测算不加一分广告费时，转化率每涨 0.3%–1.0% 多赚多少真净利。',
+      presetsLabel: '一键填入参考货盘：',
+      preset1: '家居/硬件出海站 ($100 客单)',
+      preset2: '标品/个护消费品 ($65 客单)',
+      preset3: '高客单设备/户外 ($280 客单)',
+      funnelHeading: '1. 月度流量与漏斗数据（近 30 天）',
+      sessionsLabel: '月总会话数 (Sessions)',
+      atcLabel: '加购会话数 (Added to Cart)',
+      checkoutLabel: '到达结账会话 (Reached Checkout)',
+      ordersLabel: '完成支付订单数 (Orders)',
+      econHeading: '2. 单件成本账本与固定广告费',
+      aovLabel: '平均客单价 AOV (美元)',
+      cogsLabel: '产品+头程到岸成本 / 单 (美元)',
+      fulfillLabel: '海外仓 3PL 尾程履约 / 单 (美元)',
+      payFeeLabel: '支付通道与交易费率 (%)',
+      returnLabel: '退货与退款综合损耗率 (%)',
+      adSpendLabel: '月固定广告投放费 (美元)',
+      diagHeading: 'A. 漏斗失血体检（区分封闭式步骤转化 vs 2026 行业基准）',
+      cvrLabel: '全站整体转化率',
+      atcRateLabel: '商品页加购率',
+      cartToCheckoutLabel: '加购 → 结账（封闭式）',
+      checkoutCompleteLabel: '结账 → 付款（封闭式）',
+      bottleneckTag: '优先排查第一卡点',
+      profitHeading: 'B. 转化率提升的利润杠杆（流量与广告费不变，只提转化）',
+      colScenario: '转化率情景',
+      colOrders: '月订单数',
+      colRev: '月销售额',
+      colCm3: '广告后月净利 CM3',
+      colDelta: '每月新增纯利',
+      colPoas: '毛利回报 POAS',
+      scenarioNow: '当前基线',
+      ctaBtn: '带上这组漏斗与净利数据，向钟然预约 30 分钟复核 →',
+      formulaTitle: '公开可核验计算公式（同步支持人工复核与 AI 抓取）',
+      formulaText:
+        'Shopify 默认报表采用开放式漏斗（所有步骤均以总会话为分母），本工具同步计算封闭式条件转化：加购至结账率 = 到达结账 ÷ 加购会话，结账完成率 = 成交订单 ÷ 到达结账。单件边际贡献 CM1 = AOV × (1 − 支付费率 − 退货损耗率) − 到岸产品成本 − 3PL 履约费；广告后月净利 CM3 = (月订单数 × 单件 CM1) − 月固定广告费；POAS = (月订单数 × 单件 CM1) ÷ 月固定广告费。对比基准锚定 Littledata 2026 年 12 月 461 家活跃 Shopify 店铺实测（中位转化率 1.4%、前 20% 2.9%、中位加购率 7.3%、中位结账完成率 47%）。',
+      unitCmLabel: '单件边际贡献 CM1',
+      cm1PctLabel: 'CM1 贡献毛利率',
+      beRoasLabel: '保本 ROAS',
+    };
+---
+
+<section
+  id="cro-calculator"
+  data-shopify-cro-calc
+  data-lang={lang}
+  class="my-12 rounded-2xl border border-cyan-500/35 bg-gradient-to-b from-[#111622] to-[#0B0F19] p-5 sm:p-8 shadow-[0_0_40px_rgba(0,242,254,0.07)] scroll-mt-24"
+>
+  <!-- Header -->
+  <div class="border-b border-[#232B3E] pb-5 mb-6">
+    <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-2">
+      {t.eyebrow}
+    </div>
+    <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-snug mb-2">
+      {t.title}
+    </h2>
+    <p class="font-sans text-sm text-slate-400 leading-relaxed max-w-3xl">
+      {t.subtitle}
+    </p>
+    <div class="flex flex-wrap items-center gap-2 mt-4">
+      <span class="font-mono text-[11px] text-slate-500 uppercase tracking-wider mr-1">{t.presetsLabel}</span>
+      <button
+        type="button"
+        data-preset="home"
+        class="min-h-[36px] px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-950/35 hover:bg-cyan-950/70 text-cyan-300 font-mono text-xs font-semibold transition-colors"
+      >
+        {t.preset1}
+      </button>
+      <button
+        type="button"
+        data-preset="cpg"
+        class="min-h-[36px] px-3 py-1.5 rounded-lg border border-[#232B3E] bg-[#09090B] hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 font-mono text-xs font-semibold transition-colors"
+      >
+        {t.preset2}
+      </button>
+      <button
+        type="button"
+        data-preset="gear"
+        class="min-h-[36px] px-3 py-1.5 rounded-lg border border-[#232B3E] bg-[#09090B] hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 font-mono text-xs font-semibold transition-colors"
+      >
+        {t.preset3}
+      </button>
+    </div>
+  </div>
+
+  <!-- Input Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-7">
+    <!-- Left: Funnel Inputs -->
+    <div class="rounded-xl border border-[#232B3E] bg-[#09090B]/85 p-4 sm:p-5">
+      <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400 mb-4">
+        {t.funnelHeading}
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.sessionsLabel}</span>
+          <input
+            type="number"
+            min="100"
+            step="500"
+            data-field="sessions"
+            value="50000"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.atcLabel}</span>
+          <input
+            type="number"
+            min="1"
+            step="50"
+            data-field="atc"
+            value="3000"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.checkoutLabel}</span>
+          <input
+            type="number"
+            min="1"
+            step="50"
+            data-field="checkout"
+            value="1500"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.ordersLabel}</span>
+          <input
+            type="number"
+            min="1"
+            step="10"
+            data-field="orders"
+            value="650"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+          />
+        </label>
+      </div>
+    </div>
+
+    <!-- Right: Unit Economics Inputs -->
+    <div class="rounded-xl border border-[#232B3E] bg-[#09090B]/85 p-4 sm:p-5">
+      <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4">
+        {t.econHeading}
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.aovLabel}</span>
+          <input
+            type="number"
+            min="5"
+            step="5"
+            data-field="aov"
+            value="100"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-emerald-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.cogsLabel}</span>
+          <input
+            type="number"
+            min="0"
+            step="1"
+            data-field="cogs"
+            value="26"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-emerald-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.fulfillLabel}</span>
+          <input
+            type="number"
+            min="0"
+            step="1"
+            data-field="fulfill"
+            value="11"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-emerald-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.payFeeLabel}</span>
+          <input
+            type="number"
+            min="0"
+            max="20"
+            step="0.1"
+            data-field="payFee"
+            value="2.9"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-emerald-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.returnLabel}</span>
+          <input
+            type="number"
+            min="0"
+            max="50"
+            step="0.5"
+            data-field="returnRate"
+            value="7.0"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-emerald-400 focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">{t.adSpendLabel}</span>
+          <input
+            type="number"
+            min="0"
+            step="1000"
+            data-field="adSpend"
+            value="22000"
+            class="w-full rounded-lg border border-[#232B3E] bg-[#111622] px-3 py-2 font-mono text-sm text-slate-100 focus:border-emerald-400 focus:outline-none"
+          />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Output Panel A: Funnel Diagnosis -->
+  <div class="mb-7">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-300">
+        {t.diagHeading}
+      </h3>
+      <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+        <span class="px-2.5 py-1 rounded bg-[#09090B] border border-[#232B3E] text-slate-300">
+          {t.unitCmLabel}: <strong data-out="unit-cm1" class="text-emerald-400">$53.10</strong>
+        </span>
+        <span class="px-2.5 py-1 rounded bg-[#09090B] border border-[#232B3E] text-slate-300">
+          {t.cm1PctLabel}: <strong data-out="cm1-pct" class="text-emerald-400">53.1%</strong>
+        </span>
+        <span class="px-2.5 py-1 rounded bg-[#09090B] border border-[#232B3E] text-slate-300">
+          {t.beRoasLabel}: <strong data-out="be-roas" class="text-cyan-400">1.88x</strong>
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+      <div class="rounded-xl border border-[#232B3E] bg-[#09090B] p-4">
+        <div class="font-mono text-[11px] text-slate-400 mb-1">{t.cvrLabel}</div>
+        <div data-out="cvr" class="font-mono text-2xl font-extrabold text-slate-100">1.30%</div>
+        <div data-out="cvr-bench" class="font-sans text-[11px] text-amber-400 mt-1">
+          {isEn ? 'Below 1.4% median' : '低于 2026 中位数 1.4%'}
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#232B3E] bg-[#09090B] p-4">
+        <div class="font-mono text-[11px] text-slate-400 mb-1">{t.atcRateLabel}</div>
+        <div data-out="atc-rate" class="font-mono text-2xl font-extrabold text-slate-100">6.00%</div>
+        <div data-out="atc-bench" class="font-sans text-[11px] text-rose-400 mt-1">
+          {isEn ? 'Below 7.3% median' : '低于行业中位 7.3%'}
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#232B3E] bg-[#09090B] p-4">
+        <div class="font-mono text-[11px] text-slate-400 mb-1">{t.cartToCheckoutLabel}</div>
+        <div data-out="c2c-rate" class="font-mono text-2xl font-extrabold text-slate-100">50.0%</div>
+        <div data-out="c2c-bench" class="font-sans text-[11px] text-emerald-400 mt-1">
+          {isEn ? 'Target: ≥ 45%–55%' : '健康参考：45%–55%'}
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#232B3E] bg-[#09090B] p-4">
+        <div class="font-mono text-[11px] text-slate-400 mb-1">{t.checkoutCompleteLabel}</div>
+        <div data-out="chk-rate" class="font-mono text-2xl font-extrabold text-slate-100">43.3%</div>
+        <div data-out="chk-bench" class="font-sans text-[11px] text-rose-400 mt-1">
+          {isEn ? 'Below 47% median' : '低于行业中位 47%'}
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Bottleneck Alert -->
+    <div
+      data-out="bottleneck-box"
+      class="rounded-xl border border-rose-500/40 bg-rose-950/20 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+    >
+      <div class="min-w-0">
+        <span class="inline-block font-mono text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 mr-2">
+          {t.bottleneckTag}
+        </span>
+        <span data-out="bottleneck-text" class="font-sans text-sm text-slate-200 leading-relaxed">
+          {isEn
+            ? 'PDP Add-to-Cart (6.00% vs. 7.3% median) and Checkout Completion (43.3% vs. 47%) are leaking first. Start with above-the-fold clarity, variant proof, and shipping transparency before adding media spend.'
+            : '商品页加购率（6.00% 对比中位 7.3%）与结账完成率（43.3% 对比中位 47%）同时偏弱：优先排查首屏 3 秒价值表达、移动端速度税，以及结账前是否隐蔽运费。'}
+        </span>
+      </div>
+      <a
+        data-out="bottleneck-jump"
+        href="#section-pdp"
+        class="shrink-0 font-mono text-xs font-bold text-cyan-300 hover:text-cyan-200 underline underline-offset-4 whitespace-nowrap"
+      >
+        {isEn ? 'Jump to Fix ↓' : '直达修复章节 ↓'}
+      </a>
+    </div>
+  </div>
+
+  <!-- Output Panel B: Profit Leverage Table -->
+  <div class="mb-6">
+    <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">
+      {t.profitHeading}
+    </h3>
+    <div class="overflow-x-auto rounded-xl border border-[#232B3E] bg-[#09090B]">
+      <table class="w-full text-left border-collapse font-mono text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-[#111622] text-cyan-400 border-b border-[#232B3E]">
+            <th class="py-3 px-3.5 font-bold whitespace-nowrap">{t.colScenario}</th>
+            <th class="py-3 px-3.5 font-bold whitespace-nowrap">{t.colOrders}</th>
+            <th class="py-3 px-3.5 font-bold whitespace-nowrap">{t.colRev}</th>
+            <th class="py-3 px-3.5 font-bold whitespace-nowrap">{t.colCm3}</th>
+            <th class="py-3 px-3.5 font-bold whitespace-nowrap">{t.colDelta}</th>
+            <th class="py-3 px-3.5 font-bold whitespace-nowrap">{t.colPoas}</th>
+          </tr>
+        </thead>
+        <tbody data-out="leverage-tbody" class="divide-y divide-[#232B3E] text-slate-200">
+          <tr>
+            <td class="py-3 px-3.5 font-semibold text-slate-100 whitespace-nowrap">{t.scenarioNow} (1.30%)</td>
+            <td class="py-3 px-3.5">650</td>
+            <td class="py-3 px-3.5">$65,000</td>
+            <td class="py-3 px-3.5 text-emerald-300 font-bold">$12,515</td>
+            <td class="py-3 px-3.5 text-slate-500">—</td>
+            <td class="py-3 px-3.5">1.57x</td>
+          </tr>
+          <tr class="bg-cyan-950/10">
+            <td class="py-3 px-3.5 font-semibold text-cyan-300 whitespace-nowrap">+0.30% → 1.60%</td>
+            <td class="py-3 px-3.5">800</td>
+            <td class="py-3 px-3.5">$80,000</td>
+            <td class="py-3 px-3.5 text-emerald-300 font-bold">$20,480</td>
+            <td class="py-3 px-3.5 text-emerald-400 font-bold">+$7,965/mo</td>
+            <td class="py-3 px-3.5">1.93x</td>
+          </tr>
+          <tr class="bg-cyan-950/15">
+            <td class="py-3 px-3.5 font-semibold text-cyan-300 whitespace-nowrap">+0.60% → 1.90%</td>
+            <td class="py-3 px-3.5">950</td>
+            <td class="py-3 px-3.5">$95,000</td>
+            <td class="py-3 px-3.5 text-emerald-300 font-bold">$28,445</td>
+            <td class="py-3 px-3.5 text-emerald-400 font-bold">+$15,930/mo</td>
+            <td class="py-3 px-3.5">2.29x</td>
+          </tr>
+          <tr class="bg-emerald-950/20">
+            <td class="py-3 px-3.5 font-semibold text-emerald-300 whitespace-nowrap">+1.00% → 2.30%</td>
+            <td class="py-3 px-3.5">1,150</td>
+            <td class="py-3 px-3.5">$115,000</td>
+            <td class="py-3 px-3.5 text-emerald-300 font-bold">$39,065</td>
+            <td class="py-3 px-3.5 text-emerald-400 font-bold">+$26,550/mo</td>
+            <td class="py-3 px-3.5">2.78x</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Action Bridge + Formula Transparency -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 pb-5 border-b border-[#232B3E]">
+    <p data-out="annual-summary" class="font-sans text-xs sm:text-sm text-slate-300">
+      {isEn
+        ? 'At your current traffic & margin, lifting CVR by +0.60% adds ~$191,160/year in pure post-return contribution profit without raising ad spend.'
+        : '按当前流量与毛利估算：不追加一分广告费，转化率只要提高 0.60 个百分点，一年就能多沉淀约 $191,160 的扣退货后纯贡献毛利。'}
+    </p>
+    <button
+      type="button"
+      data-action="send-to-consult"
+      class="shrink-0 min-h-[44px] px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-mono text-xs font-extrabold uppercase tracking-wider transition-all shadow-[0_0_24px_rgba(0,242,254,0.22)]"
+    >
+      {t.ctaBtn}
+    </button>
+  </div>
+
+  <div class="pt-4">
+    <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+      {t.formulaTitle}
+    </div>
+    <p class="font-sans text-xs text-slate-400 leading-relaxed">
+      {t.formulaText}
+    </p>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.querySelector<HTMLElement>('[data-shopify-cro-calc]');
+    if (!root || root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+
+    const isEn = root.dataset.lang === 'en';
+    const fields = {
+      sessions: root.querySelector<HTMLInputElement>('[data-field="sessions"]')!,
+      atc: root.querySelector<HTMLInputElement>('[data-field="atc"]')!,
+      checkout: root.querySelector<HTMLInputElement>('[data-field="checkout"]')!,
+      orders: root.querySelector<HTMLInputElement>('[data-field="orders"]')!,
+      aov: root.querySelector<HTMLInputElement>('[data-field="aov"]')!,
+      cogs: root.querySelector<HTMLInputElement>('[data-field="cogs"]')!,
+      fulfill: root.querySelector<HTMLInputElement>('[data-field="fulfill"]')!,
+      payFee: root.querySelector<HTMLInputElement>('[data-field="payFee"]')!,
+      returnRate: root.querySelector<HTMLInputElement>('[data-field="returnRate"]')!,
+      adSpend: root.querySelector<HTMLInputElement>('[data-field="adSpend"]')!,
+    };
+
+    const presets: Record<string, Record<keyof typeof fields, number>> = {
+      home: { sessions: 50000, atc: 3000, checkout: 1500, orders: 650, aov: 100, cogs: 26, fulfill: 11, payFee: 2.9, returnRate: 7.0, adSpend: 22000 },
+      cpg: { sessions: 80000, atc: 6400, checkout: 3200, orders: 1440, aov: 65, cogs: 14, fulfill: 8, payFee: 2.9, returnRate: 4.5, adSpend: 34000 },
+      gear: { sessions: 30000, atc: 1350, checkout: 600, orders: 270, aov: 280, cogs: 82, fulfill: 24, payFee: 3.1, returnRate: 9.0, adSpend: 25000 },
+    };
+
+    const fmtMoney = (n: number) => {
+      const sign = n < 0 ? '-' : '';
+      return `${sign}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
+    };
+    const fmtSignedMoney = (n: number) => {
+      const sign = n >= 0 ? '+' : '-';
+      return `${sign}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
+    };
+
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`);
+
+    let latestSummaryForForm = '';
+
+    function recalc() {
+      const sessions = Math.max(1, Number(fields.sessions.value) || 0);
+      const atc = Math.max(0, Number(fields.atc.value) || 0);
+      const checkout = Math.max(0, Number(fields.checkout.value) || 0);
+      const orders = Math.max(0, Number(fields.orders.value) || 0);
+      const aov = Math.max(0, Number(fields.aov.value) || 0);
+      const cogs = Math.max(0, Number(fields.cogs.value) || 0);
+      const fulfill = Math.max(0, Number(fields.fulfill.value) || 0);
+      const payFee = Math.max(0, Number(fields.payFee.value) || 0) / 100;
+      const returnRate = Math.max(0, Number(fields.returnRate.value) || 0) / 100;
+      const adSpend = Math.max(0, Number(fields.adSpend.value) || 0);
+
+      const cvr = (orders / sessions) * 100;
+      const atcRate = (atc / sessions) * 100;
+      const c2cRate = atc > 0 ? (checkout / atc) * 100 : 0;
+      const chkRate = checkout > 0 ? (orders / checkout) * 100 : 0;
+
+      const unitCm1 = aov * (1 - payFee - returnRate) - cogs - fulfill;
+      const cm1Pct = aov > 0 ? (unitCm1 / aov) * 100 : 0;
+      const beRoas = cm1Pct > 0 ? 100 / cm1Pct : 0;
+
+      const setTxt = (k: string, v: string) => {
+        const el = out(k);
+        if (el) el.textContent = v;
+      };
+
+      setTxt('unit-cm1', `${unitCm1 < 0 ? '-' : ''}$${Math.abs(unitCm1).toFixed(2)}`);
+      setTxt('cm1-pct', `${cm1Pct.toFixed(1)}%`);
+      setTxt('be-roas', beRoas > 0 ? `${beRoas.toFixed(2)}x` : 'N/A');
+      setTxt('cvr', `${cvr.toFixed(2)}%`);
+      setTxt('atc-rate', `${atcRate.toFixed(2)}%`);
+      setTxt('c2c-rate', `${c2cRate.toFixed(1)}%`);
+      setTxt('chk-rate', `${chkRate.toFixed(1)}%`);
+
+      const cvrBench = out('cvr-bench');
+      if (cvrBench) {
+        if (cvr >= 2.9) {
+          cvrBench.textContent = isEn ? 'Top 20% Tier (≥2.9%)' : '已达 Top 20% 梯队 (≥2.9%)';
+          cvrBench.className = 'font-sans text-[11px] text-emerald-400 mt-1';
+        } else if (cvr >= 1.4) {
+          cvrBench.textContent = isEn ? 'Above 1.4% Median' : '高于 2026 中位数 1.4%';
+          cvrBench.className = 'font-sans text-[11px] text-cyan-400 mt-1';
+        } else {
+          cvrBench.textContent = isEn ? 'Below 1.4% Median' : '低于 2026 中位数 1.4%';
+          cvrBench.className = 'font-sans text-[11px] text-rose-400 mt-1';
+        }
+      }
+
+      const atcBench = out('atc-bench');
+      if (atcBench) {
+        atcBench.textContent =
+          atcRate >= 7.3
+            ? isEn ? 'Above 7.3% Median' : '高于中位加购率 7.3%'
+            : isEn ? 'Below 7.3% Median' : '低于行业中位 7.3%';
+        atcBench.className = `font-sans text-[11px] mt-1 ${atcRate >= 7.3 ? 'text-emerald-400' : 'text-rose-400'}`;
+      }
+
+      const c2cBench = out('c2c-bench');
+      if (c2cBench) {
+        c2cBench.textContent =
+          c2cRate >= 45
+            ? isEn ? 'Healthy (≥45%)' : '处于健康区间 (≥45%)'
+            : isEn ? 'Cart Drop-off (<45%)' : '购物车流失偏高 (<45%)';
+        c2cBench.className = `font-sans text-[11px] mt-1 ${c2cRate >= 45 ? 'text-emerald-400' : 'text-rose-400'}`;
+      }
+
+      const chkBench = out('chk-bench');
+      if (chkBench) {
+        chkBench.textContent =
+          chkRate >= 47
+            ? isEn ? 'Above 47% Median' : '高于结账中位 47%'
+            : isEn ? 'Below 47% Median' : '低于结账中位 47%';
+        chkBench.className = `font-sans text-[11px] mt-1 ${chkRate >= 47 ? 'text-emerald-400' : 'text-rose-400'}`;
+      }
+
+      // Diagnose primary leak
+      const atcGap = (7.3 - atcRate) / 7.3;
+      const c2cGap = (50 - c2cRate) / 50;
+      const chkGap = (47 - chkRate) / 47;
+
+      const bText = out('bottleneck-text');
+      const bJump = root.querySelector<HTMLAnchorElement>('[data-out="bottleneck-jump"]');
+      let leakLabel = '';
+
+      if (unitCm1 <= 0) {
+        leakLabel = isEn ? 'Negative Unit Economics' : '单件边际贡献为负';
+        if (bText) {
+          bText.textContent = isEn
+            ? `Warning: Unit CM1 is ${fmtMoney(unitCm1)}. Fixing CVR alone cannot rescue negative unit margin—audit pricing, return loss, and 3PL costs first.`
+            : `财务预警：单件边际贡献 CM1 为 ${fmtMoney(unitCm1)}（每卖一单倒贴钱）。此时硬做 CRO 只会越卖越亏，必须先修定价、退货率与 3PL 成本。`;
+        }
+        if (bJump) bJump.href = '#section-profit';
+      } else if (atcGap >= c2cGap && atcGap >= chkGap && atcRate < 7.3) {
+        leakLabel = isEn ? 'PDP Value & Add-to-Cart Leak' : '商详页加购失血';
+        if (bText) {
+          bText.textContent = isEn
+            ? `Biggest leak is upstream PDP Add-to-Cart (${atcRate.toFixed(2)}% vs. 7.3% median). Check paid-ad message match, mobile load speed, above-the-fold clarity, and variant visuals before tweaking checkout.`
+            : `第一失血点在商品页加购环节（当前 ${atcRate.toFixed(2)}%，低于中位 7.3%）。先别折腾结账页：优先核查广告落地页一致性、移动端加载速度税，以及首屏 3 秒价值表达与 100px 证据链。`;
+        }
+        if (bJump) bJump.href = '#section-pdp';
+      } else if (chkGap >= c2cGap && chkRate < 47) {
+        leakLabel = isEn ? 'Checkout Completion & Trust Leak' : '结账临门一脚流失';
+        if (bText) {
+          bText.textContent = isEn
+            ? `Biggest leak is Checkout Completion (${chkRate.toFixed(1)}% vs. 47% median). Audit surprise shipping/duty fees (40% of Baymard abandonment), form-field bloat, Shop Pay / local wallets, and post-Aug 2026 Web Pixels.`
+            : `第一失血点在结账付款环节（封闭式完成率 ${chkRate.toFixed(1)}%，低于中位 47%）。重点排查结账最后一步冒出的隐性运费税费（Baymard 40% 元凶）、冗长表单、一键支付信任与弃购多渠道召回。`;
+        }
+        if (bJump) bJump.href = '#section-checkout';
+      } else if (c2cRate < 45) {
+        leakLabel = isEn ? 'Cart Drawer Friction' : '购物车到结账断层';
+        if (bText) {
+          bText.textContent = isEn
+            ? `Cart-to-Checkout rate (${c2cRate.toFixed(1)}%) signals friction inside the cart drawer—check aggressive upsell popups, unexpected shipping thresholds, or broken coupon fields.`
+            : `加购到结账转化偏低（${c2cRate.toFixed(1)}%），说明买家卡在购物车页：排查是否塞了过多加购弹窗、免邮门槛过高、运费不透明或显眼优惠码框逼走买家全网搜券。`;
+        }
+        if (bJump) bJump.href = '#section-checkout';
+      } else {
+        leakLabel = isEn ? 'Balanced Funnel — Ready for Controlled Scaling' : '漏斗整体健康，适合受控实验放量';
+        if (bText) {
+          bText.textContent = isEn
+            ? `All three core steps are near or above 2026 medians. Highest ROI now comes from structured Shopify Catalog feeds, AI config leak audits (Klaviyo/Flow), and high-margin bundle/AOV Rollouts tests.`
+            : `核心三段转化已接近或高于 2026 行业中位数。下一阶段最高回报来自 AI 审计隐性配置漏洞（如 Klaviyo 频控）、高毛利 Bundle/订阅设计，以及原生 Rollouts 受控实验放大单访客贡献毛利。`;
+        }
+        if (bJump) bJump.href = '#section-ai-audit';
+      }
+
+      // Leverage Table
+      const scenarios = [
+        { label: isEn ? `Current Baseline (${cvr.toFixed(2)}%)` : `当前基线 (${cvr.toFixed(2)}%)`, lift: 0, cls: '' },
+        { label: `+0.30% → ${(cvr + 0.3).toFixed(2)}%`, lift: 0.3, cls: 'bg-cyan-950/10' },
+        { label: `+0.60% → ${(cvr + 0.6).toFixed(2)}%`, lift: 0.6, cls: 'bg-cyan-950/15' },
+        { label: `+1.00% → ${(cvr + 1.0).toFixed(2)}%`, lift: 1.0, cls: 'bg-emerald-950/20' },
+      ];
+
+      const baseOrders = orders;
+      const baseCm3 = baseOrders * unitCm1 - adSpend;
+      const tbody = out('leverage-tbody');
+      if (tbody) {
+        tbody.innerHTML = scenarios
+          .map((sc, idx) => {
+            const scOrders = idx === 0 ? baseOrders : Math.round((sessions * (cvr + sc.lift)) / 100);
+            const scRev = scOrders * aov;
+            const scTotalCm1 = scOrders * unitCm1;
+            const scCm3 = scTotalCm1 - adSpend;
+            const deltaCm3 = scCm3 - baseCm3;
+            const poas = adSpend > 0 ? scTotalCm1 / adSpend : 0;
+            const cm3Color = scCm3 >= 0 ? 'text-emerald-300' : 'text-rose-400';
+            const deltaText = idx === 0 ? '—' : `${fmtSignedMoney(deltaCm3)}/${isEn ? 'mo' : '月'}`;
+            const deltaColor = idx === 0 ? 'text-slate-500' : deltaCm3 >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold';
+            const labelColor = idx === 0 ? 'text-slate-100' : idx === 3 ? 'text-emerald-300' : 'text-cyan-300';
+            return `<tr class="${sc.cls}">
+              <td class="py-3 px-3.5 font-semibold ${labelColor} whitespace-nowrap">${sc.label}</td>
+              <td class="py-3 px-3.5">${scOrders.toLocaleString('en-US')}</td>
+              <td class="py-3 px-3.5">${fmtMoney(scRev)}</td>
+              <td class="py-3 px-3.5 ${cm3Color} font-bold">${fmtMoney(scCm3)}</td>
+              <td class="py-3 px-3.5 ${deltaColor}">${deltaText}</td>
+              <td class="py-3 px-3.5">${adSpend > 0 ? `${poas.toFixed(2)}x` : '—'}</td>
+            </tr>`;
+          })
+          .join('');
+      }
+
+      const lift06Orders = Math.round((sessions * (cvr + 0.6)) / 100);
+      const lift06AnnualDelta = (lift06Orders - baseOrders) * unitCm1 * 12;
+      const annualEl = out('annual-summary');
+      if (annualEl) {
+        if (unitCm1 > 0) {
+          annualEl.textContent = isEn
+            ? `At your current traffic & margin, lifting CVR by +0.60% adds ~${fmtMoney(lift06AnnualDelta)}/year in pure post-return contribution profit without raising ad spend.`
+            : `按当前流量与毛利测算：不追加一分广告费，转化率只要提高 0.60 个百分点，一年就能多沉淀约 ${fmtMoney(lift06AnnualDelta)} 的扣退货后纯贡献毛利。`;
+        } else {
+          annualEl.textContent = isEn
+            ? 'Unit contribution margin is currently negative—repair pricing/return economics before scaling conversion.'
+            : '当前单件边际贡献为负，请先调整定价结构、退货损耗或履约成本，再投入转化率优化。';
+        }
+      }
+
+      latestSummaryForForm = isEn
+        ? `[Shopify CRO Calculator Snapshot]\nSessions: ${sessions.toLocaleString()} | CVR: ${cvr.toFixed(2)}% | ATC: ${atcRate.toFixed(2)}% | Cart->Checkout: ${c2cRate.toFixed(1)}% | Checkout->Order: ${chkRate.toFixed(1)}%\nAOV: $${aov} | Unit CM1: $${unitCm1.toFixed(2)} (${cm1Pct.toFixed(1)}%) | Ad Spend: $${adSpend.toLocaleString()}/mo\nPrimary Leak: ${leakLabel}\n\nWhat I want to review with Ran: `
+        : `【Shopify CRO 计算器诊断摘要】\n月会话：${sessions.toLocaleString()} | 全站转化率：${cvr.toFixed(2)}% | 加购率：${atcRate.toFixed(2)}% | 加购→结账：${c2cRate.toFixed(1)}% | 结账→付款：${chkRate.toFixed(1)}%\n客单价：$${aov} | 单件 CM1：$${unitCm1.toFixed(2)}（${cm1Pct.toFixed(1)}%）| 月固定广告费：$${adSpend.toLocaleString()}\n系统标定第一卡点：${leakLabel}\n\n我想重点复核的具体问题：`;
+    }
+
+    Object.values(fields).forEach((inp) => inp.addEventListener('input', recalc));
+
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset;
+        if (!key || !presets[key]) return;
+        const p = presets[key];
+        (Object.keys(p) as Array<keyof typeof fields>).forEach((k) => {
+          fields[k].value = String(p[k]);
+        });
+        recalc();
+      });
+    });
+
+    const sendBtn = root.querySelector<HTMLButtonElement>('[data-action="send-to-consult"]');
+    sendBtn?.addEventListener('click', () => {
+      const target = document.getElementById('guide-consult');
+      const msgBox = target?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+      if (msgBox && latestSummaryForForm) {
+        msgBox.value = latestSummaryForForm;
+        msgBox.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => msgBox?.focus(), 450);
+    });
+
+    recalc();
+  })();
+</script>

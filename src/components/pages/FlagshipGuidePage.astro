@@ -1,0 +1,605 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ShopifyCroCalculator from '../guides/ShopifyCroCalculator.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getEssaySlug, getLocalizedPath, type Lang } from '../../utils/i18n';
+import { MODULE_AEO_MAP, MODULE_ROUTE_META } from '../../data/aeoTheoryMap';
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  lang?: Lang;
+}
+
+const { guide, lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const { Content, headings } = await render(guide);
+
+const slug = guide.id.replace(/^en\//, '');
+const guidePath = getLocalizedPath(`/guides/${slug}`, lang);
+const guidesIndexPath = getLocalizedPath('/guides', lang);
+const homePath = getLocalizedPath('/', lang);
+const aboutPath = getLocalizedPath('/about', lang);
+const essaysIndexPath = getLocalizedPath('/essays', lang);
+
+const guideUrl = `https://ranbrandos.com${guidePath}`;
+const publishDateIso = new Date(guide.data.pubDate).toISOString();
+const updatedDateIso = new Date(guide.data.updatedDate || guide.data.pubDate).toISOString();
+
+const aeoProfile = MODULE_AEO_MAP[guide.data.module] || MODULE_AEO_MAP.M5;
+const parentModuleMeta = MODULE_ROUTE_META[guide.data.module];
+const parentModuleHref = parentModuleMeta ? getLocalizedPath(`/modules/${parentModuleMeta.slug}`, lang) : null;
+
+const allEssays = (await getCollection('essays')).filter((e) => e.data.lang === lang);
+const relatedMap = new Map(allEssays.map((e) => [getEssaySlug(e), e]));
+const relatedEssays = (guide.data.relatedEssaySlugs || [])
+  .map((s) => relatedMap.get(s))
+  .filter((e): e is CollectionEntry<'essays'> => Boolean(e))
+  .slice(0, 6);
+
+const tocHeadings = (headings || []).filter((h) => h.depth === 2);
+const rawWordCount = (guide.body || '').replace(/```[\s\S]*?```/g, '').trim().length;
+
+const toneClasses: Record<string, string> = {
+  cyan: 'border-cyan-500/35 bg-cyan-950/20 text-cyan-300',
+  emerald: 'border-emerald-500/35 bg-emerald-950/20 text-emerald-300',
+  rose: 'border-rose-500/35 bg-rose-950/20 text-rose-300',
+  amber: 'border-amber-500/35 bg-amber-950/20 text-amber-300',
+};
+
+const schemaGraph: Record<string, any>[] = [
+  {
+    '@type': ['TechArticle', 'ScholarlyArticle'],
+    '@id': `${guideUrl}#guide`,
+    headline: guide.data.title,
+    alternativeHeadline: guide.data.seoTitle,
+    description: guide.data.seoDescription,
+    image: `https://ranbrandos.com${guide.data.coverImage}`,
+    datePublished: publishDateIso,
+    dateModified: updatedDateIso,
+    mainEntityOfPage: guideUrl,
+    inLanguage: isEn ? 'en' : 'zh-CN',
+    isAccessibleForFree: true,
+    proficiencyLevel: 'Expert',
+    wordCount: rawWordCount,
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['header h1', '[data-aeo-brief]'],
+    },
+    author: {
+      '@type': 'Person',
+      '@id': 'https://ranbrandos.com/#founder',
+      name: isEn ? 'Ran Zhong' : '钟然 (Ran)',
+      url: `https://ranbrandos.com${aboutPath}`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://ranbrandos.com/#organization',
+      name: isEn ? 'BrandOS Lab™' : '品牌科学实验室™ (BRANDOS LAB™)',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://ranbrandos.com/brandos-logo.svg',
+      },
+    },
+    about: aeoProfile.theories.map((t) => ({
+      '@type': 'Thing',
+      name: isEn ? t.nameEn : t.nameZh,
+      ...(t.sameAs ? { sameAs: t.sameAs } : {}),
+    })),
+    citation: (guide.data.citations || []).slice(0, 6).map((c) => ({
+      '@type': 'CreativeWork',
+      name: c.name,
+      ...(c.author ? { author: { '@type': 'Organization', name: c.author } } : {}),
+      ...(c.year ? { datePublished: c.year } : {}),
+      url: c.url,
+    })),
+    articleSection: tocHeadings.map((h) => h.text),
+    keywords: guide.data.tags,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${guideUrl}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : '首页', item: `https://ranbrandos.com${homePath}` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: isEn ? 'Flagship Guides' : '品牌出海深度指南',
+        item: `https://ranbrandos.com${guidesIndexPath}`,
+      },
+      { '@type': 'ListItem', position: 3, name: guide.data.title, item: guideUrl },
+    ],
+  },
+];
+
+if (guide.data.calculatorType === 'shopify-cro') {
+  schemaGraph.push({
+    '@type': 'SoftwareApplication',
+    '@id': `${guideUrl}#calculator`,
+    name: isEn
+      ? 'Shopify Funnel Leak & Contribution-Margin Leverage Calculator'
+      : 'Shopify 转化漏斗失血诊断与利润杠杆计算器',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web Browser',
+    url: `${guideUrl}#cro-calculator`,
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    creator: { '@id': 'https://ranbrandos.com/#organization' },
+    description: isEn
+      ? 'Free client-side Shopify CRO funnel diagnostic and post-return CM3 profit leverage calculator benchmarked against Littledata 2026.'
+      : '免费纯前端 Shopify 独立站转化漏斗与扣退货后净贡献毛利（CM3）测算工具，内置 Littledata 2026 基准对比。',
+  });
+}
+
+if (guide.data.faqs && guide.data.faqs.length > 0) {
+  schemaGraph.push({
+    '@type': 'FAQPage',
+    '@id': `${guideUrl}#faq`,
+    inLanguage: isEn ? 'en' : 'zh-CN',
+    mainEntity: guide.data.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+const customSchema = {
+  '@context': 'https://schema.org',
+  '@graph': schemaGraph,
+};
+---
+
+<Layout
+  lang={lang}
+  title={guide.data.seoTitle}
+  description={guide.data.seoDescription}
+  image={guide.data.coverImage}
+  type="article"
+  publishDate={publishDateIso}
+  customSchema={customSchema}
+>
+  <!-- Top Reading Progress Bar -->
+  <div
+    id="reading-progress"
+    class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 z-[100] transition-all duration-75"
+    style="width: 0%;"
+  ></div>
+
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-10 sm:py-16 relative z-10">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 uppercase tracking-widest mb-8">
+      <a href={homePath} class="hover:text-cyan-400 transition-colors">BRANDOS LAB™</a>
+      <span>/</span>
+      <a href={guidesIndexPath} class="hover:text-cyan-400 transition-colors">{isEn ? 'FLAGSHIP GUIDES' : '深度指南'}</a>
+      <span>/</span>
+      <span class="text-cyan-400">GUIDE {guide.data.guideNumber}</span>
+    </nav>
+
+    <!-- CXL-Inspired Dual-Track Hero -->
+    <header class="border-b border-[#232B3E] pb-10 mb-10">
+      <div class="flex flex-wrap items-center gap-3 mb-5">
+        <span class="font-mono text-[11px] font-extrabold px-3 py-1 rounded uppercase tracking-[0.16em] border border-cyan-500/45 bg-cyan-950/40 text-cyan-300">
+          {guide.data.categoryLabel}
+        </span>
+        <span class="font-mono text-xs text-slate-400">
+          ⏱ {guide.data.readingTime}
+        </span>
+        <span class="font-mono text-xs text-slate-500">
+          • {isEn ? 'Updated:' : '数据校准：'}{updatedDateIso.slice(0, 10)}
+        </span>
+        <span class="font-mono text-xs text-slate-400 sm:ml-auto">
+          {isEn ? 'Author: ' : '作者：'}<a href={aboutPath} class="text-slate-200 font-bold hover:text-cyan-400 transition-colors">{guide.data.author}</a>
+        </span>
+      </div>
+
+      <h1 class="font-sans font-black text-2xl sm:text-4xl md:text-[46px] text-slate-100 leading-[1.18] tracking-tight mb-4">
+        {guide.data.title}
+      </h1>
+
+      {guide.data.subtitle && (
+        <p class="font-mono text-xs sm:text-sm text-slate-400 mb-6 tracking-wide">
+          {guide.data.subtitle}
+        </p>
+      )}
+
+      <!-- 50-Word AED Core Answer Box -->
+      <div data-aeo-brief class="bg-[#111622] border-l-4 border-cyan-400 p-5 sm:p-6 rounded-r-2xl border-y border-r border-[#232B3E] shadow-xl mb-7">
+        <div class="font-mono text-[11px] text-cyan-400 font-bold uppercase tracking-[0.16em] mb-2">
+          {isEn ? 'CORE ANSWER // 2026 EMPIRICAL VERDICT' : '核心结论 // 30 秒先看清账本'}
+        </div>
+        <p class="font-sans text-sm sm:text-base text-slate-200 leading-relaxed">
+          {guide.data.description}
+        </p>
+      </div>
+
+      <!-- 4-Stat Benchmark Evidence Strip -->
+      {guide.data.benchmarks.length > 0 && (
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
+          {guide.data.benchmarks.map((b) => (
+            <div class={`rounded-xl border p-4 ${toneClasses[b.tone] || toneClasses.cyan}`}>
+              <div class="font-mono text-xl sm:text-2xl font-black tracking-tight mb-1">{b.value}</div>
+              <div class="font-sans text-xs text-slate-200 font-semibold leading-snug mb-1">{b.label}</div>
+              <div class="font-mono text-[10px] text-slate-400">{b.source}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <!-- Dual-Track Action Buttons -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3.5">
+        {guide.data.calculatorType !== 'none' && (
+          <a
+            href="#cro-calculator"
+            class="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all shadow-[0_0_28px_rgba(0,242,254,0.25)]"
+          >
+            {isEn ? 'Run Free Funnel & Profit Calculator ↓' : '免费诊断我的独立站漏斗 ↓'}
+          </a>
+        )}
+        <a
+          href="#guide-consult"
+          class="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-xl border border-[#3B4866] bg-[#111622] hover:border-cyan-400 text-slate-100 hover:text-cyan-300 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all"
+        >
+          {isEn ? 'Book 30-Min 1-on-1 Funnel Audit →' : '预约 30 分钟 1 对 1 漏斗诊断 →'}
+        </a>
+        <span class="font-sans text-xs text-slate-500 sm:ml-2">
+          {isEn ? 'Personal reply by Ran · No sales reps · Real-product DTC teams only' : '钟然本人回复 · 不转销售 · 仅面向真实产品出海团队'}
+        </span>
+      </div>
+    </header>
+
+    <!-- Before vs After Contrast Card -->
+    {guide.data.beforeAfter && (
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+        <div class="rounded-2xl border border-rose-500/30 bg-rose-950/15 p-5 sm:p-6">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-rose-400 mb-3">
+            {guide.data.beforeAfter.beforeTitle}
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            {guide.data.beforeAfter.beforeItems.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-rose-400 font-mono font-bold mt-0.5">✕</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-cyan-500/35 bg-[#111622] p-5 sm:p-6 shadow-[0_0_30px_rgba(0,242,254,0.06)]">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-400 mb-3">
+            {guide.data.beforeAfter.afterTitle}
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+            {guide.data.beforeAfter.afterItems.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- Cover Visual -->
+    <figure class="mb-10">
+      <img
+        src={guide.data.coverImage}
+        alt={guide.data.coverAlt}
+        width="1200"
+        height="630"
+        loading="eager"
+        decoding="async"
+        class="w-full h-auto rounded-2xl border border-[#232B3E] bg-[#09090B]"
+      />
+    </figure>
+
+    <!-- Interactive Workbench -->
+    {guide.data.calculatorType === 'shopify-cro' && <ShopifyCroCalculator lang={lang} />}
+
+    <!-- Main Two-Column Reading Area -->
+    <div class="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start mt-12">
+      <!-- Left Sticky Sidebar TOC + Light Consult Card -->
+      <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-24 space-y-5">
+        <div class="rounded-2xl border border-[#232B3E] bg-[#111622] p-5">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3 pb-2.5 border-b border-[#232B3E]">
+            {isEn ? 'GUIDE CHAPTERS' : '全篇实战目录'}
+          </div>
+          <nav aria-label="Table of contents" class="space-y-2">
+            {tocHeadings.map((h, idx) => (
+              <a
+                href={`#${h.slug}`}
+                class="block text-xs sm:text-[13px] text-slate-400 hover:text-cyan-300 leading-snug py-1 transition-colors"
+              >
+                <span class="font-mono text-[11px] text-slate-600 mr-1.5">0{idx + 1}</span>
+                {h.text}
+              </a>
+            ))}
+          </nav>
+          {guide.data.calculatorType !== 'none' && (
+            <div class="mt-4 pt-3.5 border-t border-[#232B3E]">
+              <a
+                href="#cro-calculator"
+                class="block w-full text-center py-2 px-3 rounded-lg border border-cyan-500/40 bg-cyan-950/30 hover:bg-cyan-950/60 font-mono text-[11px] font-bold text-cyan-300 transition-colors"
+              >
+                {isEn ? '↗ Open Profit Calculator' : '↗ 回到漏斗与利润计算器'}
+              </a>
+            </div>
+          )}
+        </div>
+
+        <div class="hidden lg:block rounded-2xl border border-[#232B3E] bg-[#0C101A] p-5">
+          <div class="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-emerald-400 mb-2">
+            {isEn ? '1-ON-1 FUNNEL REVIEW' : '真实账本 1 对 1 复核'}
+          </div>
+          <p class="font-sans text-xs text-slate-300 leading-relaxed mb-4">
+            {isEn
+              ? 'Bring your Shopify, GA4, and ad dashboard numbers. We isolate the top 3 profit-verified CRO fixes before you spend another dollar on ads.'
+              : '带上你的 Shopify、GA4 和广告后台数据，先算清退货后的贡献毛利，再锁定最值得优先测的 3 个漏斗卡点。'}
+          </p>
+          <a
+            href="#guide-consult"
+            class="block w-full text-center py-2.5 px-3 rounded-lg bg-slate-100 hover:bg-cyan-300 text-[#030712] font-mono text-[11px] font-extrabold uppercase tracking-wider transition-colors"
+          >
+            {isEn ? 'Book Audit →' : '预约独立站诊断 →'}
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Editorial Prose -->
+      <article class="min-w-0 flex-1 max-w-[76ch] w-full">
+        <div class="prose-custom">
+          <Content />
+        </div>
+      </article>
+    </div>
+
+    <!-- Author Proof Card -->
+    <section class="mt-16 pt-12 border-t border-[#232B3E]">
+      <div class="rounded-2xl border border-[#232B3E] bg-[#111622] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="min-w-0 max-w-2xl">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-2">
+            {isEn ? 'AUTHOR & RESEARCH LEAD' : '作者与研究实证背书'}
+          </div>
+          <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 mb-2">
+            {isEn ? 'Ran Zhong · Founder of BrandOS Lab™' : '钟然 (Ran) · BrandOS Lab™ 发起人'}
+          </h2>
+          <p class="font-sans text-sm text-slate-300 leading-relaxed mb-4">
+            {isEn
+              ? '12 years across US–China commerce and U.S. omnichannel marketing (Amazon, DTC, Home Depot, Lowe’s). M.S. in Digital Marketing & Media (Yeshiva University), Dual B.S. in Computer Networking & International Trade, IIBA® CBAP®, PDMA NPDP, Google Data/Marketing/AI, and Amazon Ads Advanced / AMC certified.'
+              : '12 年中美贸易与美国本土全渠道营销实践（覆盖 Amazon、DTC 独立站及 Home Depot、Lowe’s 线下体系）。美国 Yeshiva University 数字营销与媒体硕士、计算机网络与国贸双学士，持 IIBA® CBAP®、NPDP、Google 数据/营销/AI 及 Amazon Ads Advanced / AMC 认证。'}
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+            <a
+              href="https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded border border-cyan-500/40 bg-cyan-950/30 text-cyan-300 hover:border-cyan-300 transition-colors"
+            >
+              IIBA® CBAP® ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/zhongran/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded border border-[#232B3E] bg-[#09090B] text-slate-300 hover:border-cyan-400 transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={aboutPath}
+              class="px-2.5 py-1 rounded border border-[#232B3E] bg-[#09090B] text-slate-300 hover:border-cyan-400 transition-colors"
+            >
+              {isEn ? 'Full Track Record →' : '查看完整履历与案例 →'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Way Collaboration Fit Filter -->
+    {guide.data.fitList && (
+      <section class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-emerald-500/35 bg-emerald-950/15 p-6">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-[0.16em] text-emerald-400 mb-3">
+            {guide.data.fitList.goodTitle}
+          </h3>
+          <ul class="space-y-2 text-sm text-slate-200 leading-relaxed">
+            {guide.data.fitList.goodItems.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-[#232B3E] bg-[#0B0F19] p-6">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-3">
+            {guide.data.fitList.notTitle}
+          </h3>
+          <ul class="space-y-2 text-sm text-slate-400 leading-relaxed">
+            {guide.data.fitList.notItems.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-slate-500 font-mono font-bold mt-0.5">—</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- Direct Consultation Hub (Zero external form dependency, safe on production main) -->
+    <section id="guide-consult" class="mt-12 scroll-mt-24">
+      <div class="rounded-2xl border border-cyan-500/35 bg-gradient-to-br from-[#111622] via-[#0D1322] to-[#09090B] p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
+        <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-2">
+          {isEn ? 'DIRECT ADVISORY // 1-ON-1 FUNNEL & MARGIN AUDIT' : '1 对 1 漏斗与利润复核 // 创始人亲自回复'}
+        </div>
+        <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-snug mb-2">
+          {isEn
+            ? 'Bring Your Real Shopify, GA4 & Margin Numbers'
+            : '带上你的 Shopify、GA4 和广告账本，先锁定最值钱的 3 个修复点'}
+        </h2>
+        <p class="font-sans text-sm text-slate-300 leading-relaxed mb-5 max-w-3xl">
+          {isEn
+            ? 'Before adding another dollar of ad spend, send your funnel snapshot or bottleneck directly to Ran. No sales reps, no automated drip spam—every note is reviewed personally.'
+            : '在追加下一笔广告预算之前，把你的品类、月访客和漏斗卡点直接发给我。不转销售、不进营销群发列表，每封咨询均由钟然本人亲自阅读并邮件回复。'}
+        </p>
+
+        <label class="block mb-4">
+          <span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            {isEn ? 'Diagnostic Snapshot (Auto-filled from Calculator · Editable)' : '诊断摘要草稿（可从上方计算器一键带入，也可直接编辑）'}
+          </span>
+          <textarea
+            name="message"
+            rows="4"
+            placeholder={isEn
+              ? 'e.g. Category, monthly sessions, current CVR/AOV, main channel (Shopify / Amazon), and the #1 bottleneck you want audited...'
+              : '例如：产品品类、月会话与当前转化率/客单价、主要渠道（Shopify / 亚马逊），以及目前最卡壳的 1 个经营问题...'}
+            class="w-full rounded-xl border border-[#232B3E] bg-[#09090B] px-4 py-3 font-sans text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+          ></textarea>
+        </label>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            data-mailto-consult
+            href={isEn
+              ? 'mailto:ranzhongus@icloud.com?subject=Shopify%20AI%20CRO%20Funnel%20Audit%20Inquiry'
+              : 'mailto:ranzhongus@icloud.com?subject=Shopify%20%E7%8B%AC%E7%AB%8B%E7%AB%99%20CRO%20%E6%BC%8F%E6%96%97%E8%AF%8A%E6%96%AD%E5%92%A8%E8%AF%A2'}
+            class="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all shadow-[0_0_24px_rgba(0,242,254,0.25)]"
+          >
+            {isEn ? 'Email Diagnostic to Ran →' : '带摘要直接发邮件预约 →'}
+          </a>
+          <button
+            type="button"
+            data-copy-snapshot
+            class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#3B4866] bg-[#111622] hover:border-cyan-400 text-slate-200 hover:text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+          >
+            {isEn ? 'Copy Summary' : '复制诊断摘要'}
+          </button>
+          <a
+            href={aboutPath}
+            class="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 font-mono text-xs text-slate-400 hover:text-cyan-300 transition-colors"
+          >
+            {isEn ? 'Or Contact via About Page ↗' : '或前往关于页联系 ↗'}
+          </a>
+        </div>
+        <div class="mt-3 font-mono text-[11px] text-slate-500">
+          {isEn ? 'Direct Email: ranzhongus@icloud.com' : '直达咨询邮箱：ranzhongus@icloud.com'}
+        </div>
+      </div>
+    </section>
+
+    <!-- Hub-and-Spoke Related Reading -->
+    {relatedEssays.length > 0 && (
+      <section class="mt-14 pt-12 border-t border-[#232B3E]">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-1.5">
+              {isEn ? 'TOPIC CLUSTER // DEEP-DIVE SPOKES' : '专题延展 // 底层机制与分模块拆账'}
+            </div>
+            <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100">
+              {isEn ? 'Continue Reading Across the BrandOS System' : '配合本指南延伸精读的品牌笔记'}
+            </h2>
+          </div>
+          <div class="flex gap-3 font-mono text-xs">
+            {parentModuleHref && (
+              <a href={parentModuleHref} class="text-cyan-400 hover:text-cyan-300 transition-colors">
+                {isEn ? 'Explore M5 Module →' : '查看 M5 转化模块 →'}
+              </a>
+            )}
+            <a href={essaysIndexPath} class="text-slate-400 hover:text-cyan-300 transition-colors">
+              {isEn ? 'All Brand Notes →' : '查阅品牌笔记 ↗'}
+            </a>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {relatedEssays.map((essay) => {
+            const eSlug = getEssaySlug(essay);
+            const eHref = getLocalizedPath(`/essays/${eSlug}`, lang);
+            return (
+              <a
+                href={eHref}
+                class="group flex flex-col justify-between h-full rounded-xl border border-[#232B3E] bg-[#111622] hover:border-cyan-400/55 p-5 transition-all"
+              >
+                <div>
+                  <span class="inline-block font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400 mb-2">
+                    {essay.data.module} · {essay.data.moduleName}
+                  </span>
+                  <h3 class="font-sans font-bold text-sm sm:text-[15px] text-slate-100 group-hover:text-cyan-300 leading-snug mb-2 transition-colors">
+                    {essay.data.title}
+                  </h3>
+                  <p class="font-sans text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                    {essay.data.description}
+                  </p>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-cyan-400 mt-4 inline-block group-hover:translate-x-1 transition-transform">
+                  {isEn ? 'Read Essay →' : '阅读全文 →'}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>
+
+<script>
+  (() => {
+    const bar = document.getElementById('reading-progress');
+    if (!bar) return;
+    let ticking = false;
+    const update = () => {
+      const h = document.documentElement;
+      const total = h.scrollHeight - h.clientHeight;
+      const pct = total > 0 ? Math.min(100, Math.max(0, (h.scrollTop / total) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    const consultSection = document.getElementById('guide-consult');
+    const msgBox = consultSection?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    const mailtoLink = consultSection?.querySelector<HTMLAnchorElement>('[data-mailto-consult]');
+    const copyBtn = consultSection?.querySelector<HTMLButtonElement>('[data-copy-snapshot]');
+    const isEnPage = document.documentElement.lang === 'en';
+    const subject = isEnPage
+      ? 'Shopify AI CRO Funnel Audit Inquiry'
+      : 'Shopify 独立站 CRO 漏斗诊断咨询';
+
+    const syncMailto = () => {
+      if (!mailtoLink || !msgBox) return;
+      const body = msgBox.value.trim();
+      mailtoLink.href = `mailto:ranzhongus@icloud.com?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+    };
+
+    msgBox?.addEventListener('input', syncMailto);
+    copyBtn?.addEventListener('click', async () => {
+      if (!msgBox || !copyBtn) return;
+      const text = msgBox.value.trim() || (isEnPage ? 'Shopify AI CRO Audit Inquiry' : 'Shopify 独立站 CRO 诊断咨询');
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = isEnPage ? 'Copied ✓' : '已复制 ✓';
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      } catch {}
+    });
+  })();
+</script>

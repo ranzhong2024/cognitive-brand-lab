@@ -1,0 +1,16 @@
+---
+import FlagshipGuidePage from '../../components/pages/FlagshipGuidePage.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides')).filter((g) => g.data.lang === 'zh');
+  return guides.map((guide) => ({
+    params: { slug: guide.id.replace(/^en\//, '') },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+---
+
+<FlagshipGuidePage guide={guide} lang="zh" />
