@@ -19,7 +19,8 @@
   - `publishDate?: string`
   - `currentPath?: string` (`Astro.url.pathname`)
   - `customSchema?: Record<string, any>`
-- **Reuse Rule**: Mandatory wrapper for **100% of pages**. Never duplicate `<html>` / `<head>` outside `Layout.astro`.
+  - `noindex?: boolean` (`false`; when `true`, renders `<meta name="robots" content="noindex, nofollow" />`)
+- **Reuse Rule**: Mandatory wrapper for **100% of pages**. Never duplicate `<html>` / `<head>` outside `Layout.astro`. Preserves anti-copy listeners on editorial copy while permitting normal selection/shortcuts inside `input`, `textarea`, `select`, and `[contenteditable="true"]`.
 
 ### 1.2 `Header.astro`
 - **Path**: `src/components/Header.astro`
@@ -29,13 +30,13 @@
 
 ### 1.3 `MobileDrawer.astro`
 - **Path**: `src/components/MobileDrawer.astro`
-- **Purpose**: Off-canvas mobile navigation drawer (`w-[85%] max-w-[360px] z-[100]`) toggled by `#open-drawer-btn` and closed by `#close-drawer-btn`, backdrop click, or `.drawer-link` click. Includes language switcher, 3 main nav links, `M1`–`M6` quick-jump grid, and `Consult Founder` `mailto:` button.
+- **Purpose**: Off-canvas mobile navigation drawer (`w-[85%] max-w-[360px] z-[100]`) toggled by `#open-drawer-btn` and closed by `#close-drawer-btn`, backdrop click, or `.drawer-link` click. Includes language switcher, 3 main nav links, `M1`–`M6` quick-jump grid, and `Consult Founder` CTA routing to `/about/#connect-ran` (or `/en/about/#connect-ran`).
 - **Props**: `lang?: Lang`, `currentPath?: string`
 - **Reuse Rule**: Loaded exclusively by `Layout.astro`. Keep close button `w-11 h-11` (`44×44px`).
 
 ### 1.4 `Footer.astro`
 - **Path**: `src/components/Footer.astro`
-- **Purpose**: Global 12-column dark footer (`bg-[#0A0D14] border-t border-[#232B3E] py-16`) with BrandOS manifesto, `POWERED BY BrandOS™ ARCHITECTURE` tag, quick links (`/essays/`, `/about/`, `mailto:ranzhongus@icloud.com`), copyright, and telemetry strip (`LATENCY: 0.04ms • CLS: 0.000 • AEO SEMANTIC INDEXED`).
+- **Purpose**: Global 12-column dark footer (`bg-[#0A0D14] border-t border-[#232B3E] py-16`) with BrandOS manifesto, `POWERED BY BrandOS™ ARCHITECTURE` tag, quick links (`/essays/`, `/about/`, `/about/#connect-ran` consultation link, `mailto:contact@ranbrandos.com`), copyright, and telemetry strip (`LATENCY: 0.04ms • CLS: 0.000 • AEO SEMANTIC INDEXED`).
 - **Props**: `lang?: Lang`
 - **Reuse Rule**: Loaded exclusively by `Layout.astro`.
 
@@ -73,6 +74,12 @@
 - **Props**: `number: string`, `title: string`, `desc: string`
 - **Where Used**: `ModuleDetailPage.astro`
 
+### 2.5 `ContactForm.astro`
+- **Path**: `src/components/ContactForm.astro`
+- **Purpose**: Bilingual Lab Dark lead-capture form (`advisory` vs `career` track toggle, name, email, optional brand/team, message, hidden honeypot) posting JSON to `POST /api/contact`, firing GA4 `contact_form_start` / `contact_form_submit_attempt` / `contact_form_submit_error`, storing `sessionStorage.brandos_lead_pending`, and redirecting to `/thank-you/` or `/en/thank-you/`.
+- **Props**: `lang?: Lang`, `sourcePage?: string`
+- **Where Used**: `AboutPage.astro` (`#connect-ran`)
+
 ### 2.5 Standby / Legacy Components (Implemented but Currently Unmounted)
 
 Do NOT delete these unless authorized, and verify whether they fit before mounting:
@@ -93,9 +100,9 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
   2. `<AntithesisMatrix />`
   3. `#brandos-matrix` anchor + `<BrandOSPipeline />`
   4. Unfakeable Empirical Foundations (3-column mentor grid: Michael Spence, Byron Sharp, Donald Rubin)
-  5. High-Impact Call to Action (`mailto:ranzhongus@icloud.com`)
+  5. High-Impact Call to Action (`/about/#connect-ran` or `/en/about/#connect-ran`)
   6. Section 6 `Brand Notes & Case Studies`: Featured Observation horizontal card (`featuredEssay`) + single newest `Dispatch` spotlight card (`latestDispatch = dispatchEssays[0]`).
-- **Standard CTA Copy Conventions**: Preserve established editorial button labels—`HomePage` (`查阅品牌笔记与实例观察 ↗` / `Read Brand Notes & Case Studies ↗`, `马上咨询` / `Consult Founder`, `阅读完整实例观察` / `Read Full Case Note`, `阅读最新一期 →` / `Read Latest Issue →`), `EssayCard` (`阅读全文` / `Read Full Case Note`), and `Footer` (`马上咨询 ✉` / `Consult Founder ✉`). Keep `mailto:ranzhongus@icloud.com` links intact.
+- **Standard CTA Copy Conventions**: Preserve established editorial button labels—`HomePage` (`查阅品牌笔记与实例观察 ↗` / `Read Brand Notes & Case Studies ↗`, `马上咨询` / `Consult Founder`, `阅读完整实例观察` / `Read Full Case Note`, `阅读最新一期 →` / `Read Latest Issue →`), `EssayCard` (`阅读全文` / `Read Full Case Note`), and `Footer` (`马上咨询 →` / `Consult Founder →` plus `contact@ranbrandos.com`). Primary consultation CTAs route to `/about/#connect-ran` (or `/en/about/#connect-ran`), while `#connect-ran` retains `mailto:ranzhongus@icloud.com` and `mailto:contact@ranbrandos.com` fallbacks.
 - **Critical Constraint**: Section 6 must NEVER render a 6-card `M1`–`M6` essay grid or stack multiple weekly dispatch issues.
 
 ### 3.2 `AboutPage.astro` (V4.0)
@@ -109,7 +116,7 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
   5. `#learning-in-public`: Chapter 07 — open research essay + 3 lab guardrails
   6. `#reading-paths`: Chapter 08 — 4 role-based 4-step reading path cards
   7. `#credentials`: Chapter 09 — official IIBA® CBAP badge link (`badges.iiba.org/...`), 2 Credly external links, LinkedIn button, static degrees & industry certs
-  8. `#connect-ran`: Chapter 10 — 4 collaboration pillars + dual `mailto:` CTAs (Advisory vs. Career) + bookmark prompt
+  8. `#connect-ran`: Chapter 10 — 4 collaboration pillars + `<ContactForm />` (Cloudflare `POST /api/contact` -> `/thank-you/` or `/en/thank-you/`) + dual `mailto:` fallback links (Advisory vs. Career) + `contact@ranbrandos.com` + bookmark prompt
 - **Analytics & DOM ID Lock**: Dispatches all 9 GA4 custom events via delegated `[data-ga-event]` listener + passive scroll depth tracker with `AbortController` cleanup. Do NOT rename `#about-page-root` (`data-lang`), `#featured-work` links, or the 8 tracked `data-section-id` anchors (`about-hero`, `career-journey`, `brandos-system`, `featured-work`, `learning-in-public`, `reading-paths`, `credentials`, `connect-ran`). Avoid clunky `"点击查看证书"` micro-copy on credential cards and keep non-Credly/non-IIBA certifications non-clickable without dead links.
 
 ### 3.3 `EssaysIndexPage.astro`
@@ -126,8 +133,8 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
   2. Breadcrumb (`BRANDOS LAB™ / BRAND NOTES / <module-or-category>`)
   3. Header (module/category badge, reading time, date, author, `<h1>`, `#data-aeo-brief` Executive Brief box)
   4. 12-column content grid: sticky 3-column `TOC` (`aside`, `lg:block`, depth `2/3/4` indentation) + 9-column `<article class="... min-w-0 max-w-[76ch] mx-auto w-full">` wrapping `<div class="prose-custom"><Content /></div>`
-  5. Author Dossier Card (`Ran` / `Ran (然)`)
-  6. Bottom Consultation CTA Box (`mailto:ranzhongus@icloud.com`)
+  5. Author Dossier Card (`Ran` / `钟然`)
+  6. Bottom Consultation CTA Box (`/about/#connect-ran` or `/en/about/#connect-ran`)
   7. Recommended Reading (`slice(0, 4)` scored by `relatedSlugs` -> same `module` -> `complementaryModules` -> shared tags) + parent module link + `Back to All Brand Notes` button.
 - **JSON-LD**: Emits `["TechArticle", "ScholarlyArticle", "BlogPosting"]`, merged `citations` (up to 6), `about` ontology + theory entities, `BreadcrumbList`, and `FAQPage` (when `essay.data.faqs` is non-empty).
 
@@ -136,6 +143,11 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
 - **Routes**: `/modules/<slug>/`, `/en/modules/<slug>/`
 - **Structure**: Breadcrumb, module header (`systemContext`, `<h1>`, description), 3-column `ENGINEERING PILLARS` grid using `<ModuleSectionCard />`, 2-column `RELATED BRAND NOTES` grid using `<EssayCard />` (filtered by `essay.data.module === id`), and `prevModule` / `nextModule` footer links.
 - **JSON-LD**: Emits `Course` (with `syllabusSections`, `hasPart`, `DefinedTerm` theories, `citations`), `BreadcrumbList`, and `FAQPage`.
+
+### 3.6 `ThankYouPage.astro`
+- **Path**: `src/components/pages/ThankYouPage.astro`
+- **Routes**: `/thank-you/`, `/en/thank-you/` (both `noindex={true}` and excluded from sitemap)
+- **Purpose**: Lead confirmation landing page for Google Ads URL conversion tracking (`URL contains thank-you`). Fires GA4 `generate_lead` once per submitted session (`sessionStorage.brandos_lead_pending`), displays expected reply timing + `contact@ranbrandos.com` follow-up option, and guides visitors back to Brand Notes, About, or Home.
 
 ---
 

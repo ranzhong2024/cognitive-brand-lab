@@ -20,6 +20,8 @@ const guidesIndexPath = getLocalizedPath('/guides', lang);
 const homePath = getLocalizedPath('/', lang);
 const aboutPath = getLocalizedPath('/about', lang);
 const essaysIndexPath = getLocalizedPath('/essays', lang);
+const displayAuthor = (a?: string) =>
+  isEn ? a || 'Ran' : !a || /^Ran\s*\(然\)$/i.test(a.trim()) ? '钟然' : a;
 
 const guideUrl = `https://ranbrandos.com${guidePath}`;
 const publishDateIso = new Date(guide.data.pubDate).toISOString();
@@ -68,7 +70,7 @@ const schemaGraph: Record<string, any>[] = [
     author: {
       '@type': 'Person',
       '@id': 'https://ranbrandos.com/#founder',
-      name: isEn ? 'Ran Zhong' : '钟然 (Ran)',
+      name: isEn ? 'Ran Zhong' : '钟然',
       url: `https://ranbrandos.com${aboutPath}`,
     },
     publisher: {
@@ -195,7 +197,7 @@ const customSchema = {
           • {isEn ? 'Updated:' : '数据校准：'}{updatedDateIso.slice(0, 10)}
         </span>
         <span class="font-mono text-xs text-slate-400 sm:ml-auto">
-          {isEn ? 'Author: ' : '作者：'}<a href={aboutPath} class="text-slate-200 font-bold hover:text-cyan-400 transition-colors">{guide.data.author}</a>
+          {isEn ? 'Author: ' : '作者：'}<a href={aboutPath} class="text-slate-200 font-bold hover:text-cyan-400 transition-colors">{displayAuthor(guide.data.author)}</a>
         </span>
       </div>
 
@@ -367,7 +369,7 @@ const customSchema = {
             {isEn ? 'AUTHOR & RESEARCH LEAD' : '作者与研究实证背书'}
           </div>
           <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-[1.45] mb-2">
-            {isEn ? 'Ran Zhong · Founder of BrandOS Lab™' : '钟然 (Ran) · BrandOS Lab™ 发起人'}
+            {isEn ? 'Ran Zhong · Founder of BrandOS Lab™' : '钟然 · BrandOS Lab™ 发起人'}
           </h2>
           <p class="font-sans text-sm text-slate-300 leading-relaxed mb-4">
             {isEn

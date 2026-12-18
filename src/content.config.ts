@@ -54,7 +54,7 @@ const guides = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     readingTime: z.string().default('22 分钟深度实战'),
-    author: z.string().default('Ran (然)'),
+    author: z.string().default('钟然'),
     lang: z.enum(['zh', 'en']).default('zh'),
     coverImage: z.string(),
     coverAlt: z.string(),

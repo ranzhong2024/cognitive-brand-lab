@@ -10,7 +10,7 @@ module: "M5"
 pubDate: 2026-12-18
 updatedDate: 2026-12-18
 readingTime: "约 24 分钟"
-author: "Ran (然)"
+author: "钟然"
 lang: "zh"
 coverImage: "/images/guides/cover-ai-shopify-cro-zh.svg"
 coverAlt: "2026 Shopify 独立站 AI 转化率优化实战指南封面：三层人机协同 CRO 架构与核心行业基准"

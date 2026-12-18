@@ -11,6 +11,8 @@ interface Props {
 
 const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
+const displayAuthor = (a?: string) =>
+  isEn ? a || 'Ran' : !a || /^Ran\s*\(然\)$/i.test(a.trim()) ? '钟然' : a;
 
 const homeCustomSchema = {
   "@type": "FAQPage",
@@ -439,7 +441,7 @@ const mailtoHref = isEn
                   ⏱ {featuredEssay.data.readingTime}
                 </span>
                 <span class="font-mono text-[11px] text-slate-500">
-                  • {isEn ? 'Author: ' : '作者：'}{featuredEssay.data.author || (isEn ? 'Ran' : 'Ran (然)')}
+                  • {isEn ? 'Author: ' : '作者：'}{displayAuthor(featuredEssay.data.author)}
                 </span>
               </div>
 

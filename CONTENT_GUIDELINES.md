@@ -36,7 +36,7 @@ tags:
   - "BrandOS"
   - "Core Topic"
 featured: false # Only true for the flagship BrandOS overview pinned/featured on HomePage
-author: "Ran (然)" # ZH: "Ran (然)" | EN: "Ran"
+author: "钟然" # ZH: "钟然" | EN: "Ran"
 lang: "zh" # Strictly "zh" at root or "en" inside src/data/essays/en/
 coverImage: "/images/essays/cover-<slug>-zh.svg" # EN uses -en.svg
 coverAlt: "Descriptive alt text aligned with language & key concepts"
@@ -120,7 +120,7 @@ Because Astro renders essays via Remark/CommonMark into `.prose-custom` without 
 
 ### 5.1 Frontend-Backend Separation Mandate
 
-- **Frontend (Visible Page)**: Pure editorial writing (`Stripe Press` discipline). No keyword-stuffed SEO boxes, no "What is X?" boilerplate filler, no visible FAQ blocks inside essay bodies.
+- **Frontend (Visible Page)**: Pure editorial writing (`Stripe Press` discipline). No keyword-stuffed SEO boxes, no "What is X?" boilerplate filler, no visible FAQ blocks inside essay Markdown.
 - **Backend (`<head>` JSON-LD + `public/llms.txt`)**: `EssayDetailPage.astro` + `AeoKnowledgeGraph.astro` automatically inject `TechArticle` / `ScholarlyArticle` / `BlogPosting`, `FAQPage`, `BreadcrumbList`, `DefinedTerm` (`about`), `speakable`, and up to 6 `citation` nodes.
 
 ### 5.2 SERP Metadata Budgets (`audit_site_aeo.mjs`)

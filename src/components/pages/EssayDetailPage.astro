@@ -18,6 +18,8 @@ const essayPath = getLocalizedPath(`/essays/${slug}`, lang);
 const essaysHomePath = getLocalizedPath('/essays', lang);
 const homePath = getLocalizedPath('/', lang);
 const aboutPath = getLocalizedPath('/about', lang);
+const displayAuthor = (a?: string) =>
+  isEn ? a || 'Ran' : !a || /^Ran\s*\(然\)$/i.test(a.trim()) ? '钟然' : a;
 
 const aeoProfile = MODULE_AEO_MAP[essay.data.module] || MODULE_AEO_MAP.BrandOS;
 const parentModuleMeta = MODULE_ROUTE_META[essay.data.module];
@@ -114,7 +116,7 @@ const articleSchema: Record<string, any> = {
       "author": {
         "@type": "Person",
         "@id": "https://ranbrandos.com/#founder",
-        "name": isEn ? "Ran Zhong" : "钟然 (Ran)",
+        "name": isEn ? "Ran Zhong" : "钟然",
         "jobTitle": "Principal BrandOS Architect & Founder",
         "url": `https://ranbrandos.com${aboutPath}`
       },
@@ -232,7 +234,7 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
           • {isEn ? 'Published:' : '发布日期：'}{publishDateIso.slice(0, 10)}
         </span>
         <span class="font-mono text-xs text-slate-400 ml-auto">
-          {isEn ? 'Author: ' : '作者：'}<strong class="text-slate-200">{essay.data.author || (isEn ? 'Ran' : 'Ran (然)')}</strong>
+          {isEn ? 'Author: ' : '作者：'}<strong class="text-slate-200">{displayAuthor(essay.data.author)}</strong>
         </span>
       </div>
 
@@ -291,7 +293,7 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
           </div>
           <div>
             <div class="flex items-center gap-3 mb-1.5">
-              <h4 class="font-bold text-lg text-slate-100">{isEn ? 'Ran' : 'Ran (然)'}</h4>
+              <h4 class="font-bold text-lg text-slate-100">{isEn ? 'Ran' : '钟然'}</h4>
               <span class="font-mono text-xs text-cyan-400 font-semibold bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800/40">
                 {isEn ? 'Principal BrandOS™ Architect' : 'BrandOS™ 首席架构师'}
               </span>
