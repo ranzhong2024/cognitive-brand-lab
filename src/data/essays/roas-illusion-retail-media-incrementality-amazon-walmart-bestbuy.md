@@ -147,4 +147,4 @@ relatedSlugs:
 ## 权威信源与延展阅读
 
 - **因果实验与财报依据**：[Blake, Nosko & Tadelis (2015) *Econometrica* eBay 付费搜索停投实验](https://doi.org/10.3982/ecta12423)、[Meta Open Source *GeoLift* 因果实验工具](https://facebookincubator.github.io/GeoLift/)、[SEC EDGAR 公开财报（Amazon / Walmart / Best Buy）](https://www.sec.gov/edgar/searchedgar/companysearch)。
-- **站内关联**：[M6 深度工程篇：GeoLift 因果实验与增量广告支出回报率（iROAS）](/essays/compounding-retention-causal-incrementality-lab/)、[M4 Meta Andromeda 投流与白标授权](/essays/algorithmic-resonance-creative-targeting-whitelisting/)、[第 5 篇：体验、库存与现金流后端真相](/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/)、[第 3 篇：Costco 到 Apple 老客分层账](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)。
+- **站内关联**：[旗舰指南 01：Shopify 独立站 AI 转化率优化（CRO）与漏斗算账](/guides/ai-shopify-cro/)、[M6 深度工程篇：GeoLift 因果实验与增量广告支出回报率（iROAS）](/essays/compounding-retention-causal-incrementality-lab/)、[M4 Meta Andromeda 投流与白标授权](/essays/algorithmic-resonance-creative-targeting-whitelisting/)、[第 5 篇：体验、库存与现金流后端真相](/essays/experience-inventory-cash-flow-starbucks-amazon-walmart/)、[第 3 篇：Costco 到 Apple 老客分层账](/essays/customer-value-tiered-pricing-costco-duolingo-apple/)。

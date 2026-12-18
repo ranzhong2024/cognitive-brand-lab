@@ -147,6 +147,34 @@ const mailtoHref = isEn
         ? 'Field-tested essays on BrandOS systems, Global AI Weekly briefings, and marketing growth—grounded in real earnings and first-principles logic.'
         : '聚焦 BrandOS 品牌体系、出海 AI 周报与营销增长实战案例。拒绝空洞口号，只写经得起财报与一线市场检验的硬核笔记。'}
       </p>
+
+      <!-- Flagship Guide Spotlight Strip -->
+      <div class="mt-6 rounded-xl border border-cyan-500/35 bg-gradient-to-r from-cyan-950/35 via-[#111622] to-[#111622] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="inline-block font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-cyan-400 mr-2">
+            {isEn ? 'NEW FLAGSHIP GUIDE 01' : '旗舰实战指南 01 · 附免费诊断工具'}
+          </span>
+          <span class="font-sans text-sm font-bold text-slate-100">
+            {isEn
+              ? '2026 AI-Powered Shopify CRO Playbook & Contribution-Margin Calculator'
+              : '2026 Shopify 独立站 AI 转化率优化（CRO）实战指南与漏斗利润计算器'}
+          </span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0 font-mono text-xs">
+          <a
+            href={getLocalizedPath('/guides/ai-shopify-cro', lang)}
+            class="px-3.5 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-extrabold transition-colors whitespace-nowrap"
+          >
+            {isEn ? 'Open Guide →' : '直达指南 →'}
+          </a>
+          <a
+            href={getLocalizedPath('/guides', lang)}
+            class="text-slate-400 hover:text-cyan-300 transition-colors whitespace-nowrap"
+          >
+            {isEn ? 'All Guides' : '全部指南'}
+          </a>
+        </div>
+      </div>
     </header>
 
     <!-- Sleek Filter Tabs & Compact Search -->
