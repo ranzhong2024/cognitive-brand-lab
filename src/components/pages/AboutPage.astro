@@ -131,7 +131,7 @@ const storyChapters: StoryChapter[] = isEn
         eyebrow: 'LIVING INSIDE U.S. BUYER CONTEXT',
         title: 'From Reading U.S. Consumer Spreadsheets to Living Inside U.S. Retail Context',
         paragraphs: [
-          'In early 2024, I moved to New York to pursue an M.S. in Digital Marketing & Media in North America. Returning to graduate study after nearly a decade of hands-on commerce meant bringing real operational questions into every seminar—while pressure-testing old habits against marketing science.',
+          'In early 2024, I moved to New York to pursue an M.S. in Digital Marketing & Media at Yeshiva University. Returning to graduate study after nearly a decade of hands-on commerce meant bringing real operational questions into every seminar—while pressure-testing old habits against marketing science.',
           'During that period, I joined the American Marketing Association (AMA) New York Chapter and interned with a New York-based service enterprise, applying analytics and acquisition strategy inside a domestic American business. Equally instructive was daily life in the U.S.: walking retail aisles, watching how local brands frame guarantees, and experiencing how cultural norms shape value perception. Localization is never mere translation; it is understanding when need arises, how buyers judge risk, and why trust closes the gap.',
         ],
         insightMyth: 'Amazon review mining and search-volume sheets capture how American consumers actually decide.',
@@ -193,7 +193,7 @@ const storyChapters: StoryChapter[] = isEn
         eyebrow: '从研究美国市场，到生活在美国市场',
         title: '从亚马逊后台的数据表格，走进美国消费者的真实货架与生活场景',
         paragraphs: [
-          '2024 年 1 月，我来到纽约攻读北美数字营销与媒体硕士。在积累多年一线经验后重新走进课堂，每一堂课都能带着真实商业问题与理论对话，也让我有机会重新审视过去习以为常的操作惯性。',
+          '2024 年 1 月，我来到纽约，在 Yeshiva University 攻读数字营销与媒体硕士。在积累多年一线经验后重新走进课堂，每一堂课都能带着真实商业问题与理论对话，也让我有机会重新审视过去习以为常的操作惯性。',
           '在纽约期间，我加入美国营销协会（AMA）纽约分会参与全年专业交流，并在一家纽约本土服务企业实习，将数字营销与数据分析应用于美国本地服务业增长。比课堂与办公室更深刻的，是生活在其中的观察：走进商超货架、看本土品牌广告、体会不同人群如何判断性价比与信任承诺。对中国出海企业而言，本地化远不止语言翻译——它意味着理解需求在什么情境被触发，以及信任如何最终成交。',
         ],
         insightMyth: '只要读懂亚马逊搜索词报告与评论情绪数据，就已经足够理解美国市场。',
@@ -1220,30 +1220,8 @@ const careerMailtoHref = isEn
             <!-- Interactive Tier-1 Verifiable Certificates -->
             <div class="space-y-3 mb-6">
               <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
-                {isEn ? 'VERIFIABLE CERTIFICATES (CLICK TO INSPECT)' : '可在线核验证书（点击查验官方徽章）'}
+                {isEn ? 'FEATURED CREDENTIALS' : '核心专业证书'}
               </div>
-
-              <a
-                href="https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ga-event="about_credential_click"
-                data-ga-params={gaParams({ credential_id: 'cbap_iiba_badge', verification_type: 'external_iiba_badge' })}
-                class="min-h-[44px] flex items-center justify-between bg-[#09090B] hover:bg-indigo-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-indigo-400/80 transition-all group"
-              >
-                <div class="flex items-center gap-3">
-                  <span class="text-indigo-400 font-mono font-bold text-[14px]">📐</span>
-                  <div>
-                    <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-indigo-300 transition-colors">
-                      CBAP® — Certified Business Analysis Professional
-                    </div>
-                    <div class="font-sans text-[12px] text-slate-400">
-                      {isEn ? 'International Institute of Business Analysis (IIBA®) • Official Badge' : 'IIBA® 国际注册商业分析师 • 官方数字徽章验证'}
-                    </div>
-                  </div>
-                </div>
-                <span class="text-indigo-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
-              </a>
 
               <a
                 href="https://www.credly.com/badges/0c72eefb-5343-4636-8a10-75aa12aa5cba/linked_in_profile"
@@ -1288,6 +1266,28 @@ const careerMailtoHref = isEn
                 </div>
                 <span class="text-emerald-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
               </a>
+
+              <a
+                href="https://badges.iiba.org/2b5056d0-34dc-4448-9c1d-81dcf55fa789#acc.mCBR3xrZ"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="about_credential_click"
+                data-ga-params={gaParams({ credential_id: 'cbap_iiba_badge', verification_type: 'external_iiba_badge' })}
+                class="min-h-[44px] flex items-center justify-between bg-[#09090B] hover:bg-indigo-950/30 p-3.5 rounded-xl border border-[#232B3E] hover:border-indigo-400/80 transition-all group"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="text-indigo-400 font-mono font-bold text-[14px]">📐</span>
+                  <div>
+                    <div class="font-sans font-bold text-[14px] text-slate-100 group-hover:text-indigo-300 transition-colors">
+                      CBAP® — Certified Business Analysis Professional
+                    </div>
+                    <div class="font-sans text-[12px] text-slate-400">
+                      {isEn ? 'International Institute of Business Analysis (IIBA®) • Official Badge' : 'IIBA® 国际注册商业分析师 • 官方数字徽章验证'}
+                    </div>
+                  </div>
+                </div>
+                <span class="text-indigo-400 font-mono text-[14px] group-hover:translate-x-1 transition-transform">↗</span>
+              </a>
             </div>
           </div>
 
@@ -1306,7 +1306,7 @@ const careerMailtoHref = isEn
             </div>
             <div class="bg-[#09090B] border border-[#232B3E] rounded-xl p-4">
               <div class="font-sans font-bold text-[14.5px] text-slate-100">
-                {isEn ? 'M.S. in Digital Marketing & Media (North America)' : '北美数字营销与媒体硕士'}
+                {isEn ? 'Yeshiva University · M.S. in Digital Marketing & Media' : 'Yeshiva University · 数字营销与媒体硕士'}
               </div>
               <div class="font-sans text-[12.5px] text-slate-400 mt-1">
                 {isEn ? 'Graduate focus on brand strategy, media analytics & U.S. consumer behavior' : 'Digital Marketing and Media · 专注品牌战略、媒体测量与北美消费洞察'}
@@ -1322,10 +1322,10 @@ const careerMailtoHref = isEn
             </div>
           </div>
 
-          <!-- Domain Certifications & Industry Association (Static Non-Clickable Cards) -->
+          <!-- Additional Credentials & Industry Association -->
           <div class="bg-[#111622] border border-[#232B3E] rounded-2xl p-6 flex-grow">
             <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-4">
-              {isEn ? 'PRODUCT, AI, RETAIL MEDIA & ASSOCIATION' : '产品管理、AI、零售媒体与行业协会'}
+              {isEn ? 'ADDITIONAL CREDENTIALS & ASSOCIATION' : '其他专业证书与行业协会'}
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
               <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
@@ -1334,10 +1334,28 @@ const careerMailtoHref = isEn
                   {isEn ? 'NPDP — New Product Development Professional' : 'NPDP — 国际注册新产品开发专业认证'}
                 </div>
               </div>
-              <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
+              <a
+                href="https://www.credly.com/badges/45f8b092-00d7-4487-9d30-bb0270b334cf/linked_in_profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="about_credential_click"
+                data-ga-params={gaParams({ credential_id: 'google_ai_essentials_credly', verification_type: 'external_credly' })}
+                class="min-h-[44px] block bg-[#09090B] border border-[#232B3E] hover:border-amber-400 rounded-lg px-3.5 py-2.5 transition-colors"
+              >
                 <div class="font-mono text-[10px] text-amber-400 font-bold uppercase">GOOGLE · APPLIED AI</div>
-                <div class="font-sans text-[13.5px] font-semibold text-slate-100">Google AI Essentials</div>
-              </div>
+                <div class="font-sans text-[13.5px] font-semibold text-slate-100">Google AI Essentials V1 ↗</div>
+              </a>
+              <a
+                href="https://www.linkedin.com/learning/certificates/af14ab1be9e8cd7cb2ce22ac2dff4cdceca84ba83904af37cdeeced5f14dc10d"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="about_credential_click"
+                data-ga-params={gaParams({ credential_id: 'mini_mba_linkedin_learning', verification_type: 'external_linkedin_learning' })}
+                class="min-h-[44px] block bg-[#09090B] border border-[#232B3E] hover:border-amber-400 rounded-lg px-3.5 py-2.5 transition-colors"
+              >
+                <div class="font-mono text-[10px] text-amber-400 font-bold uppercase">LINKEDIN LEARNING</div>
+                <div class="font-sans text-[13.5px] font-semibold text-slate-100">A Mini-MBA for Those Considering a Top MBA Program ↗</div>
+              </a>
               <div class="bg-[#09090B] border border-[#232B3E] rounded-lg px-3.5 py-2.5">
                 <div class="font-mono text-[10px] text-cyan-400 font-bold uppercase">AMAZON ADS · RETAIL MEDIA</div>
                 <div class="font-sans text-[13.5px] font-semibold text-slate-100">
