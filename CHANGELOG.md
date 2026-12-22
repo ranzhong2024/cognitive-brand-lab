@@ -5,6 +5,11 @@
 
 ---
 
+## [2026-12-22] Flagship Guide 02 · Cross-border brand launch
+
+- Added Chinese and English /guides/ai-brand-building/ pages, six original visuals per language and a browser-only first-batch calculator. K15 assumptions are illustrative.
+- Added launch-specific guide CTA, accessible answers and article, calculator and breadcrumb markup. Updated the guide index and llms.txt. Guide 01 retains its funnel workflow.
+
 ## Governance update — founder profile, production authorization and verification
 
 - AGENTS.md documents approved public education and featured credentials, centralizes release authorization, and scopes checks to the affected surface. Editorial and deployment guides reference those rules.

@@ -117,7 +117,9 @@ const collectionSchema = {
                 </div>
                 <div class="flex items-center justify-between pt-4 border-t border-[#232B3E]">
                   <span class="font-mono text-xs text-emerald-400">
-                    {g.data.calculatorType !== 'none'
+                    {g.data.calculatorType === 'launch'
+                      ? isEn ? 'First-batch Calculator' : '内置首批利润计算器'
+                      : g.data.calculatorType !== 'none'
                       ? isEn ? 'Includes Free Interactive Calculator' : '内置免费漏斗与利润计算器'
                       : isEn ? 'Full Playbook' : '完整实战指南'}
                   </span>

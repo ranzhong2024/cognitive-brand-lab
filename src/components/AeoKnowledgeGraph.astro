@@ -407,6 +407,11 @@ const websiteNode = {
   "inLanguage": isEn ? "en" : "zh-CN"
 };
 
+// A guide with its own TechArticle supplies the article and full breadcrumb.
+const guideArticle = customSchema?.['@graph']?.find((node: Record<string, any>) =>
+  node['@type'] === 'TechArticle' && node['@id'] === currentUrl + '#guide'
+);
+
 // 4. Current WebPage Node
 const pageNode: Record<string, any> = {
   "@type": type === 'article' ? "TechArticle" : "WebPage",
@@ -429,7 +434,11 @@ const pageNode: Record<string, any> = {
   }
 };
 
-if (type === 'article') {
+if (guideArticle) {
+  pageNode['@type'] = 'WebPage';
+  pageNode.mainEntity = { '@id': guideArticle['@id'] };
+  pageNode.breadcrumb = { '@id': currentUrl + '#breadcrumb' };
+} else if (type === 'article') {
   pageNode["headline"] = title;
   pageNode["author"] = { "@id": founderId };
   pageNode["publisher"] = { "@id": orgId };

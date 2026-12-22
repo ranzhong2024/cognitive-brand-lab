@@ -160,3 +160,7 @@ Whenever publishing a new bilingual essay, add two entries under `## Featured Ca
 ```
 
 *(Never push a new essay without updating `public/llms.txt`—`audit_site_aeo.mjs` enforces 100% URL coverage in both `public/llms.txt` and `dist/sitemap-0.xml`.)*
+
+## Launch guide authoring
+
+Use calculatorType launch for first-batch economics, with one unit per acquired customer. Separate hypothetical assumptions from observed prices and company claims. Keep the bilingual visual labels, example totals, FAQ answers and source links in sync. The guide renders the same FAQ data on the page and in structured markup.

@@ -158,3 +158,7 @@ Scoped strictly to the active Q4 2026 ZH homepage 50/50 experiment (`HOME_AB_ENA
 - **`GrowthCheck.astro`**: Interactive 6-question BrandOS diagnostic form mounted inside `HomeVariantB.astro`.
 - **`CrackingZero.astro`**: Hero visual zero-split motif component inside `HomeVariantB.astro`.
 - **`HomeExperimentTracking.astro`**: Mounted by `Layout.astro` only when `canonicalPath === '/'` and `data-home-experiment-variant` (`A` | `B`) is injected by `src/worker.ts`. Sets GA4 User Properties (`home_exp_id`, `home_exp_variant`), fires `experiment_impression`, tracks conversion clicks with `time_to_convert_sec`, `home_scroll_depth`, and delta-flushed `home_dwell_summary`. Remove cleanly alongside `/qa/home-b/` once the experiment concludes.
+
+## First-batch calculator (Guide 02)
+
+LaunchCalculator.astro takes lang (zh or en). FlagshipGuidePage mounts it at #launch-calculator after the article for calculatorType launch. The component accepts unit economics in USD, validates shipped units against stock, displays the batch result and break-even volume and CAC, and never submits data. Test defaults −1554.40, sellout at 12% +608.00 and sellout at 20% −520.00.

@@ -1,4 +1,5 @@
 ---
+import LaunchCalculator from '../guides/LaunchCalculator.astro';
 import Layout from '../../layouts/Layout.astro';
 import ShopifyCroCalculator from '../guides/ShopifyCroCalculator.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
@@ -15,6 +16,9 @@ const isEn = lang === 'en';
 const { Content, headings } = await render(guide);
 
 const slug = guide.id.replace(/^en\//, '');
+const launch = guide.data.calculatorType === 'launch';
+const calculatorLink = launch ? '#launch-calculator' : '#cro-calculator';
+const launchSubject = isEn ? 'First batch review' : '跨境品牌首批测算咨询';
 const guidePath = getLocalizedPath(`/guides/${slug}`, lang);
 const guidesIndexPath = getLocalizedPath('/guides', lang);
 const homePath = getLocalizedPath('/', lang);
@@ -50,7 +54,7 @@ const toneClasses: Record<string, string> = {
 
 const schemaGraph: Record<string, any>[] = [
   {
-    '@type': ['TechArticle', 'ScholarlyArticle'],
+    '@type': launch ? 'TechArticle' : ['TechArticle', 'ScholarlyArticle'],
     '@id': `${guideUrl}#guide`,
     headline: guide.data.title,
     alternativeHeadline: guide.data.seoTitle,
@@ -62,7 +66,7 @@ const schemaGraph: Record<string, any>[] = [
     inLanguage: isEn ? 'en' : 'zh-CN',
     isAccessibleForFree: true,
     proficiencyLevel: 'Expert',
-    wordCount: rawWordCount,
+    wordCount: launch ? ((guide.body || '').replace(/!\[.*?\]\(.*?\)|\]\(.*?\)/g, ' ').match(/[\p{Script=Han}]|[a-zA-Z0-9]+/gu) || []).length : rawWordCount,
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['header h1', '[data-aeo-brief]'],
@@ -82,7 +86,7 @@ const schemaGraph: Record<string, any>[] = [
         url: 'https://ranbrandos.com/brandos-logo.svg',
       },
     },
-    about: aeoProfile.theories.map((t) => ({
+    about: launch ? guide.data.tags.map(name => ({ '@type': 'Thing', name })) : aeoProfile.theories.map((t) => ({
       '@type': 'Thing',
       name: isEn ? t.nameEn : t.nameZh,
       ...(t.sameAs ? { sameAs: t.sameAs } : {}),
@@ -136,6 +140,19 @@ if (guide.data.calculatorType === 'shopify-cro') {
   });
 }
 
+if (launch) {
+  schemaGraph.push({
+    '@type': 'SoftwareApplication',
+    '@id': guideUrl + calculatorLink,
+    url: guideUrl + calculatorLink,
+    name: isEn ? 'First-batch profit and break-even calculator' : '首批利润与回本销量计算器',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web Browser',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  });
+}
+
 if (guide.data.faqs && guide.data.faqs.length > 0) {
   schemaGraph.push({
     '@type': 'FAQPage',
@@ -162,7 +179,7 @@ const customSchema = {
   lang={lang}
   title={guide.data.seoTitle}
   description={guide.data.seoDescription}
-  image={guide.data.coverImage}
+  image={launch ? new URL(guide.data.coverImage, guideUrl).href : guide.data.coverImage}
   type="article"
   publishDate={publishDateIso}
   customSchema={customSchema}
@@ -214,7 +231,7 @@ const customSchema = {
       <!-- 50-Word AED Core Answer Box -->
       <div data-aeo-brief class="bg-[#111622] border-l-4 border-cyan-400 p-5 sm:p-6 rounded-r-2xl border-y border-r border-[#232B3E] shadow-xl mb-7">
         <div class="font-mono text-[11px] text-cyan-400 font-bold uppercase tracking-[0.16em] mb-2">
-          {isEn ? 'CORE ANSWER // 2026 EMPIRICAL VERDICT' : '核心结论 // 30 秒先看清账本'}
+          {launch ? (isEn ? 'THE FIRST 90 DAYS' : '先看这 90 天要验证什么') : isEn ? 'CORE ANSWER // 2026 EMPIRICAL VERDICT' : '核心结论 // 30 秒先看清账本'}
         </div>
         <p class="font-sans text-sm sm:text-base text-slate-200 leading-relaxed">
           {guide.data.description}
@@ -238,20 +255,20 @@ const customSchema = {
       <div class="flex flex-col sm:flex-row sm:items-center gap-3.5">
         {guide.data.calculatorType !== 'none' && (
           <a
-            href="#cro-calculator"
+            href={calculatorLink}
             class="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all shadow-[0_0_28px_rgba(0,242,254,0.25)]"
           >
-            {isEn ? 'Run Free Funnel & Profit Calculator ↓' : '免费诊断我的独立站漏斗 ↓'}
+            {launch ? (isEn ? 'Calculate first-batch profit ↓' : '算算首批货能不能回本 ↓') : isEn ? 'Run Free Funnel & Profit Calculator ↓' : '免费诊断我的独立站漏斗 ↓'}
           </a>
         )}
         <a
-          href="#guide-consult"
+          href={launch ? '#launch-story' : '#guide-consult'}
           class="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-xl border border-[#3B4866] bg-[#111622] hover:border-cyan-400 text-slate-100 hover:text-cyan-300 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all"
         >
-          {isEn ? 'Book 30-Min 1-on-1 Funnel Audit →' : '预约 30 分钟 1 对 1 漏斗诊断 →'}
+          {launch ? (isEn ? 'Jump to the guide ↓' : '从一只咖啡杯读起 ↓') : isEn ? 'Book 30-Min 1-on-1 Funnel Audit →' : '预约 30 分钟 1 对 1 漏斗诊断 →'}
         </a>
         <span class="font-sans text-xs text-slate-500 sm:ml-2">
-          {isEn ? 'Personal reply by Ran · No sales reps · Real-product DTC teams only' : '钟然本人回复 · 不转销售 · 仅面向真实产品出海团队'}
+          {launch ? (isEn ? 'Illustrative figures · No signup' : '案例数字可自行修改 · 无需注册') : isEn ? 'Personal reply by Ran · No sales reps · Real-product DTC teams only' : '钟然本人回复 · 不转销售 · 仅面向真实产品出海团队'}
         </span>
       </div>
     </header>
@@ -326,10 +343,10 @@ const customSchema = {
           {guide.data.calculatorType !== 'none' && (
             <div class="mt-4 pt-3.5 border-t border-[#232B3E]">
               <a
-                href="#cro-calculator"
+                href={calculatorLink}
                 class="block w-full text-center py-2 px-3 rounded-lg border border-cyan-500/40 bg-cyan-950/30 hover:bg-cyan-950/60 font-mono text-[11px] font-bold text-cyan-300 transition-colors"
               >
-                {isEn ? '↗ Open Profit Calculator' : '↗ 回到漏斗与利润计算器'}
+                {launch ? (isEn ? '↗ First-batch calculator' : '↗ 首批利润计算器') : isEn ? '↗ Open Profit Calculator' : '↗ 回到漏斗与利润计算器'}
               </a>
             </div>
           )}
@@ -337,10 +354,10 @@ const customSchema = {
 
         <div class="hidden lg:block rounded-2xl border border-[#232B3E] bg-[#0C101A] p-5">
           <div class="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-emerald-400 mb-2">
-            {isEn ? '1-ON-1 FUNNEL REVIEW' : '真实账本 1 对 1 复核'}
+            {launch ? (isEn ? 'FIRST BATCH REVIEW' : '首批采购复核') : isEn ? '1-ON-1 FUNNEL REVIEW' : '真实账本 1 对 1 复核'}
           </div>
           <p class="font-sans text-xs text-slate-300 leading-relaxed mb-4">
-            {isEn
+            {launch ? (isEn ? 'Bring a quote, your expected shipments and likely refunds.' : '带上工厂报价、预计发货量和退货原因，一起看看这批货能承担多少获客成本。') : isEn
               ? 'Bring your Shopify, GA4, and ad dashboard numbers. We isolate the top 3 profit-verified CRO fixes before you spend another dollar on ads.'
               : '带上你的 Shopify、GA4 和广告后台数据，先算清退货后的贡献毛利，再锁定最值得优先测的 3 个漏斗卡点。'}
           </p>
@@ -348,18 +365,31 @@ const customSchema = {
             href="#guide-consult"
             class="block w-full text-center py-2.5 px-3 rounded-lg bg-slate-100 hover:bg-cyan-300 text-[#030712] font-mono text-[11px] font-extrabold uppercase tracking-wider transition-colors"
           >
-            {isEn ? 'Book Audit →' : '预约独立站诊断 →'}
+            {launch ? (isEn ? 'Discuss a launch →' : '聊聊首批采购 →') : isEn ? 'Book Audit →' : '预约独立站诊断 →'}
           </a>
         </div>
       </aside>
 
       <!-- Right Editorial Prose -->
-      <article class="min-w-0 flex-1 max-w-[76ch] w-full">
+      <article id={launch ? 'launch-story' : undefined} class="min-w-0 flex-1 max-w-[76ch] w-full">
         <div class="prose-custom guide-prose">
           <Content />
+          {launch && guide.data.faqs.length > 0 && (
+            <section id="faq" class="mt-10 space-y-3">
+              <h3>{isEn ? 'Launch questions' : '首批采购常见问题'}</h3>
+              {guide.data.faqs.map(item => (
+                <details class="rounded-xl border border-[#232B3E] p-4">
+                  <summary class="cursor-pointer font-semibold text-slate-200">{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </section>
+          )}
         </div>
       </article>
     </div>
+
+    {launch && <LaunchCalculator lang={lang} />}
 
     <!-- Author Proof Card -->
     <section class="mt-16 pt-12 border-t border-[#232B3E]">
@@ -437,30 +467,30 @@ const customSchema = {
     )}
 
     <!-- Direct Consultation Hub (Zero external form dependency, safe on production main) -->
-    <section id="guide-consult" class="mt-12 scroll-mt-24">
+    <section id="guide-consult" data-subject={launch ? launchSubject : undefined} class="mt-12 scroll-mt-24">
       <div class="rounded-2xl border border-cyan-500/35 bg-gradient-to-br from-[#111622] via-[#0D1322] to-[#09090B] p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
         <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-2">
-          {isEn ? 'DIRECT ADVISORY // 1-ON-1 FUNNEL & MARGIN AUDIT' : '1 对 1 漏斗与利润复核 // 创始人亲自回复'}
+          {launch ? (isEn ? 'FIRST BATCH REVIEW' : '跨境品牌 · 首批采购复核') : isEn ? 'DIRECT ADVISORY // 1-ON-1 FUNNEL & MARGIN AUDIT' : '1 对 1 漏斗与利润复核 // 创始人亲自回复'}
         </div>
         <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-[1.45] mb-2">
-          {isEn
+          {launch ? (isEn ? 'What would make the first order worthwhile?' : '你的第一张采购单，还差哪个数字？') : isEn
             ? 'Bring Your Real Shopify, GA4 & Margin Numbers'
             : '带上你的 Shopify、GA4 和广告账本，先锁定最值钱的 3 个修复点'}
         </h2>
         <p class="font-sans text-sm text-slate-300 leading-relaxed mb-5 max-w-3xl">
-          {isEn
+          {launch ? (isEn ? 'Send the assumptions you want to check. Leave out sensitive information.' : '写下你最拿不准的一个假设和大致区间即可。请勿填写客户隐私或供应商机密。') : isEn
             ? 'Before adding another dollar of ad spend, send your funnel snapshot or bottleneck directly to Ran. No sales reps, no automated drip spam—every note is reviewed personally.'
             : '在追加下一笔广告预算之前，把你的品类、月访客和漏斗卡点直接发给我。不转销售、不进营销群发列表，每封咨询均由钟然本人亲自阅读并邮件回复。'}
         </p>
 
         <label class="block mb-4">
           <span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-            {isEn ? 'Diagnostic Snapshot (Auto-filled from Calculator · Editable)' : '诊断摘要草稿（可从上方计算器一键带入，也可直接编辑）'}
+            {launch ? (isEn ? 'Your question' : '想讨论的问题') : isEn ? 'Diagnostic Snapshot (Auto-filled from Calculator · Editable)' : '诊断摘要草稿（可从上方计算器一键带入，也可直接编辑）'}
           </span>
           <textarea
             name="message"
             rows="4"
-            placeholder={isEn
+            placeholder={launch ? (isEn ? 'Product, first batch size, estimated shipments and your question' : '例如，首批 100 台，预计发出 70 台。应该谈分批交货还是减量？') : isEn
               ? 'e.g. Category, monthly sessions, current CVR/AOV, main channel (Shopify / Amazon), and the #1 bottleneck you want audited...'
               : '例如：产品品类、月会话与当前转化率/客单价、主要渠道（Shopify / 亚马逊），以及目前最卡壳的 1 个经营问题...'}
             class="w-full rounded-xl border border-[#232B3E] bg-[#09090B] px-4 py-3 font-sans text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
@@ -470,19 +500,19 @@ const customSchema = {
         <div class="flex flex-wrap items-center gap-3">
           <a
             data-mailto-consult
-            href={isEn
+            href={launch ? 'mailto:ranzhongus@icloud.com?subject=' + encodeURIComponent(launchSubject) : isEn
               ? 'mailto:ranzhongus@icloud.com?subject=Shopify%20AI%20CRO%20Funnel%20Audit%20Inquiry'
               : 'mailto:ranzhongus@icloud.com?subject=Shopify%20%E7%8B%AC%E7%AB%8B%E7%AB%99%20CRO%20%E6%BC%8F%E6%96%97%E8%AF%8A%E6%96%AD%E5%92%A8%E8%AF%A2'}
             class="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all shadow-[0_0_24px_rgba(0,242,254,0.25)]"
           >
-            {isEn ? 'Email Diagnostic to Ran →' : '带摘要直接发邮件预约 →'}
+            {launch ? (isEn ? 'Open email →' : '打开邮箱咨询 →') : isEn ? 'Email Diagnostic to Ran →' : '带摘要直接发邮件预约 →'}
           </a>
           <button
             type="button"
             data-copy-snapshot
             class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#3B4866] bg-[#111622] hover:border-cyan-400 text-slate-200 hover:text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
           >
-            {isEn ? 'Copy Summary' : '复制诊断摘要'}
+            {launch ? (isEn ? 'Copy question' : '复制问题') : isEn ? 'Copy Summary' : '复制诊断摘要'}
           </button>
           <a
             href={aboutPath}
@@ -580,9 +610,9 @@ const customSchema = {
     const mailtoLink = consultSection?.querySelector<HTMLAnchorElement>('[data-mailto-consult]');
     const copyBtn = consultSection?.querySelector<HTMLButtonElement>('[data-copy-snapshot]');
     const isEnPage = document.documentElement.lang === 'en';
-    const subject = isEnPage
+    const subject = consultSection?.dataset.subject || (isEnPage
       ? 'Shopify AI CRO Funnel Audit Inquiry'
-      : 'Shopify 独立站 CRO 漏斗诊断咨询';
+      : 'Shopify 独立站 CRO 漏斗诊断咨询');
 
     const syncMailto = () => {
       if (!mailtoLink || !msgBox) return;
@@ -593,7 +623,7 @@ const customSchema = {
     msgBox?.addEventListener('input', syncMailto);
     copyBtn?.addEventListener('click', async () => {
       if (!msgBox || !copyBtn) return;
-      const text = msgBox.value.trim() || (isEnPage ? 'Shopify AI CRO Audit Inquiry' : 'Shopify 独立站 CRO 诊断咨询');
+      const text = msgBox.value.trim() || subject;
       try {
         await navigator.clipboard.writeText(text);
         const orig = copyBtn.textContent;
@@ -607,6 +637,8 @@ const customSchema = {
 </script>
 
 <style is:global>
+  #launch-story, #launch-story h2, #launch-story #faq { scroll-margin-top: 6rem; }
+  #launch-story .guide-prose img { height: auto; }
   .guide-prose h2 {
     line-height: 1.5;
   }
