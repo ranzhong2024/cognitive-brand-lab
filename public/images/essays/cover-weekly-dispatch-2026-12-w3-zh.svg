@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid6zh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow6zh" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid6zh)"/>
+  <rect width="800" height="500" fill="url(#glow6zh)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700">BRANDOS LAB™ WEEKLY // 品牌出海 AI 观察 · ISSUE #06</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">2026.12.21</text>
+
+  <text x="48" y="98" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5" font-weight="800">FutureOptic 千万英镑 vs 21.6% 暗流量：单款瓶颈与 2027 迁徙</text>
+  <text x="48" y="122" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8">ChatGPT Ads 月流失 50% × Birkenstock 31.0% 与怒喵 849 美元 × Amazon SB 锁价、GMC 500px 及 Decision 2</text>
+
+  <rect x="48" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="64" y="176" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">01 // 付费 AI 与 Dark AI</text>
+  <text x="64" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">FutureOptic 收 1,100 万英镑</text>
+  <text x="64" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">People Inc. Imprint · ChatGPT 半流失</text>
+  <line x1="64" y1="240" x2="256" y2="240" stroke="#1E293B"/>
+  <text x="64" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">21.6% 暗流量隐身 Direct</text>
+  <text x="64" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">Claude 14.5% 与 Gemini 7.1% 剥离标签</text>
+  <line x1="64" y1="298" x2="256" y2="298" stroke="#1E293B"/>
+  <text x="64" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">Adobe 72% 仅属观察差距</text>
+  <text x="64" y="340" fill="#5EEAD4" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">Google Cloud 12 家零售商配自适应结账</text>
+  <text x="64" y="366" fill="#5EEAD4" font-family="'JetBrains Mono', monospace" font-size="9.5">PAID GEO VS DARK AI</text>
+
+  <rect x="288" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#00F2FE" stroke-opacity="0.45"/>
+  <text x="304" y="176" fill="#00F2FE" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">02 // 辨识度与中小高客单</text>
+  <text x="304" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">耐克跌 11% · 通用磨坊下滑</text>
+  <text x="304" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">毛利降 3.4pp · PVH 控折电商连涨 3%</text>
+  <line x1="304" y1="240" x2="496" y2="240" stroke="#1E293B"/>
+  <text x="304" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">勃肯 31% 利润却放缓 5%–6%</text>
+  <text x="304" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">23.5 亿欧元 · 鞋床强资产遇单款瓶颈</text>
+  <line x1="304" y1="298" x2="496" y2="298" stroke="#1E293B"/>
+  <text x="304" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">Natura 超 130 万 · 怒喵 849 起</text>
+  <text x="304" y="340" fill="#67E8F9" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">赠试用防焦虑 · 破 2,400% 须防公域断层</text>
+  <text x="304" y="366" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="9.5">MOAT LIMITS &amp; LEAN HARDWARE</text>
+
+  <rect x="528" y="148" width="224" height="232" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="544" y="176" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">03 // 2027 迁徙与决策模型</text>
+  <text x="544" y="204" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">亚马逊 SB 3 月 1 日锁死出价</text>
+  <text x="544" y="224" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">1.18 只读 1.31 删 · 2 月停旧商品集</text>
+  <line x1="544" y1="240" x2="736" y2="240" stroke="#1E293B"/>
+  <text x="544" y="262" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">GMC 500 像素与 Meta 涨 14%</text>
+  <text x="544" y="282" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">1.14 退修图 · 查事件与 Klaviyo 试点</text>
+  <line x1="544" y1="298" x2="736" y2="298" stroke="#1E293B"/>
+  <text x="544" y="320" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">Gemini Decision 2 输出 0 美元</text>
+  <text x="544" y="340" fill="#6EE7B7" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">123ms 批审 79 分 · Lyria 4 分轨配乐</text>
+  <text x="544" y="366" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="9.5">2027 Q1 GATES &amp; BATCH AI</text>
+
+  <rect x="48" y="396" width="704" height="42" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="421" fill="#E2E8F0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700">核心原则：用下单问卷测出 21.6% Dark AI，扩宽物理单品护城河，并在 1–3 月死线前清零平台迁徙隐患</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · 品牌出海 AI 观察第 6 期</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">DISPATCH #06 // ZH</text>
+</svg>

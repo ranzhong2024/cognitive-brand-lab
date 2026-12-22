@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid6radzh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid6radzh)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="60" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">PAID GEO, DARK AI &amp; 2027 CUTOFF RADAR // 2026.12.21</text>
+  <text x="752" y="60" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="11">BRANDOS LAB™</text>
+  <text x="48" y="96" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="800">2026 年底三线诊断：暗流量盲区、单款护城河与 2027 迁徙防线</text>
+
+  <rect x="48" y="124" width="224" height="252" rx="10" fill="#181116" stroke="#F43F5E" stroke-opacity="0.55"/>
+  <text x="64" y="150" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">左栏 // 泡沫与暗流量盲区</text>
+  <text x="64" y="178" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">付费 AI 引用 != 有机信任</text>
+  <text x="64" y="198" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">FutureOptic 1,100 万英镑</text>
+  <text x="64" y="214" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">ChatGPT Ads 月流失约 50%</text>
+  <line x1="64" y1="228" x2="256" y2="228" stroke="#3F1D2B"/>
+  <text x="64" y="250" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">21.6% Dark AI 隐身 Direct</text>
+  <text x="64" y="270" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">Claude 14.5% 与 Gemini 7.1%</text>
+  <text x="64" y="286" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">剥离来源标签 · 耐克营收跌 11%</text>
+  <line x1="64" y1="302" x2="256" y2="302" stroke="#3F1D2B"/>
+  <text x="64" y="324" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">Adobe 72% 属观察样本差</text>
+  <text x="64" y="356" fill="#F43F5E" font-family="'JetBrains Mono', monospace" font-size="9.8" font-weight="700">警惕：名气与买占位救不了毛利</text>
+
+  <path d="M 274 250 L 284 250" stroke="#2DD4BF" stroke-width="2"/>
+  <polygon points="282,246 288,250 282,254" fill="#2DD4BF"/>
+
+  <rect x="288" y="124" width="224" height="252" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="304" y="150" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">中栏 // 辨识度与小团队路径</text>
+  <text x="304" y="178" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">勃肯 31.0% EBITDA 护城河</text>
+  <text x="304" y="198" fill="#A7F3D0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">57.8% 毛利 · 23.5 亿欧元营收</text>
+  <text x="304" y="214" fill="#FCA5A5" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">警惕 FY27 因押单款放缓至 5%–6%</text>
+  <line x1="304" y1="228" x2="496" y2="228" stroke="#1E293B"/>
+  <text x="304" y="250" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">Natura 超 130 万破月费焦虑</text>
+  <text x="304" y="270" fill="#A7F3D0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">159/199 美元 · 赠试用 + 可选 9 美元</text>
+  <line x1="304" y1="286" x2="496" y2="286" stroke="#1E293B"/>
+  <text x="304" y="308" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">怒喵 849 美元破 2,400%</text>
+  <text x="304" y="328" fill="#A7F3D0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">CNC 金属质押 · 勿直接套用公域</text>
+  <text x="304" y="356" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="9.8" font-weight="700">结果：做厚形态并守住高客单溢价</text>
+
+  <path d="M 514 250 L 524 250" stroke="#38BDF8" stroke-width="2"/>
+  <polygon points="522,246 528,250 522,254" fill="#38BDF8"/>
+
+  <rect x="528" y="124" width="224" height="252" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <text x="544" y="150" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">右栏 // 2027 迁徙与批审防线</text>
+  <text x="544" y="178" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">3 月 1 日 Amazon SB 停控费</text>
+  <text x="544" y="198" fill="#BAE6FD" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">锁死末次出价 · 1.18/1.31 迁报表</text>
+  <line x1="544" y1="214" x2="736" y2="214" stroke="#1E293B"/>
+  <text x="544" y="236" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">GMC 500px 与 Meta 涨 14%</text>
+  <text x="544" y="256" fill="#BAE6FD" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">1.14 退自动修图 · 查自动事件重复</text>
+  <text x="544" y="272" fill="#BAE6FD" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">TikTok Shop × Klaviyo 试点打通</text>
+  <line x1="544" y1="286" x2="736" y2="286" stroke="#1E293B"/>
+  <text x="544" y="308" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">Gemini Decision 2 批审线</text>
+  <text x="544" y="328" fill="#BAE6FD" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">输出 0 美元 123ms · Lyria 4 分轨</text>
+  <text x="544" y="356" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="9.8" font-weight="700">行动：春节前完成出价与主图体检</text>
+
+  <rect x="48" y="394" width="704" height="42" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="419" fill="#E2E8F0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700">下周一自检：感谢页加 AI 来源单选 + 关重复自动事件 + 导出 SB 活动防锁价 + 用 Decision 2 预审 500 像素主图</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', monospace" font-size="10.5">DARK AI &amp; 2027 CUTOFF AUDIT // ZH</text>
+</svg>
