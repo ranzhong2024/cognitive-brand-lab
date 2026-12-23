@@ -304,7 +304,7 @@ Now reconsider E08. If fabric keeps catching at the same spot on your own bags, 
 
 The time saved is often in the handoff. Research retains source IDs. The sample has a control. The creator knows what to film. When a return arrives, someone knows which version to inspect.
 
-![A 90-day example connecting AI deliverables to six product and launch decisions](/images/guides/packing/roadmap-en.svg)
+![A 90-day example connecting AI deliverables to six product and launch decisions](/images/guides/packing/launch-plan-en.png)
 
 I’d schedule six short reviews for a textile factory with an existing pattern. Move the dates when sampling, freight, listing approvals or return windows take longer.
 
