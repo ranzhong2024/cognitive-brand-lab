@@ -1,281 +1,324 @@
 ---
 title: "How to Launch a Cross-Border Brand from China with AI"
-subtitle: "A $149 espresso scale, from the first sample to the first reorder"
-description: "Look for a reason someone would replace what they own. Use AI to find clues in reviews, test the promise with a sample and price the first batch after refunds, acquisition and leftover stock. Follow a hypothetical espresso scale through its first 90 days."
-seoTitle: "How to Launch a Brand from China with AI | First 90 Days"
-seoDescription: "Use AI to research demand, test pricing and launch on Amazon or Shopify. Follow a $149 scale from sample to reorder with a free first-batch profit calculator."
+subtitle: "How a name sticker changed a product brief three times, from idea generation to a US launch."
+description: "Follow a family packing cube from 20 real reviews to a sample brief, a perceptual map and a Business Model Canvas. See where AI helps with positioning, channel selection and launch decisions, and where you still need customers."
+seoTitle: "AI Product Development for Cross-Border Brands | Idea to GTM"
+seoDescription: "Use AI to turn reviews into product ideas, test a perceptual map, build a Business Model Canvas and launch on Amazon or Shopify. Includes data and eight briefs."
 guideNumber: "02"
 categoryLabel: "Cross-border brand launch"
 module: "BrandOS"
 pubDate: "2026-12-22"
-readingTime: "19 min read"
+readingTime: "21 min read"
 author: "Ran Zhong"
 lang: "en"
-coverImage: "/images/guides/k15/cover-en.png"
-coverAlt: "An espresso cup and scale need 83 mm under a spout with just 80 mm of clearance"
-calculatorType: "launch"
-tags: ["cross-border ecommerce","AI market research","brand positioning","Amazon","Shopify","customer acquisition cost","inventory planning","answer engine optimization"]
+coverImage: "/images/guides/packing/cover-en.png"
+coverAlt: "A family packing cube concept opens into Tonight and Tomorrow compartments"
+calculatorType: "none"
+tags: ["AI product development","cross-border ecommerce","idea generation","perceptual map","Business Model Canvas","brand positioning","go-to-market strategy","Amazon","Shopify"]
 relatedEssaySlugs: ["zero-to-one-brand-framework-architecture","demand-radar-ceps-jtbd-mental-availability","strategic-value-pricing-pocket-margin-engineering","amazon-dtc-big-box-transaction-cost-economics","compounding-retention-causal-incrementality-lab","team-incentives-ai-boundaries-sharkninja-starbucks"]
-citations: [{"name":"孙翔访谈 · 白鲸出海","url":"https://www.baijing.cn/article/id-56304"},{"name":"苏州蔓莎 · 亚马逊全球开店","url":"https://globalselling.amazon.com/sellerstory/home/mansha"},{"name":"Using LLMs for Market Research","url":"https://www.hbs.edu/ris/Publication%20Files/23-062_6bfe7a5b-3ed9-4afd-a4c1-c91b60dd82e5.pdf#page=14"},{"name":"Which Acaia Scale Fits With Your Espresso Machine?","url":"https://help.acaia.co/hc/en-us/articles/360052255552-Which-Acaia-Scale-Fits-With-Your-Espresso-Machine"},{"name":"CESifo Working Paper 12201","url":"https://www.ifo.de/DocDL/cesifo1_wp12201.pdf"},{"name":"致欧家居 2026 年半年度报告","url":"https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-27/6b60b9d8-5321-4be4-a05a-c532acd3c351.PDF#page=26"}]
-faqs: [{"question":"How can AI help with product research?","answer":"Find workarounds in reviews, check the original records and watch people use the product. Test willingness to pay with real offers and orders kept beyond the return window."},{"question":"How many units cover the first batch?","answer":"In the example, stock and setup cost $6,600. With no recovery on unsold goods and $72.08 recovered per shipment, the batch needs at least 92 shipments."},{"question":"How do you prepare products for AI shopping?","answer":"Match model, fit conditions, price and availability across the product page, feeds and support answers. Check real questions and cited sources. Access does not guarantee a recommendation."}]
+citations: [{"name":"Eagle Creek Pack-It Reveal reviews","url":"https://www.rei.com/product/245599/eagle-creek-pack-it-reveal-compression-set"},{"name":"Thule Compression Packing Cube reviews","url":"https://www.rei.com/product/207407/thule-compression-packing-cube-medium"},{"name":"Product Positioning, OpenStax","url":"https://openstax.org/books/principles-marketing/pages/5-6-product-positioning"},{"name":"The Business Model Canvas, Strategyzer","url":"https://www.strategyzer.com/library/the-business-model-canvas"},{"name":"Using LLMs for Market Research","url":"https://www.hbs.edu/ris/Publication%20Files/23-062_6bfe7a5b-3ed9-4afd-a4c1-c91b60dd82e5.pdf#page=14"},{"name":"CESifo Working Paper 12201","url":"https://www.ifo.de/DocDL/cesifo1_wp12201.pdf"}]
+faqs: [{"question":"How can AI find product ideas in reviews?","answer":"Extract actions, obstacles and workarounds with source IDs. Separate the current item from earlier purchases. Follow up on problems that customers already spend time solving."},{"question":"How do you choose axes for a perceptual map?","answer":"Pick two tradeoffs that target customers describe repeatedly. Ask users to score the same alternatives. This example uses simulated scores for preparation and independent retrieval."},{"question":"How does AI help plan a go-to-market strategy?","answer":"Use interviews and queries to identify a buying occasion. Check claims against an approved sample and align creative, orders and returns by version before changing the product, message or channel."}]
 ---
 
-There are 80 millimeters between the drip tray and the bottom of the spout on your espresso machine. Your favorite cup is 68 millimeters tall.
+It’s 10:30 at night when a family of four gets to the hotel. One parent has a sleeping child in their arms. The other is on the floor with a suitcase and two identical gray bags.
 
-A brand you’ve never heard of would like to sell you a $149 scale. There’s a lovely photograph of a flat white on a pale oak counter. The caption says the scale is just 15 millimeters thick, designed for compact espresso machines.
+“Which one has the pajamas?”
 
-You’re three millimeters short.
+“The one on the left. Wait, which way did you open the suitcase?”
 
-Put yourself on the other side of the counter for a moment. It’s just after dinner on the West Coast. A shopper asks whether the cup will fit. Your product manager in Shenzhen is in a meeting. The AI assistant you switched on last week has read every line of your sales copy.
+That’s the brief I’d give a Chinese luggage factory getting ready to sell its own packing cubes in the US. The designer wants a new fabric. The marketplace team likes a six-piece set. A supplier has a good deal on compression zippers.
 
-What do you want it to say?
+Ask AI for ten ways to differentiate a packing cube and the meeting will end with thirteen ideas and no sample order.
 
-I’d like it to talk this customer out of the sale.
+So I gave it a different first assignment. Read what people did after buying their packing cubes. The third review in one set caught my attention.
 
-I’ll call our imaginary scale the K15. Its dimensions, orders and costs are assumptions. A real scale maker already tells customers [how tall the cup was when it tested machines](https://help.acaia.co/hc/en-us/articles/360052255552-Which-Acaia-Scale-Fits-With-Your-Espresso-Machine). That detail says quite a bit about what the company is prepared to stand behind.
+A parent had given the cubes five stars. The two children’s pajamas were neatly separated. Then the parent added name stickers.
 
-## What would make someone replace a perfectly good scale?
+**That sticker changed our product brief three times.**
 
-A team in Shenzhen was working on a delicate problem. How do you change a diaper in the middle of the night without waking the baby?
+The reviews come from US retailer REI. The hotel scene and the factory are illustrative. I’ll distinguish the public evidence from the analysis, the proposed designs and the research we’d still have to run. Two small datasets are included so you can try the work yourself.
 
-In [an interview](https://www.baijing.cn/article/id-56304), founder Sun Xiang described the effort that had gone into quieting the sound of a hook-and-loop fastener. After using AI to sift through thousands of reviews, the team picked up on something else. Parents wanted to move the baby as little as possible. A two-way zipper opening from the feet could leave the upper body tucked in. [A second account](https://desk.sh.gov.cn/ydyl/slds/20260711/8e16b73efbd24f179b28be3ab3952d26.html) draws on the same founder.
+## How can AI find product ideas worth pursuing?
 
-Consider the two sample requests a factory might receive. Ask for a quieter closure and the technician will source new materials and pull them apart for you to hear. Ask to change a diaper without moving the child’s shoulders and the technician has to change the construction, then watch someone go through the motions.
+At the idea generation stage, an experienced exporter has plenty of catalogs. What’s missing is the chance to see what a buyer adds, removes or fixes after the product leaves the factory.
 
-**The value of the review analysis shows up in the sample the factory makes next.**
+I took the first ten reviews displayed in the main review list on each of two REI pages, the [Eagle Creek Reveal set](https://www.rei.com/product/245599/eagle-creek-pack-it-reveal-compression-set) and [Thule medium compression cube](https://www.rei.com/product/207407/thule-compression-packing-cube-medium). I skipped featured summaries and brand replies. Fifteen of the twenty reviews gave five stars. A brief to summarize complaints from unhappy buyers would have missed the parent with the stickers.
 
-The same distinction matters when choosing a market. In [Amazon’s account of Suzhou candle maker M&SENSE](https://globalselling.amazon.com/sellerstory/home/mansha), a large Secret Garden candle had a middling run in the US. Shipping the same format to Europe left the team with excess inventory. They used AI to break 16 years of orders down by country, size, scent and packaging, then compared those records with consumer feedback. They changed size, fragrance and presentation together. The story can’t tell us how many extra candles any one change sold.
+### Turn reviews into records a product team can use
 
-When a distributor buys large jars every year, you know what the distributor orders. To find out how many half-burned candles get thrown out on moving day, you need to talk to someone else.
+[Download the 20 review summaries and coding sheet](/guides/fieldwork/packing-reviews-en.csv). E stands for Eagle Creek and T for Thule. Each row includes the source, rating, syndication status and our interpretation. Hide the last column if you’d like to code the records independently.
 
-### Start the interview with the sample still in your bag
+I used AI to regroup these observations by action and checked the summaries against the source reviews. To repeat the exercise with [ChatGPT data analysis](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt), keep one review per row and preserve the ID. On a large file, ask for ambiguous records before requesting a summary. A ranked list of the top five US consumer needs is very hard to audit.
 
-Recruit someone who owns a small espresso scale, someone making do with a kitchen scale, and someone who returned a small scale. Ask each to make a coffee as usual. With permission, record where the spout sits and how the hand reaches for the cup. Watch for a pause or a substitution.
+> For each record, extract who was doing what, the obstacle and the workaround. Distinguish this item, an earlier purchase and a competitor. Leave unknowns blank. Carry the record ID into every finding. Flag ambiguous rows separately. Hold off on recommendations.
 
-One person switches to a shot glass, then pours the espresso into a mug. Washing two cups is annoying, he says. When did he last go looking for a way around it? If he tends to put both in the dishwasher without a second thought, you’ve discovered an inconvenience worth about one flick of the wrist.
+These are the six rows I’d bring to the sample room.
 
-Amazon sellers can start with [Product Opportunity Explorer](https://sell.amazon.com/tools/product-opportunity-explorer/?mons_sel_locale=en_US) and look for the same actions in return records they have permission to use. Remove identifiers before analysis. Keep model, channel, date and a reference to the original note. Don’t let three contacts with the same customer turn into three customers.
-
-Write down a claim someone could disprove. For the K15, we’re betting that people will spend money to keep using their favorite cup. Someone happy to reach for a shorter cup is a useful person to interview before ordering a mold.
-
-## Can a thousand AI shoppers price a product at $149?
-
-Give a model a thousand biographies and three prices. By midafternoon you could have a preference table broken down by income, age and years of experience with espresso.
-
-First, consider cucumber toothpaste.
-
-In the April 2026 version of [a Harvard Business School working paper](https://www.hbs.edu/ris/Publication%20Files/23-062_6bfe7a5b-3ed9-4afd-a4c1-c91b60dd82e5.pdf#page=14), Brand, Israeli and Ngwe compared model estimates with survey responses. Study 1B included 302 US adults. For two unfamiliar toothpaste flavors, cucumber and pancake, the sign of estimated willingness to pay from the main model, GPT-3.5 Turbo, was the reverse of the human estimate. The authors also found better results for some familiar attributes and benefits from relevant human data.
-
-That’s a result for a particular task and model. The human comparison was a survey, too. The awkward part for a founder is that the feature carrying the premium may be the very thing people have little experience buying. You can run the exercise another 900 times without anyone having to reach for a wallet.
-
-### The five-star review I’d follow up on
-
-I sampled the first ten reviews displayed on each of two REI pages for compression packing cubes, [Eagle Creek](https://www.rei.com/product/245599/eagle-creek-pack-it-reveal-compression-set) and [Thule](https://www.rei.com/product/207407/thule-compression-packing-cube-medium). Fifteen of the twenty gave five stars. A filter for complaints alone would have dropped a particularly interesting family.
-
-A parent separated two children’s pajamas, added name stickers and wished there were a place to label the bags. Another five-star reviewer liked the compression and mentioned wrinkled clothes.
-
-It’s easy to picture a family collection with embroidered names. But the parent had already solved the problem for the price of a sticker. Before charging extra, I’d want to know when the sticker falls off and whether it’s visible inside a tightly packed suitcase.
-
-Seven reviews came from the brands and three had promotional disclosures. Those groups can overlap. Excluding syndicated reviews takes the sticker story out of the sample altogether. It’s a lead for an interview. We still have no estimate of the share of families who want labels.
-
-![How a sample of twenty reviews yielded one family workaround worth investigating](/images/guides/k15/evidence-en.svg)
-
-Here’s the instruction I’d use on a batch of anonymized notes.
-
-> For each record, extract the action, obstacle, workaround and any money already spent. Include the record ID and a short supporting phrase. Distinguish this product from an older one or a competitor. Leave unknowns blank. Put contradictions first. List questions that require a follow-up.
-
-Read a few records independently before comparing notes. “My old one kept splitting at the zipper, this one’s great” can easily become a zipper failure against the wrong product.
-
-### Put the K15 on an actual US shelf
-
-These were displayed US prices for the selected versions when reviewed. Promotions move.
-
-| Option | Dimensions in mm | Price in USD |
+| Record | What we learned | What to ask the factory |
 | --- | --- | --- |
-| [BOOKOO Themis Mini](https://bookoocoffee.com/products/bookoo-themis-mini-coffee-scale) | 80 × 80 × 15 | 129, on sale at 103.20 |
-| K15, hypothetical, pad included | 85 × 85 × 15 | 149 proposed |
-| [Acaia Lunar](https://acaia.co/products/lunar_2021?variant=41056516178098) | 105 × 105 × 15 | 250 |
-| Keep the old scale and switch cups | Already in the kitchen | Possibly zero |
+| E03 | Parent adds names to separate two kids’ pajamas | Try a few ways to identify a bag |
+| E05 | The window still leaves the owner unzipping the cube | Which side is visible inside a full case? |
+| T01 | Stiff sides help the owner leave clothes inside at the destination | Keep an open, structured version |
+| E01 | A zipper split after several trips | Check load and durability |
+| E08 | Fabric catches when the cube is full | Try a guard along the zipper |
+| T08 | An old mesh bag from another brand jammed. This one works | Remove it from the current product’s fault list |
 
-The [Fellow Tally Pro](https://fellowproducts.com/products/tally-coffee-scale) was $199.95 and emphasizes pour-over ratios. Including it in an average would make our price look quite reasonable. Our shopper still needs to fit a cup under an espresso machine tomorrow morning.
+A keyword search for zippers and negative language could pick up three complaints. Resolve which product failed and how, and you have two entirely different tests. Purchasing can hold off on switching zipper suppliers.
 
-The K15 is just as thick as both alternatives and takes up more room than the Themis Mini. I’d strike “more compact” from the brief. Our fit guide might even help someone choose the $103.20 scale.
+The first three rows are more exciting and easier to overstate. Only E03 mentions two children. Seven of the twenty reviews were syndicated from the brands, including three with promotional disclosures. Exclude the seven and the name stickers disappear. An analysis should be able to weaken its own best story.
 
-Show shoppers the alternatives in different orders. Let them choose to buy nothing. Record what eliminated each option. Once you can deliver, compare real offers and follow purchases through the return window. Until then, call a waitlist signup a signup.
+![Review evidence separates identification problems from zipper faults and earlier purchases](/images/guides/packing/notes-en.svg)
 
-## How can an unfamiliar brand earn a first order?
+### How many different products can one observation suggest?
 
-[Acaia’s instructions](https://help.acaia.co/hc/en-us/articles/360052255552-Which-Acaia-Scale-Fits-With-Your-Espresso-Machine) specify an installed portafilter, a six-ounce cup 60 mm tall and exceptions for particular machines. There goes our claim to have invented the fit chart.
+Put the numbered observations on sticky notes in [Miro AI](https://help.miro.com/hc/en-us/articles/28781881506834-Miro-AI-with-Sticky-notes) and cluster them by keyword. I’d split the cluster about finding clothes by hand, then ask a model to change just one thing per concept. Give each concept a rival that costs the customer nothing.
 
-The customer has a good follow-up question. What if my cup is taller?
+| Direction | Change one thing | Cheapest workaround |
+| --- | --- | --- |
+| By person | Sew a writable strip onto the side | Use a name sticker |
+| By time | Put everyone’s things for tonight together | Mark an old bag Tonight |
+| By action | Add a conspicuous pull loop | Put the right bag on top |
+| Full loads | Add a fabric guard | Pack one less shirt |
 
-### Let the customer try before paying
+These options imply different recruiting plans. For the fourth, talk to carry-on travelers. For the others, invite the person who packs and the adult who usually doesn’t.
 
-[Oura](https://support.ouraring.com/hc/en-us/articles/360025590653-How-to-Choose-the-Right-Oura-Ring-Size) recommends wearing a sizing ring for at least 24 hours. A measurement becomes a night’s sleep, a morning routine and a day’s worth of moving your hands. Borrow the principle for coffee.
+In [a founder interview](https://www.baijing.cn/article/id-56304), Sun Xiang described how a Shenzhen baby sleepwear team spent time quieting a hook-and-loop closure. After using AI to review thousands of comments, they started asking how much a caregiver had to move a sleeping baby during a diaper change. [Another account](https://desk.sh.gov.cn/ydyl/slds/20260711/8e16b73efbd24f179b28be3ab3952d26.html) describes a two-way zipper opening from the feet. A request for quieter materials became a request to redesign the opening. You can see the value of the analysis in the work a sample maker does next.
 
-Offer an 85 × 85 mm footprint to print at actual size. Include a 50 mm calibration line to check with a ruler. Does a corner hang over the tray? A phone screen can’t stand in for a print at known scale.
+## How strong is the need, and what would someone pay?
 
-Paper can check the footprint. For height, use a measured 15 mm block on a cold, switched-off machine with an empty cup. Install the usual portafilter. Slide the cup in and lift it out the way you normally would. Leave the drip tray in place.
+Before sewing on that strip, look at the shelf. [CALPAK](https://www.calpaktravel.com/blogs/how-to/packing-cubes-your-favorite-organizing-tool) has label holders, [BAGAIL](https://www.bagail.com/collections/custom-packing-cubes) offers personalization and [Peak Design](https://www.peakdesign.com/products/packing-cube) separates clean and dirty clothes. Even our idea of packing by night appears in [Zoomlite’s family travel guide](https://www.zoomlite.com.au/blogs/news/packing-cubes-for-family-travel). The brand explains how to do it with a cube you already own.
 
-![A 68 mm cup comes up 3 mm short of clearance. A 60 mm cup leaves 5 mm.](/images/guides/k15/fit-en.svg)
+The next useful AI assignment is a competitor table built to find objections. Keep product pages, how-to articles and reviews separate. Ask for a link beside each finding and identify whether it’s a manufacturer claim, a customer experience or packing advice. If a feature isn’t mentioned, record it as unknown.
 
-The shorter cup leaves 5 mm vertically. Fingers, spout position and a stable base still matter. If an engineer proposes 3 mm of working room, test that assumption across machines before publishing it as a requirement.
+I crossed out the claim that we’d invented family packing. Why buy a new set to do something an old bag and a slip of paper can handle?
 
-A line of copy begins to make sense.
+### Map the trip from both sides of the suitcase
 
-> Keep your favorite cup. Check the fit first.
+Recruit adults who recently shared a family suitcase. Include households where one person does everything and households where adults trade duties. Ask each person separately to recall the last overnight stop. Then look at their packing photos together.
 
-If common combinations fail, pull that first sentence. Change the feet, narrow the list of machines, or stop before investing in packaging.
+| Moment | Ask for the last example | Listen for |
+| --- | --- | --- |
+| Before leaving | Who chose where things went? | Extra preparation |
+| On the road | What came out mid-trip? | The original order getting disturbed |
+| Check-in | What did the first person opening the case need? | A request for help |
+| Morning | What came out first? | Repacking after the night before |
+| Going home | Which cube stayed empty? | A feature abandoned in practice |
 
-### Test recognition separately from preference
+With consent and identifying details removed, use [Dovetail](https://docs.dovetail.com/help/what-is-dovetail) to organize interviews. Have AI line up both accounts of the same trip. “I sorted everything by person” and “I couldn’t remember whose color was whose” could describe the same household. Those lines are illustrative. In real research, link the disagreement to a timestamp in the recording.
 
-Carry the height mark from the fit diagram to the side of the carton and the calibration card. It earns its place each time. When the next product comes in a different color, the mark might still look familiar.
+If nobody asks for help, mistakes are rare or the same person always packs and unpacks, the handoff idea weakens. Go back to the fabric catching in the zipper.
 
-Show people a shelf. A few days later, mask the logos, mix in alternatives and ask which package they remember. Include “none of these.” Record what they confuse it with. Ask a separate group to choose with prices and test footage visible. Someone may recognize the mark instantly and still buy the cheaper scale.
+### How do you build a perceptual map from customer judgments?
 
-AI can lay out ten cartons. Photograph the physical sample before approving thumbnails, checking buttons, color, proportions and feet. Do a [trademark clearance search](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks) before printing hundreds of boxes. Here’s more on [distinctiveness and differentiation](/en/essays/brand-differentiation-vs-distinctiveness-dba-science/).
+A [perceptual map](https://openstax.org/books/principles-marketing/pages/5-6-product-positioning) shows where alternatives sit in the minds of target customers. A specification sheet alone can’t supply the coordinates.
 
-## How can $24 per order leave a $1,554 shortfall?
+Suppose two recurring themes are the rush before departure and having to explain where things are on arrival. Have AI locate matching and contradictory passages, preserving IDs. Ask the packer how easy each option is to prepare. Ask the other adult how easy it seems to find tonight’s things independently. Use a seven-point scale with higher always better. Pilot the wording by asking participants what they think each question means.
 
-The factory offers a hundred units and a spot on the next sailing if you put down a deposit today. At $149 retail and $48 landed, there appears to be $101 of room.
+Here’s [a simulated dataset for five households](/guides/fieldwork/packing-map-en.csv). No families were interviewed for these numbers. In a real study, rotate the order of the four alternatives and have each adult answer the question about their role. Average the two measures separately across households.
 
-I’d add one question to the spreadsheet. **If we sell through 70%, who will buy the rest tomorrow and at what price?**
+![Illustrative perceptual map comparing preparation ease and perceived ease of independent retrieval](/images/guides/packing/map-en.svg)
 
-Assume one unit per new customer, $10 outbound fulfillment, $8 in nonrefundable fees and $42 in acquisition spend per shipped order. Twelve percent get full refunds. Each returned scale costs $12 to process and recovers $20 before that handling charge. Samples and photography cost $1,800 up front.
+Look at C and D. An old cube with a Tonight note scores 5.6 on both axes. A full set organized by day raises the retrieval score to 6.4 but drops preparation ease to 3.0. Somebody saved work in the hotel by giving someone else more work before departure.
 
-| Per shipment | Calculation | USD left |
-| --- | --- | ---: |
-| After stock, fulfillment and fees | 149 − 48 − 10 − 8 | 83.00 |
-| After expected refunds | Less 12% × (149 + 12 − 20) | 66.08 |
-| After acquisition | Less 42 | 24.08 |
+Ask AI for the paired differences by household as well. The fourth household gives both options the same retrieval rating. I’d ask them what the paper note already solved.
 
-Some teams call these lines CM1, CM2 and CM3. Send the definitions with the numbers. If a return must be scrapped, set recovery to zero. If you count the recovered value, don’t count the entire resale a second time.
+That’s the second change to the brief. Put the weeklong organizer aside. Try a first-night cube that works alongside bags the customer already owns. The sample has to earn its place against the note.
 
-Seventy shipments contribute $1,685.60, short of setup costs. Thirty units remain at $48 each. Stress-test a deadline at which unsold goods recover nothing.
+### Testing willingness to pay
 
-**$1,685.60 − $1,800 − $1,440 = −$1,554.40.**
+It costs very little to give a model 500 biographies and ask for a price vote. Nobody has to pay. In [a working paper by Brand, Israeli and Ngwe](https://www.hbs.edu/ris/Publication%20Files/23-062_6bfe7a5b-3ed9-4afd-a4c1-c91b60dd82e5.pdf#page=14), Study 1B compared model estimates with responses from 302 US adults. For two unfamiliar toothpaste flavors, the main model, GPT-3.5 Turbo, got the direction of willingness to pay reversed relative to the survey. That finding has a specific model and task behind it. Keep real people in the pricing decision.
 
-Replace zero with a credible net liquidation quote when you have one. This scenario doesn’t tell you the book value of inventory or today’s bank balance.
+Using [Qualtrics’ monadic concept testing approach](https://www.qualtrics.com/marketplace/concept-testing-study/), randomly show one concept per person at a common price. In a second round, use a fresh sample and hold the chosen concept constant while testing $19 and $25 in separate groups. Those are proposed price points. Give everyone the option to keep their own bag and ask why.
 
-![At 12 percent refunds the batch breaks even at 92 shipments. At 20 percent even selling out loses money.](/images/guides/k15/lot-en.svg)
+Have AI separate “too expensive” from “I don’t want another packing chore.” A price change might help with one of those. Once a sample can be delivered, track payments through the return window. Survey intent stays in the research file.
 
-Inventory and setup cost $6,600. Once inventory is paid for, each shipment brings back $24.08 plus the $48 already paid, or $72.08. Divide $6,600 by $72.08 and round up to 92 shipments. Ship all 100 and $608 remains. At 20% refunds the same sellout loses $520.
+## From a concept to a brand someone remembers
 
-### Would a price cut to $129 help?
+Hand the designer the scrap of paper marked Tonight. She might reasonably ask what you need her for.
 
-Hold other unit costs constant. Contribution before ads falls from $66.08 to $48.48. At a fixed total ad budget it takes about 36.3% more orders to match the original contribution before ads. Seventy orders become roughly 96. But if acquisition still costs $42 per order, selling all 100 loses $1,152.
+A note tells you which cube to open. Watch the next few seconds. Pull two sets of pajamas out of a pile and tomorrow’s clothes come tumbling onto the bed. The first-night cube may have become a smaller version of the suitcase.
 
-One comparison fixes total spend. The other fixes spend per customer. Ask which assumption the proposed promotion depends on.
+That’s a hypothesis. A couple of bags, a piece of cloth and some clips can test it.
 
-At 70 shipments with no recovery on unsold goods, the batch can afford about $19.79 per new customer. Only at 100 does that ceiling reach $48.08. Leave room for payroll and development before treating it as a bid.
+### Ask AI for designs and reasons they might fail
 
-[Try the first-batch calculator](#launch-calculator). Change shipments and refunds first. If the project only works at a sellout, ask about smaller releases. Staging payments can help cash flow. Reducing inventory exposure requires the right to cancel unmade units.
+| Prototype | Opening experience | What might go wrong? |
+| --- | --- | --- |
+| A, old bag plus note | Everything is together | The control we need to beat |
+| B, book style | Tonight on the left, tomorrow on the right, each with a mesh cover | Extra zipping and an awkward spread |
+| C, flap | A flap holds tomorrow’s things beneath the pajamas | Clothes shift when carried |
 
-For perspective, [Ziel Home’s first-half 2026 filing](https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-27/6b60b9d8-5321-4be4-a05a-c532acd3c351.PDF#page=26) shows roughly RMB 4.826 billion in revenue and RMB 3.106 billion in cost of sales, a gross margin around 35.6%. Selling expenses were about RMB 1.114 billion. A group margin can’t tell you who will take those thirty scales.
+Use a sketch of the existing pattern as a composition reference in [Adobe Firefly](https://www.adobe.com/us/learn/firefly/web/generative-ai-structure-reference-image). Keep the viewpoint the same across concept images. Then ask a language model to translate each drawing into questions the sample maker can answer. How many seams does B add? Where does C attach? Which panels can we reuse? Some very convincing renderings leave the zipper with nowhere to go.
 
-## Where should Amazon, Shopify and AI shopping answers agree?
+Here’s what I’d put in the product requirements document.
 
-You have ten working days before a small run ships. Someone wants Amazon A+ assets. Someone else has fifty questions they want ChatGPT to answer. I’d spend the first morning settling whether the 15 mm includes the pad.
-
-Photograph the signed sample beside a readable gauge. Record the date, model, revision, accessories and reviewer. When engineering changes the assembled height to 17 mm, the owner of the product page, feed, creator brief, template and support library should each know.
-
-![One approved dimension carried through a product page, a feed and a support reply](/images/guides/k15/record-en.svg)
-
-### When the buyer starts on Amazon
-
-Treat “espresso scale for small drip tray” as a search hypothesis. Check actual impressions, clicks and purchases in your reports. Don’t let a model invent the monthly volume.
-
-Identify category and model in the title. Use a secondary image for assembled height and another for a failed fit. Explain where to measure in a bullet and put the full demonstration in A+. Check [Amazon’s variation review guidance](https://sellercentral.amazon.com/seller-forums/discussions/t/04dd8d25-0f87-446e-b830-81cd94764cee?mons_sel_locale=en_US) before counting on a redesigned version inheriting reviews.
-
-### When the buyer needs a demonstration
-
-A Shopify page can put the template, fit film, return conditions and order button together. Use a US mobile checkout to test shipping quotes, payment, confirmation, cancellation and refunds. For mainland Chinese entities, [Shopify’s China guidance](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/china) describes invitation-only early access and a WorldFirst connection for the covered payment service. Verify eligibility in the actual account before scheduling a launch.
-
-Here’s the answer I’d want on the K15 page.
-
-> Will my 68 mm cup fit under an 80 mm spout with this scale?
+> **Task** — One adult packs. Another who didn’t watch retrieves two sets of pajamas without disturbing tomorrow’s outfits.
 >
-> No. The cup and scale need 83 mm together. Measure from the drip tray to the lowest point of the installed spout before you order.
+> **Control** — Rotate the order of the ordinary cube with a note, the book and the flap. Use comparable loads and the same case. Give no hints during the recorded task.
+>
+> **Measures** — Record unaided first attempts and the number of next-day items pulled out. Track preparation time, requests for help and extra factory operations.
 
-Put the diagram, tested models and returns link beside it. Mark untested machines as such. Ask customers to keep identifying details out of photos. Get separate permission before using a support photo in an ad.
+![Three proposed openings for the first-night cube with an ordinary labeled bag as the control](/images/guides/packing/prototype-en.svg)
 
-### What does answer engine optimization change?
+With permission, turn test footage into a timestamped event log. Have AI link each wrong opening, search and request for help to a prototype. Someone who can’t read a label has a different problem from someone who understands it but can’t open the compartment. Read times from the recording and review uncertain actions manually.
 
-Read two sentences out of context. Can someone still tell when the answer applies?
+Advance a version only if it keeps clothes in place at an acceptable cost in preparation. If all three perform alike, I’d offer the note as a free packing card to gauge interest. Production can wait.
 
-[Google’s generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers crawling, indexing and snippet eligibility. [OpenAI’s shopping documentation](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search) discusses query context and product information. Track whether the page can be read, whether the product appears, whether it’s described accurately and whether anyone buys.
+### Position the product for both adults
 
-For a black US variant, match the page, [merchant markup](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) and feed on model, currency, price, availability, URL and market. Check eligibility and policies for [Shopify Catalog](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt), or validate each row against the current [direct feed specification](https://developers.openai.com/commerce/specs/file-upload/products?fields=required&version=currently-stable&view=table). Access doesn’t guarantee a recommendation.
+I’ll use **First Night Cube** as a working name. It hasn’t been [cleared as a trademark](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks). The initial audience is deliberately narrow. US families share luggage, trade caregiving duties and often stop for one night on a road trip.
 
-Save three questions each week about fit, cheaper alternatives and returns after use. Record date, market, response, citation and error. I’d fix an answer that says 12 mm before worrying about an answer that omits the brand.
+Ask for a line aimed at the packer, one for the person opening the suitcase and a third for someone searching the category. Here’s the promise I’d test with the packer.
 
-## What did the first customers actually cost?
+> Pack tonight’s things once. Either of you can unpack them.
 
-Send a coffee creator two cups. Ask for a continuous shot from locking the portafilter to lifting out the cup. Keep the few seconds where the taller cup catches. Those are the seconds a viewer needs to see.
+I’d try a crescent and a rising sun marked Tonight and Tomorrow. Repeat the crescent on the outer bag and the opening inside. On the next trip the user might remember what it means.
 
-Disclose gifts and commissions in line with [FTC guidance](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers). Agree on edits, paid usage and duration. Use AI to draft captions and flag missing conditions. Keep failed tests intact and never invent a customer experience. Share the [FTC review rule Q&A](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) with contractors.
+Give one group a few seconds with the package and ask who it’s for and what it does. A few days later, ask a separate group previously exposed to the design to recognize it on a shelf with logos hidden. Allow “none.” Ask AI to code unaided descriptions, including how many people think it’s a laundry bag. If the crescent means dirty clothes to a sizable share, hold the print run. Here’s more on [distinctiveness and differentiation](/en/essays/brand-differentiation-vs-distinctiveness-dba-science/).
 
-Search ads can reach people already looking up machine dimensions. A video may reach someone who routinely switches cups and has never considered another scale. Use separate links and creative IDs, then the same fit page.
+## Sell a single cube or a set? Draw the business first
 
-| Observation | First check |
+Two quotes arrive. Shipping is expensive relative to the price of a single bag. A six-piece set suits the factory schedule and raises the order value.
+
+We’ve just spent weeks learning that our likely customer already owns a set. Now we want them to replace the lot.
+
+This is where I’d bring out the [Business Model Canvas](https://www.strategyzer.com/library/the-business-model-canvas). Ask people to fill one in independently, then attach quotes, channel terms and customer evidence. These nine entries are working assumptions.
+
+| Building block | First-night proposal |
 | --- | --- |
-| Many template opens, few purchases | Printing friction and the share that failed the fit check |
-| Video drives orders and returns | Did the creator remove the tray? Which machines appear in comments? |
-| Strong dashboard, thin bank balance | Duplicate orders, returning buyers, usage fees, samples and refunds |
+| Customer segments | Families who share luggage, own cubes and change hotels often |
+| Value propositions | Someone else can find the pajamas and leave tomorrow’s outfit in place |
+| Channels | Family road-trip creators demonstrate it, a direct store explains it, Amazon tests existing category demand |
+| Customer relationships | Demonstration, packing card and one post-trip check-in |
+| Revenue streams | Single cube and two-pack, with paid add-ons tracked separately |
+| Key resources | Existing patterns, samples and licensed user footage |
+| Key activities | Testing, sampling, quality checks, filming and return analysis |
+| Key partners | Sewing factory, US test households, creators and a warehouse that documents returns |
+| Cost structure | Fabric, labor, inspection, freight, fulfillment, commissions, returns and filming |
 
-Assume $120 for samples and shipping, $300 for rights and $420 for media. Ads claim 16 orders and the creator link claims ten. Six overlap. If all twenty unique shipments went to new customers, acquisition cost $42 each. If three later get full refunds, each retained buyer cost about $49.41. The batch model already allows for refunds. Entering $49.41 would mix denominators.
+Business Model Canvas by [Strategyzer.com](https://www.strategyzer.com/library/the-business-model-canvas). Entries adapted for this example.
 
-We still haven’t established how many orders would have happened anyway. [TikTok Shop US Product GMV Max](https://seller-us.tiktok.com/university/course?content_id=6401284791207693&learning_id=6397225312519950) includes organic and paid orders in the relevant attribution scope. To estimate lift, leave a comparable audience or market unexposed. With a tiny launch, start by respecting your spending ceiling.
+### Ask AI where the canvas contradicts itself
 
-If qualified buyers get stuck at shipping or payment, use the [Shopify CRO guide and funnel calculator](/en/guides/ai-shopify-cro/). A shopper who ruled out a bad fit and one who couldn’t pay deserve different treatment.
+Give a model the completed canvas, two quotes and anonymized interviews. Ask which decisions are in tension and what evidence would change each decision.
 
-## Which customer service promises can AI make?
+“Already owns a full set” sits awkwardly alongside “only sold in packs of six.” A campaign showing seven days of color-coded outfits drifts from the overnight stop. And a beautifully explained single cube may cost too much to ship.
 
-The evening inquiry comes in. The customer names a machine but leaves out cup height. The assistant finds an old photo and says it fits.
+![How a factory preference for sets conflicts with existing ownership and shipping economics](/images/guides/packing/canvas-en.svg)
 
-Open that record. It needs cup height, portafilter version and tray position. Ask for missing details. Use arithmetic when the numbers are available. Escalate tight clearances, unclear photos and exceptions to the refund policy with the original record attached.
+That gives us a third revision. Keep the single cube and test an optional pair. Give both choices comparable exposure. Ask who the second bag is for. Pack both formats and get actual fulfillment quotes. Compare what equal groups of visitors leave after product, delivery, marketing and returns.
 
-In [a June 2026 working paper by Fang and colleagues](https://www.ifo.de/DocDL/cesifo1_wp12201.pdf), one randomized experiment on a cross-border platform involved 44,614 consumers. Spending was about 16.3% higher with immediate AI presale assistance than with a message saying live help was unavailable. A separate experiment supplementing human product descriptions estimated about 2.1%. Tasks and populations differed.
+If singles attract buyers but don’t support shipping, and nobody wants a pair, try an add-on in an existing luggage line. Without that line, the question becomes whether this product can support a standalone store.
 
-Look through a week of overnight tickets. How many people waited until morning for an answer about shipping, dimensions or box contents? Start with questions that have documented answers and audit errors and subsequent refunds. The study doesn’t estimate the effect of replacing your human team.
+According to [Amazon’s profile of Suzhou candle maker M&SENSE](https://globalselling.amazon.com/sellerstory/home/mansha), taking a large US candle format into Europe left excess stock. The team used AI to reorganize 16 years of orders by market, size, scent and packaging. Several features changed together, so the story can’t isolate sales attributable to AI. It does show how a factory can use its own order history to reconsider how much someone wants to buy at once.
 
-### What counts as repeat business for a scale?
+## How should Amazon, Shopify and AI shopping describe the same product?
 
-The first setup email can show how to seat all four feet. With marketing permission, send a measurement illustration to someone who stalled on fit. Offer a matching replacement pad when an owner asks about wear. Separate service notices from marketing and carry opt-outs across flows. Check the [US commercial email guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business).
+A go-to-market calendar often starts with photography on Monday, listings Tuesday, creator outreach Wednesday and ads Thursday.
 
-In [SwitchBot’s prospectus](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800168_c.pdf#page=301), about 55.9% of registered app users had connected at least two products as of the latest practicable date. A single bundle can do that. Find a second paid date and remove free replacements before claiming repeat purchases.
+Add one line at the top. **Who should understand what promise, at what moment, and where can they buy it?**
 
-Suppose 200 eligible owners are randomly split in half. Everyone gets normal service. In 30 days, eight accessory orders come from the email group and six from the holdout. Each contributes $12 after fulfillment and returns. Preparing and sending the email costs an extra $30.
+A parent planning two motel stops on the way to Yellowstone might search for packing cubes for family travel. Few will know the name First Night Cube. Make room for the category people know and the name you’d like them to remember.
 
-![Eight versus six orders implies an estimated negative six dollars after campaign costs](/images/guides/k15/test-en.svg)
+### Use AI to sort search intent before drafting the listing
 
-Keep non-openers in their assigned group. The estimated two extra orders contribute $24, leaving a $6 shortfall. One more order could flip the sign. Record the result as inconclusive. [Klaviyo’s flow split](https://help.klaviyo.com/hc/en-us/articles/360049849432) has different requirements from its [global holdout](https://help.klaviyo.com/hc/en-us/articles/18138290642971).
+Start with [Amazon Product Opportunity Explorer](https://sell.amazon.com/tools/product-opportunity-explorer/?mons_sel_locale=en_US), search term reports available to your account, on-site searches and support questions. Keep market, source, date and original metrics. Group queries by what the shopper hopes to do. Read the unclassified rows yourself.
+
+| Illustrative query, no volume claimed | Likely need | Response |
+| --- | --- | --- |
+| packing cubes for family travel | Share a case | Demonstrate packing for a family |
+| overnight bag for road trip | A standalone bag | Show that this is an organizer inside luggage |
+| compression packing cubes | Save volume | Exclude compression claims if unsupported |
+| packing cubes for kids by day | Plan a week of outfits | Explain the two time periods |
+
+The model may rank the second phrase highly because of “overnight.” The buyer might expect a shoulder strap. Add a column asking why a shopper using each phrase might be disappointed at delivery.
+
+### One approved fact sheet for three channels
+
+Suppose the book-style prototype passes. Product signs off on unit count, compartments, included items, care, photo IDs and unverified claims. The following examples assume that configuration.
+
+**Amazon.** Use [Amazon’s listing AI](https://sell.amazon.com/blog/amazon-listing-ai) to draft titles, bullets and descriptions with explicit exclusions. Try *Family Travel Packing Cube with Separate Sections for Pajamas and Next-Day Clothes*. Audit the draft for invented waterproofing, compression or capacity. A secondary image should show the closed cube. Two open halves can look like two separate items.
+
+**Shopify.** Open at the hotel. Then show the same clothes coming out of an ordinary cube and the divided one. Ask AI to order the page by objections from interviews. If the common question is “Why buy this when I own packing cubes?”, move the comparison ahead of the founder story. Follow with shipping, returns and checkout. Once traffic arrives, see the [Shopify conversion guide](/en/guides/ai-shopify-cro/).
+
+**AI shopping.** Ask *Do I get two cubes or one?* A useful answer fits in a line. *You get one cube with two sections.* Have a model answer from the page alone and flag language or pictures that suggest the wrong quantity. Test actual shopping surfaces separately and record date, market, answer and source. A correct internal test tells you nothing about whether the product will be recommended.
+
+Check [Google’s generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [OpenAI’s shopping documentation](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search). Align variant, price, availability, physical quantity and returns across the page and product data. A practical test for answer engine optimization is whether someone reading the answer knows how many bags will arrive.
+
+## Where will the first customers come from?
+
+Look for creators who have filmed family road trips, hotel changes or packing with kids. Check whether viewers ask if they have to unload the car at every stop. That’s more revealing than “family travel” in a profile.
+
+Have AI read transcripts and comment summaries you have permission to use. Request one relevant scene, one actual audience question and one reason to pass on each creator. Leave unsupported fields blank. Confirm audience geography, fees and usage rights directly.
+
+### Shoot one scene and test two openings
+
+The first opening addresses the packer. “Are you the only one who knows where everything went?” The second addresses the other adult. “Could you find the kids’ pajamas on the first try?” Use the same demonstration and landing page after each opening.
+
+Ask one adult to pack and another to come in and find the pajamas. Don’t explain the moon. Keep the footage of wrong guesses. AI can draft storyboards, caption variants and edit lists. Film the actual task. Disclose material connections under [FTC guidance](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) and arrange paid usage separately.
+
+![Compare two hooks with the same demonstration, offer and landing page](/images/guides/packing/creative-en.svg)
+
+Before launch, ask AI what you should do if different measures point in opposite directions. Here are illustrative numbers for comparable visitor groups.
+
+| 500 landing visits each | A, packer | B, other adult |
+| --- | ---: | ---: |
+| Finished the demo | 200 | 150 |
+| Paid orders | 18 | 14 |
+| Full refunds in the same window | 6 | 1 |
+| Orders kept | 12 | 13 |
+
+At the first row, you might shift spend to A. After returns it’s 2.4% versus 2.6%, a difference of one order. There’s too little evidence to declare B the winner. Read the six refunds in A.
+
+Ask the model to place each reason beside the exact line in the ad. If several people expected a set, correct the end frame and unit count before writing another twenty hooks.
+
+Preserve randomized assignment where available. Two creators posting separately also change account, audience and timing. Treat that comparison as exploratory. [Amazon Manage Your Experiments](https://sell.amazon.com/tools/manage-your-experiments) supports titles, images and A+ content for eligible brands and products. A new listing may lack sufficient traffic.
+
+## How can support tickets shape the next version?
+
+Before launch, everyone wants to add a feature. After launch I’d like to know what we can remove.
+
+Take three hypothetical tickets. One shopper reports a missing second bag. Another fits children’s pajamas but can’t fit an adult sweatshirt. A third opens the left side and the right side spills out.
+
+| AI task | Owner and response | Follow-up measure |
+| --- | --- | --- |
+| Group different ways of saying “I expected two” by page version | Merchandising fixes quantity and photos | Such questions per shipment of that version |
+| Group fit complaints by actual garment | Product checks winter layers against intended use | Returns involving the same load |
+| Group spills by model, batch and opening direction | Quality tests stock from the same batch | Reproduction and recurrence after rework |
+
+Without versions and lots, you get a longer description of unhappy customers. Negotiate return evidence with the warehouse early. In [Amazon’s profile of Pipibear](https://globalselling.amazon.com/sellerstory/home/pipibear), the team valued a small warehouse that could photograph and film individual returns. One clear view of the opening can beat a monthly total for “quality.”
+
+### Which questions can an AI assistant handle?
+
+In [AWS’s HelloTech case study](https://aws.amazon.com/cn/solutions/case-studies/hellotechenergy/), service staff could use generated answers directly for more than 30% of inquiries. Adoption tells you how often a draft was usable. Check whether the same customer returned with the same question to measure resolution.
+
+In [Fang and colleagues’ field research](https://www.ifo.de/DocDL/cesifo1_wp12201.pdf), a presale experiment involving 44,614 consumers estimated about 16.3% higher spending with immediate AI help than with a notice that live service was unavailable. For a team in China serving US shoppers, count how many people wait overnight just to confirm what’s in the box.
+
+Give the assistant approved versions, packing lists and policies. Let it explain quantity, compartments and use. Check whether a missing-item claim involves a single or a pair. Escalate damage, policy exceptions and conflicting records.
+
+In a desktop report, describe the question to [Shopify Sidekick](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/shopifyql-editor/generate-shopifyql-queries) and review its ShopifyQL. Start with available sales and returns by product and week. If support tags and factory lots live elsewhere, join them using pseudonymous order lines in an approved environment. Keep unmatched rows separate. Missing records don’t mean zero complaints.
+
+Now reconsider E08. If fabric keeps catching at the same spot on your own bags, try the guard. If it never appears, consider dropping it from development. A competitor’s problem may never become yours.
 
 ## On day 90, would you sign the second purchase order?
 
-In [August 2022](https://blog.bambulab.com/all-kickstarter-units-are-shipped-out/), Bambu Lab reported that more than 5,600 Kickstarter machines had left the factory. About a quarter had shipped from local warehouses to backers. Its [October account](https://blog.bambulab.com/bambulab-x1-kickstarter-acomplished/) covered lost parcels, shipping damage, software and support.
+The time saved is often in the handoff. Research retains source IDs. The sample has a control. The creator knows what to film. When a return arrives, someone knows which version to inspect.
 
-A factory can finish its part of an order before the buyer’s experience has begun. The supplier is asking for another deposit while the first buyers still have time to return the product.
+![A 90-day example connecting AI deliverables to six product and launch decisions](/images/guides/packing/roadmap-en.svg)
 
-Here’s how I’d schedule the first 90 days. Move the dates when certification, lead times or return windows require it.
+I’d schedule six short reviews for a textile factory with an existing pattern. Move the dates when sampling, freight, listing approvals or return windows take longer.
 
-| Days | Bring to the meeting | Reason to pause |
+| Days | Bring this AI-assisted work | Decide |
 | --- | --- | --- |
-| 1–14 | The workaround and a specific abandoned purchase | A spare cup solves the problem |
-| 15–30 | Approved measurements, failed fit footage, names and two quotes | Common setups fail or the downside is unaffordable |
-| 31–60 | A payment, shipment and refund test plus real orders | Checkout fails or channel costs exceed the ceiling |
-| 61–90 | Refunds by ship week, payouts, inventory and lead times | Recent cohorts are immature or cash runs out |
+| 1–10, ideas | Coded reviews, workarounds and contradictions | Which two problems deserve interviews? |
+| 11–20, demand | Paired journey, perceptual map and price objections | Who benefits and who does extra work? |
+| 21–35, product | Sketches, sample differences and test log | Does anything beat a note on an old bag? |
+| 36–45, business | Two canvases and quote conflicts | Single, pair or add-on? |
+| 46–65, GTM | Query intent, claims audit and creator brief | Which message on which channel? |
+| 66–90, iteration | Comparable refunds, misunderstandings and lot anomalies | Reorder, revise in a small run or stop? |
 
-I’d want three signatures. Product confirms the tested configurations. Operations reconciles spending with orders. Whoever manages cash lays out freight, supplier balances and payout dates. One person can sign three times.
+Before signing, I’d go back to a parent like the one who added name stickers. If both children know their names and a sticker works beautifully, that’s a good answer. We may have saved ourselves a warehouse full of moons.
 
-Suppose 70 K15s shipped and 30 remain. Demand has been seven a week for four weeks. Replenishment takes six weeks. With no inbound units or safety stock, that’s 42 units of demand and a gap of twelve. The minimum order is still a hundred.
+If the parent adds that their partner still opens every bag to find everything needed tonight, I’d like another five minutes.
 
-**Being twelve short doesn’t settle whether to order another hundred.**
-
-If the only cost of a stockout is twelve missed orders, that’s about $289 of contribution at $24.08 each. A hundred units tie up $4,800 in landed inventory. To compare lost contribution with capital committed, estimate how long the other 88 will take to sell, likely write-downs and any longer-term effect of going out of stock. Leave sunk sample costs out of the reorder. Include new tooling and expedited freight.
-
-I’d ask to join a smaller production run. Failing that, open a waitlist and read the return reasons. If people can’t lift the cup out, the next dollar belongs in the design of the feet.
-
-Back to the shopper who was three millimeters short. Imagine they come back a few days later with the dimensions of another cup. You still have the diagram. You know which portafilter they use. And you’re willing to print the next answer on the box.
-
-That’s the beginning of a brand.
+Hand them the sample and let them pack as usual. Pass the suitcase to the person who didn’t pack. Hold off on explaining the moon. Watch which side they open.

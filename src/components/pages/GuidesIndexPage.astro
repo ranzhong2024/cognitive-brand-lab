@@ -77,8 +77,8 @@ const collectionSchema = {
       </h1>
       <p class="font-sans text-sm sm:text-base text-slate-400 max-w-3xl leading-relaxed">
         {isEn
-          ? 'Every flagship guide combines verified 2026 primary benchmarks, U.S. & cross-border case teardowns, and zero-gate interactive calculators built directly for operating founders.'
-          : '每篇旗舰指南均围绕真实经营瓶颈构建：用 2026 一手官方案例、行为科学与交互算账工具把单件利润和增长路径算透，并与全站品牌笔记协同互链。'}
+          ? 'Explore AI-assisted product development and Shopify conversion with real cases, downloadable research data and hands-on tools.'
+          : '从第一款产品的用户调研、打样和上市，到 Shopify 独立站转化优化，跟着实际案例、研究数据和配套工具，一步步验证经营决策。'}
       </p>
     </header>
 
@@ -117,8 +117,8 @@ const collectionSchema = {
                 </div>
                 <div class="flex items-center justify-between pt-4 border-t border-[#232B3E]">
                   <span class="font-mono text-xs text-emerald-400">
-                    {g.data.calculatorType === 'launch'
-                      ? isEn ? 'First-batch Calculator' : '内置首批利润计算器'
+                    {gSlug === 'ai-brand-building'
+                      ? isEn ? '8 AI briefs + 2 datasets' : '8 条 AI 提示词与 2 份数据表'
                       : g.data.calculatorType !== 'none'
                       ? isEn ? 'Includes Free Interactive Calculator' : '内置免费漏斗与利润计算器'
                       : isEn ? 'Full Playbook' : '完整实战指南'}

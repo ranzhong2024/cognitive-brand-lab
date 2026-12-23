@@ -163,4 +163,4 @@ Whenever publishing a new bilingual essay, add two entries under `## Featured Ca
 
 ## Launch guide authoring
 
-Use calculatorType launch for first-batch economics, with one unit per acquired customer. Separate hypothetical assumptions from observed prices and company claims. Keep the bilingual visual labels, example totals, FAQ answers and source links in sync. The guide renders the same FAQ data on the page and in structured markup.
+The packing cube guide has calculatorType none. Preserve review IDs and distinguish observed review summaries from simulated ratings and proposed experiments. Keep both CSV languages, prompts, images, FAQs, and llms.txt in sync. Credit Strategyzer.com for the Business Model Canvas.

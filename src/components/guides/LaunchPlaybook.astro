@@ -1,0 +1,85 @@
+---
+interface Props { lang: 'zh' | 'en' }
+const en = Astro.props.lang === 'en';
+const prompts = [
+  [
+    "创意生成",
+    "Generate ideas",
+    "输入带编号的评论和退货摘要。逐行提取使用场景、阻碍、补救动作、本品或旧品、证据编号。优先找五星里仍要自己动手的记录。从不同动作各生成一个只改一处的方案，并列一个免费的替代方式。剔除品牌转入记录再做一次，标出消失的线索。",
+    "Use the numbered reviews and returns. Extract context, obstacle, workaround, item involved and source ID. Find five-star reviews that still require extra work. Suggest one single-change concept per action and a free alternative. Repeat without syndicated reviews and flag what disappears."
+  ],
+  [
+    "需求与定位",
+    "Map demand",
+    "先把同一趟旅程中打包者与取用者的原话按时间对齐，标出矛盾和未访谈的角色。若附了评分表，按方案分别计算两轴均值、每轴有效样本数和同户差值，输出散点图和可复算明细。只用表中观测值。若为模拟表，在标题里注明。没有评分时只交问卷草案。",
+    "Align the packer and retriever accounts of each trip. Flag disagreements and missing roles. If ratings are supplied, calculate both means, valid counts per axis and paired differences by household. Return a scatterplot and reproducible table. Label simulations. With no ratings, draft a survey only."
+  ],
+  [
+    "样品与品牌",
+    "Prototype the promise",
+    "依据确认的痛点和现有工艺，给我对照款、最少改动款和新结构款。每款写一个失败场景、一条给样品师的问题、一个拍摄动作和一个放弃条件。把第一版产品需求文档与品牌承诺逐句对照，标记已验证、待验证或不能写。",
+    "Using the observed pain and manufacturing constraints, propose a control, a minimal change and a new construction. For each, list a failure mode, a sample-room question, an action to film and a stop condition. Audit each brand promise against the requirements and mark verified, untested or unsupported."
+  ],
+  [
+    "商业模式画布",
+    "Stress-test the canvas",
+    "按 Business Model Canvas 九项分别整理单件与组合方案。引用报价或访谈编号，缺失处写待查。找出三对相互冲突的选择，分别说明会影响谁、能用什么低成本方法验证、什么结果会让我们撤掉组合款。不要虚构运费、销量或复购。",
+    "Compare singles and bundles across the nine Business Model Canvas blocks. Cite quotes and interview IDs. Leave gaps open. Find three conflicts, who bears each cost, a cheap test and a reason to drop the bundle. Never invent freight, demand or repeat purchases."
+  ],
+  [
+    "渠道上架",
+    "Prepare each channel",
+    "基于签样事实表和搜索词报告，为每个词写购物目的、适用的渠道、可能误购原因和处理建议。基于同一条事实，分别写 Amazon 副图文案、独立站首屏、购物问答。逐句附证据编号，无法证实的功能删掉并列入待问清单。",
+    "Use the approved product sheet and query report. For each query, return intent, channel, likely disappointment and action. Turn a single verified fact into Amazon image copy, a DTC opening and a shopping answer. Cite evidence per claim and quarantine unsupported features."
+  ],
+  [
+    "GTM 与创作者",
+    "Brief creators",
+    "只依据提供的创作者字幕和评论，每位候选人找一个相关场景、一条观众问题和一个不匹配的理由。给出两条仅开场不同的脚本，固定演示、优惠、页面和衡量窗口。提前写出观看、购买和退货结果相反时应查哪些记录。",
+    "Using supplied creator transcripts and comments, find one relevant scene, viewer question and reason to pass per creator. Draft two hooks with the same demo, offer, page and measurement window. Specify what to inspect if views, orders and returns point in different directions."
+  ],
+  [
+    "售后与迭代",
+    "Route feedback",
+    "用去标识订单行关联工单、版本和批次。先报未匹配数和重复数。分别归为描述误导、使用理解、产品缺陷、物流和待查。列出每类原文编号、发货分母、复现办法、责任人。涉及赔付和政策例外只出转人工摘要。",
+    "Join pseudonymous order lines to tickets, versions and lots. Report missing matches and duplicates first. Classify expectation, usage, product, delivery and unknown issues. Include source IDs, shipment denominators, reproduction steps and owner. Route compensation or exceptions to a human."
+  ],
+  [
+    "复盘与补货",
+    "Review the launch",
+    "先把未过退货期的订单分开。按同一观察窗口比较各版本的留存订单、投诉与退货。分别为补货、小批修订、暂停写最强证据和最强反证。列出还缺哪项记录、谁补、何时能复查。不要将归因订单直接算成新增订单。",
+    "Separate immature orders. Compare orders kept, complaints and refunds across versions over equal windows. Give the strongest evidence for and against reordering, revising and pausing. List missing records, owners and review dates. Don’t equate attributed orders with incremental demand."
+  ]
+];
+---
+<section id="launch-playbook" class="scroll-mt-24 mt-12 p-5 sm:p-8 border border-cyan-500/30 rounded-2xl bg-[#111622]" aria-labelledby="launch-heading">
+  <span class="text-xs font-mono text-cyan-300 tracking-widest">FIELD KIT / 01–08</span>
+  <h2 id="launch-heading" class="text-xl font-bold text-white my-3">{en ? 'Eight AI briefs to adapt for your product' : '从创意到上市，8 条可以直接改用的 AI 提示词'}</h2>
+  <p class="text-sm text-slate-300 leading-relaxed mb-5">{en ? 'Choose a stage, attach only authorized, de-identified material and replace the example with your product. Check the source IDs before making a decision.' : '打开对应阶段，换成你的品类，附上有权使用且已脱敏的资料。先核对输出里的原始编号，再拿结果开会。'}</p>
+  <div class="grid gap-3 md:grid-cols-2 items-start">
+    {prompts.map(([zh,eng,task,taskEn],index)=>(
+      <details class="rounded-xl bg-[#0c101a] border border-[#232B3E] p-4">
+        <summary class="text-slate-100 cursor-pointer text-base font-bold"><span class="text-cyan-300 font-mono mr-3">0{index+1}</span>{en ? eng : zh}</summary>
+        <p class="text-slate-200 leading-7 my-4 select-all">{en ? taskEn : task}</p>
+        <button type="button" class="text-cyan-300 px-3 py-2 border border-cyan-400/40 rounded-lg text-sm cursor-pointer" data-copy-brief aria-live="polite">{en ? 'Copy brief' : '复制提示词'}</button>
+      </details>
+    ))}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-brief]').forEach(button=>{
+    const label=button.textContent;
+    const en=document.documentElement.lang==='en';
+    button.addEventListener('click',async()=>{
+      const task=button.parentElement?.querySelector('p')?.textContent;
+      if(!task) return;
+      try{
+        await navigator.clipboard.writeText(task);
+        button.textContent=en?'Copied':'已复制';
+      }catch{
+        button.textContent=en?'Select the text to copy':'请选中上方文字复制';
+      }
+      setTimeout(()=>{button.textContent=label},2200);
+    });
+  });
+</script>

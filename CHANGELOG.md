@@ -5,6 +5,11 @@
 
 ---
 
+## [2026-12-22] Guide 02 · Product development and US GTM revision
+
+- Preserved the bilingual routes and eight chapters. Replaced the scale example and batch calculator with a packing cube case, two datasets per language, six diagrams plus cover, and eight reusable AI briefs. The Shopify CRO calculator is unchanged.
+- Updated guide cards, article and FAQ metadata, llms.txt and guide configuration. Public review summaries and synthetic ratings are labeled separately.
+
 ## [2026-12-22] Flagship Guide 02 · Cross-border brand launch
 
 - Added Chinese and English /guides/ai-brand-building/ pages, six original visuals per language and a browser-only first-batch calculator. K15 assumptions are illustrative.

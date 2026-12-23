@@ -1,5 +1,5 @@
 ---
-import LaunchCalculator from '../guides/LaunchCalculator.astro';
+import LaunchPlaybook from '../guides/LaunchPlaybook.astro';
 import Layout from '../../layouts/Layout.astro';
 import ShopifyCroCalculator from '../guides/ShopifyCroCalculator.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
@@ -16,9 +16,9 @@ const isEn = lang === 'en';
 const { Content, headings } = await render(guide);
 
 const slug = guide.id.replace(/^en\//, '');
-const launch = guide.data.calculatorType === 'launch';
-const calculatorLink = launch ? '#launch-calculator' : '#cro-calculator';
-const launchSubject = isEn ? 'First batch review' : '跨境品牌首批测算咨询';
+const launch = slug === 'ai-brand-building';
+const toolLink = launch ? '#launch-playbook' : '#cro-calculator';
+const launchSubject = isEn ? 'Product launch discussion' : '跨境品牌新品上市咨询';
 const guidePath = getLocalizedPath(`/guides/${slug}`, lang);
 const guidesIndexPath = getLocalizedPath('/guides', lang);
 const homePath = getLocalizedPath('/', lang);
@@ -140,19 +140,6 @@ if (guide.data.calculatorType === 'shopify-cro') {
   });
 }
 
-if (launch) {
-  schemaGraph.push({
-    '@type': 'SoftwareApplication',
-    '@id': guideUrl + calculatorLink,
-    url: guideUrl + calculatorLink,
-    name: isEn ? 'First-batch profit and break-even calculator' : '首批利润与回本销量计算器',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web Browser',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  });
-}
-
 if (guide.data.faqs && guide.data.faqs.length > 0) {
   schemaGraph.push({
     '@type': 'FAQPage',
@@ -231,7 +218,7 @@ const customSchema = {
       <!-- 50-Word AED Core Answer Box -->
       <div data-aeo-brief class="bg-[#111622] border-l-4 border-cyan-400 p-5 sm:p-6 rounded-r-2xl border-y border-r border-[#232B3E] shadow-xl mb-7">
         <div class="font-mono text-[11px] text-cyan-400 font-bold uppercase tracking-[0.16em] mb-2">
-          {launch ? (isEn ? 'THE FIRST 90 DAYS' : '先看这 90 天要验证什么') : isEn ? 'CORE ANSWER // 2026 EMPIRICAL VERDICT' : '核心结论 // 30 秒先看清账本'}
+          {launch ? (isEn ? 'IDEA GENERATION TO GTM' : '从创意到上市') : isEn ? 'CORE ANSWER // 2026 EMPIRICAL VERDICT' : '核心结论 // 30 秒先看清账本'}
         </div>
         <p class="font-sans text-sm sm:text-base text-slate-200 leading-relaxed">
           {guide.data.description}
@@ -253,22 +240,22 @@ const customSchema = {
 
       <!-- Dual-Track Action Buttons -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-3.5">
-        {guide.data.calculatorType !== 'none' && (
+        {(launch || guide.data.calculatorType !== 'none') && (
           <a
-            href={calculatorLink}
+            href={toolLink}
             class="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all shadow-[0_0_28px_rgba(0,242,254,0.25)]"
           >
-            {launch ? (isEn ? 'Calculate first-batch profit ↓' : '算算首批货能不能回本 ↓') : isEn ? 'Run Free Funnel & Profit Calculator ↓' : '免费诊断我的独立站漏斗 ↓'}
+            {launch ? (isEn ? 'Get the 8 AI briefs ↓' : '查看 8 条 AI 提示词 ↓') : isEn ? 'Run Free Funnel & Profit Calculator ↓' : '免费诊断我的独立站漏斗 ↓'}
           </a>
         )}
         <a
           href={launch ? '#launch-story' : '#guide-consult'}
           class="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-xl border border-[#3B4866] bg-[#111622] hover:border-cyan-400 text-slate-100 hover:text-cyan-300 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all"
         >
-          {launch ? (isEn ? 'Jump to the guide ↓' : '从一只咖啡杯读起 ↓') : isEn ? 'Book 30-Min 1-on-1 Funnel Audit →' : '预约 30 分钟 1 对 1 漏斗诊断 →'}
+          {launch ? (isEn ? 'Jump to the guide ↓' : '从一张姓名贴读起 ↓') : isEn ? 'Book 30-Min 1-on-1 Funnel Audit →' : '预约 30 分钟 1 对 1 漏斗诊断 →'}
         </a>
         <span class="font-sans text-xs text-slate-500 sm:ml-2">
-          {launch ? (isEn ? 'Illustrative figures · No signup' : '案例数字可自行修改 · 无需注册') : isEn ? 'Personal reply by Ran · No sales reps · Real-product DTC teams only' : '钟然本人回复 · 不转销售 · 仅面向真实产品出海团队'}
+          {launch ? (isEn ? 'Two datasets included' : '附评论编码表和模拟评分表') : isEn ? 'Personal reply by Ran · No sales reps · Real-product DTC teams only' : '钟然本人回复 · 不转销售 · 仅面向真实产品出海团队'}
         </span>
       </div>
     </header>
@@ -340,13 +327,13 @@ const customSchema = {
               </a>
             ))}
           </nav>
-          {guide.data.calculatorType !== 'none' && (
+          {(launch || guide.data.calculatorType !== 'none') && (
             <div class="mt-4 pt-3.5 border-t border-[#232B3E]">
               <a
-                href={calculatorLink}
+                href={toolLink}
                 class="block w-full text-center py-2 px-3 rounded-lg border border-cyan-500/40 bg-cyan-950/30 hover:bg-cyan-950/60 font-mono text-[11px] font-bold text-cyan-300 transition-colors"
               >
-                {launch ? (isEn ? '↗ First-batch calculator' : '↗ 首批利润计算器') : isEn ? '↗ Open Profit Calculator' : '↗ 回到漏斗与利润计算器'}
+                {launch ? (isEn ? '↗ Eight AI briefs' : '↗ 查看各阶段提示词') : isEn ? '↗ Open Profit Calculator' : '↗ 回到漏斗与利润计算器'}
               </a>
             </div>
           )}
@@ -354,10 +341,10 @@ const customSchema = {
 
         <div class="hidden lg:block rounded-2xl border border-[#232B3E] bg-[#0C101A] p-5">
           <div class="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-emerald-400 mb-2">
-            {launch ? (isEn ? 'FIRST BATCH REVIEW' : '首批采购复核') : isEn ? '1-ON-1 FUNNEL REVIEW' : '真实账本 1 对 1 复核'}
+            {launch ? (isEn ? 'PRODUCT LAUNCH' : '新品开发与上市') : isEn ? '1-ON-1 FUNNEL REVIEW' : '真实账本 1 对 1 复核'}
           </div>
           <p class="font-sans text-xs text-slate-300 leading-relaxed mb-4">
-            {launch ? (isEn ? 'Bring a quote, your expected shipments and likely refunds.' : '带上工厂报价、预计发货量和退货原因，一起看看这批货能承担多少获客成本。') : isEn
+            {launch ? (isEn ? 'Bring a customer problem, your current product and the decision you face.' : '带上顾客遇到的具体麻烦和你正在考虑的两个方案，一起看看先验证什么。') : isEn
               ? 'Bring your Shopify, GA4, and ad dashboard numbers. We isolate the top 3 profit-verified CRO fixes before you spend another dollar on ads.'
               : '带上你的 Shopify、GA4 和广告后台数据，先算清退货后的贡献毛利，再锁定最值得优先测的 3 个漏斗卡点。'}
           </p>
@@ -365,7 +352,7 @@ const customSchema = {
             href="#guide-consult"
             class="block w-full text-center py-2.5 px-3 rounded-lg bg-slate-100 hover:bg-cyan-300 text-[#030712] font-mono text-[11px] font-extrabold uppercase tracking-wider transition-colors"
           >
-            {launch ? (isEn ? 'Discuss a launch →' : '聊聊首批采购 →') : isEn ? 'Book Audit →' : '预约独立站诊断 →'}
+            {launch ? (isEn ? 'Discuss a launch →' : '聊聊新品方案 →') : isEn ? 'Book Audit →' : '预约独立站诊断 →'}
           </a>
         </div>
       </aside>
@@ -375,21 +362,23 @@ const customSchema = {
         <div class="prose-custom guide-prose">
           <Content />
           {launch && guide.data.faqs.length > 0 && (
-            <section id="faq" class="mt-10 space-y-3">
-              <h3>{isEn ? 'Launch questions' : '首批采购常见问题'}</h3>
-              {guide.data.faqs.map(item => (
-                <details class="rounded-xl border border-[#232B3E] p-4">
-                  <summary class="cursor-pointer font-semibold text-slate-200">{item.question}</summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
+            <section id="faq" class="mt-12 border-t border-[#232B3E] pt-3">
+              <h3>{isEn ? 'Three questions before launch' : '上市前，回看三个问题'}</h3>
+              <dl>
+                {guide.data.faqs.map(item => (
+                  <div class="my-5">
+                    <dt class="font-semibold text-slate-100">{item.question}</dt>
+                    <dd class="mt-2 text-sm leading-7 text-slate-300">{item.answer}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           )}
         </div>
       </article>
     </div>
 
-    {launch && <LaunchCalculator lang={lang} />}
+    {launch && <LaunchPlaybook lang={lang} />}
 
     <!-- Author Proof Card -->
     <section class="mt-16 pt-12 border-t border-[#232B3E]">
@@ -470,10 +459,10 @@ const customSchema = {
     <section id="guide-consult" data-subject={launch ? launchSubject : undefined} class="mt-12 scroll-mt-24">
       <div class="rounded-2xl border border-cyan-500/35 bg-gradient-to-br from-[#111622] via-[#0D1322] to-[#09090B] p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
         <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-400 mb-2">
-          {launch ? (isEn ? 'FIRST BATCH REVIEW' : '跨境品牌 · 首批采购复核') : isEn ? 'DIRECT ADVISORY // 1-ON-1 FUNNEL & MARGIN AUDIT' : '1 对 1 漏斗与利润复核 // 创始人亲自回复'}
+          {launch ? (isEn ? 'PRODUCT LAUNCH' : '跨境品牌 · 新品开发与上市') : isEn ? 'DIRECT ADVISORY // 1-ON-1 FUNNEL & MARGIN AUDIT' : '1 对 1 漏斗与利润复核 // 创始人亲自回复'}
         </div>
         <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-slate-100 leading-[1.45] mb-2">
-          {launch ? (isEn ? 'What would make the first order worthwhile?' : '你的第一张采购单，还差哪个数字？') : isEn
+          {launch ? (isEn ? 'Which idea would you test first?' : '两个产品方向，你想先验证哪一个？') : isEn
             ? 'Bring Your Real Shopify, GA4 & Margin Numbers'
             : '带上你的 Shopify、GA4 和广告账本，先锁定最值钱的 3 个修复点'}
         </h2>
@@ -490,7 +479,7 @@ const customSchema = {
           <textarea
             name="message"
             rows="4"
-            placeholder={launch ? (isEn ? 'Product, first batch size, estimated shipments and your question' : '例如，首批 100 台，预计发出 70 台。应该谈分批交货还是减量？') : isEn
+            placeholder={launch ? (isEn ? 'Product, customer problem and competing ideas' : '例如，顾客已经有一套收纳袋，怎样验证新设计值得单独购买？') : isEn
               ? 'e.g. Category, monthly sessions, current CVR/AOV, main channel (Shopify / Amazon), and the #1 bottleneck you want audited...'
               : '例如：产品品类、月会话与当前转化率/客单价、主要渠道（Shopify / 亚马逊），以及目前最卡壳的 1 个经营问题...'}
             class="w-full rounded-xl border border-[#232B3E] bg-[#09090B] px-4 py-3 font-sans text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
