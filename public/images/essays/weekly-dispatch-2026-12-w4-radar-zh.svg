@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid7radzh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="url(#grid7radzh)"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="48" y="58" fill="#2DD4BF" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">ILLUSTRATIVE UNIT MATH // 寄样差额与视频替代测算</text>
+  <text x="752" y="58" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="11">BRANDOS LAB™</text>
+  <text x="48" y="94" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17.5" font-weight="800">2,000 − 560 = 1,440 美元缺口：视频替代需要每条净省多少？</text>
+
+  <rect x="48" y="122" width="224" height="254" rx="10" fill="#181116" stroke="#F43F5E" stroke-opacity="0.55"/>
+  <text x="64" y="148" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">起点 // 80 单全为新增的缺口</text>
+  <text x="64" y="176" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">寄样前置支出：2,000 美元</text>
+  <text x="64" y="196" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">100 份样品 × 20 美元（连货带邮）</text>
+  <line x1="64" y1="212" x2="256" y2="212" stroke="#3F1D2B"/>
+  <text x="64" y="234" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">扣除 80 单贡献：−560 美元</text>
+  <text x="64" y="254" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">80 × (10 美元剩余 − 3 美元佣金)</text>
+  <line x1="64" y1="270" x2="256" y2="270" stroke="#3F1D2B"/>
+  <text x="64" y="294" fill="#FDA4AF" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">还差以下金额才能补平本轮投入：</text>
+  <text x="64" y="324" fill="#F8FAFC" font-family="'JetBrains Mono', sans-serif" font-size="22" font-weight="800">1,440 美元</text>
+  <text x="64" y="356" fill="#FB7185" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">单靠卖货打平需 286 单（模拟算例）</text>
+
+  <path d="M 274 248 L 284 248" stroke="#2DD4BF" stroke-width="2"/>
+  <polygon points="282,244 288,248 282,252" fill="#2DD4BF"/>
+
+  <rect x="288" y="122" width="224" height="254" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="304" y="148" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">情况一 // 12 条均能用</text>
+  <text x="304" y="176" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">全部拿到二次投放授权</text>
+  <text x="304" y="196" fill="#A7F3D0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">且 12 条均对应 1 月原定待拍片单</text>
+  <line x1="304" y1="212" x2="496" y2="212" stroke="#1E293B"/>
+  <text x="304" y="236" fill="#A7F3D0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">1,440 ÷ 12 条，补足差额每条须净省：</text>
+  <text x="304" y="272" fill="#F8FAFC" font-family="'JetBrains Mono', sans-serif" font-size="22" font-weight="800">120 美元 / 条</text>
+  <line x1="304" y1="292" x2="496" y2="292" stroke="#1E293B"/>
+  <text x="304" y="314" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">对照外包开箱报价 500 美元</text>
+  <text x="304" y="332" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">若 1 月原就没打算拍，省下的钱 = 0</text>
+  <text x="304" y="356" fill="#10B981" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">须再减掉另付的授权费与剪辑费</text>
+
+  <text x="520" y="252" text-anchor="middle" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">OR</text>
+
+  <rect x="528" y="122" width="224" height="254" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <text x="544" y="148" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="800">情况二 // 仅 3 条能用</text>
+  <text x="544" y="176" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">剪完筛选后只留 3 条</text>
+  <text x="544" y="196" fill="#BAE6FD" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">其余 9 条缺授权、不切题或不可投</text>
+  <line x1="544" y1="212" x2="736" y2="212" stroke="#1E293B"/>
+  <text x="544" y="236" fill="#BAE6FD" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">1,440 ÷ 3 条，补足差额每条须净省：</text>
+  <text x="544" y="272" fill="#F8FAFC" font-family="'JetBrains Mono', sans-serif" font-size="22" font-weight="800">480 美元 / 条</text>
+  <line x1="544" y1="292" x2="736" y2="292" stroke="#1E293B"/>
+  <text x="544" y="314" fill="#F8FAFC" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">单条替代门槛抬高 4 倍</text>
+  <text x="544" y="332" fill="#94A3B8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">必须真正替下一轮自拍省出全额制作费</text>
+  <text x="544" y="356" fill="#38BDF8" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">扣完授权与剪辑成本后仍需净省 480</text>
+
+  <rect x="48" y="394" width="704" height="42" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="419" fill="#E2E8F0" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="700">替代核算规则：素材节省净额 = 实际取消的原定拍摄支出 − 新增授权与剪辑费（仅展示 80 单全为新增的模拟算例）</text>
+
+  <text x="48" y="458" fill="#52525B" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">BRANDOS LAB™ // 品牌科学实验室™ · 模拟算例</text>
+  <text x="752" y="458" text-anchor="end" fill="#52525B" font-family="'JetBrains Mono', monospace" font-size="10.5">SEEDING SHORTFALL &amp; VIDEO OFFSET // ZH</text>
+</svg>
