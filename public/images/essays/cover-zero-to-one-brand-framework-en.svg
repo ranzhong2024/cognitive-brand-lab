@@ -27,12 +27,13 @@
   <rect width="800" height="500" fill="url(#bgGradEn)"/>
   <rect width="800" height="500" fill="url(#swissGridEn)"/>
   <rect width="800" height="500" fill="url(#cyanAuraEn)"/>
+  <g transform="translate(56, 35) scale(0.86)">
   <rect x="16" y="16" width="768" height="468" rx="14" fill="none" stroke="#1E293B" stroke-width="1"/>
 
   <!-- Top Telemetry Header -->
   <rect x="44" y="38" width="232" height="26" rx="13" fill="rgba(0, 242, 254, 0.09)" stroke="rgba(0, 242, 254, 0.35)" stroke-width="1"/>
   <circle cx="60" cy="51" r="3.5" fill="#00F2FE"/>
-  <text x="72" y="55" fill="#00F2FE" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="1.5">M1 // BRAND ARCHITECTURE</text>
+  <text x="72" y="55" fill="#00F2FE" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="1.5">BRANDOS // BRAND OVERVIEW</text>
   <text x="752" y="55" fill="#64748B" font-family="monospace" font-size="11" font-weight="bold" text-anchor="end" letter-spacing="1.2">FIELD OBSERVATION · 01</text>
   <line x1="44" y1="80" x2="756" y2="80" stroke="#1E293B" stroke-width="1"/>
 
@@ -57,7 +58,7 @@
     <rect x="0" y="96" width="342" height="38" rx="8" fill="#0F172A" stroke="#1E293B"/>
     <circle cx="18" cy="115" r="4.5" fill="#10B981"/>
     <text x="34" y="119" fill="#E2E8F0" font-family="sans-serif" font-size="13.5" font-weight="bold">Spence Costly Signals</text>
-    <text x="326" y="119" fill="#6EE7B7" font-family="monospace" font-size="10.5" text-anchor="end">MARGIN LOCK</text>
+    <text x="326" y="119" fill="#6EE7B7" font-family="monospace" font-size="10.5" text-anchor="end">TRUST PROOF</text>
   </g>
 
   <!-- Right Column: 5-Layer Glowing Architectural Stack -->
@@ -69,20 +70,21 @@
     <text x="165" y="56" fill="#FDE68A" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L5 · Governance &amp; Equity</text>
 
     <polygon points="56,88 274,88 290,128 40,128" fill="rgba(16, 185, 129, 0.14)" stroke="#34D399" stroke-width="1.8"/>
-    <text x="165" y="112" fill="#A7F3D0" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L4 · Mental × Physical Scale</text>
+    <text x="165" y="112" fill="#A7F3D0" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L4 · Mental &amp; Physical Reach</text>
 
     <polygon points="38,144 292,144 308,184 22,184" fill="rgba(192, 132, 252, 0.14)" stroke="#C084FC" stroke-width="1.8"/>
-    <text x="165" y="168" fill="#E9D5FF" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L3 · CBBE Resonance Ladder</text>
+    <text x="165" y="168" fill="#E9D5FF" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L3 · Equity &amp; Value Pricing</text>
 
     <polygon points="20,200 310,200 324,240 6,240" fill="rgba(129, 140, 248, 0.15)" stroke="#818CF8" stroke-width="1.8"/>
     <text x="165" y="224" fill="#C7D2FE" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L2 · Identity Prism &amp; DBAs</text>
 
     <polygon points="4,256 326,256 340,298 -10,298" fill="rgba(0, 242, 254, 0.16)" stroke="#00F2FE" stroke-width="2"/>
-    <text x="165" y="281" fill="#E0F2FE" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L1 · Golden Circle, CEPs &amp; JTBD</text>
+    <text x="165" y="281" fill="#E0F2FE" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">L1 · Strategy, CEPs &amp; JTBD</text>
   </g>
 
   <!-- Bottom Footer Strip -->
   <line x1="44" y1="448" x2="756" y2="448" stroke="#1E293B" stroke-width="1"/>
   <text x="46" y="470" fill="#64748B" font-family="monospace" font-size="11">CASES: LIQUID DEATH · PATAGONIA · WARBY PARKER</text>
   <text x="754" y="470" fill="rgba(0, 242, 254, 0.55)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="end">BRANDOS LAB™ // COGNITIVE BRAND SCIENCE</text>
+  </g>
 </svg>

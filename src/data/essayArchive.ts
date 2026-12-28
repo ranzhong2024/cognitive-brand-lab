@@ -14,8 +14,8 @@ interface ArchiveCopy {
 export const archiveCopy: Partial<Record<string, ArchiveCopy>> = {
   'zero-to-one-brand-framework-architecture': {
     title: {
-      zh: '从 0 到 1 搭建品牌框架，除了 Logo 还要做什么？',
-      en: 'How to build a brand from scratch, beyond the logo',
+      zh: '从 0 到 1 搭建出海品牌框架：一笔订单后留下了什么？',
+      en: 'Building a brand from 0 to 1: What remains after an order?',
     },
   },
   'weekly-dispatch-2026-12-w4-roas-illusion-seeding-ai-metrics': {
