@@ -37,7 +37,7 @@ Tailwind theme color tokens (`tailwind.config.mjs`):
 | **Deep Section** | `Footer` / alternating sections | `#0A0D14` | Full-bleed section contrast (`AntithesisMatrix`, `Proof Center`, `Footer`) |
 | **Card Surface** | `lab-black-surface` | `#111622` | Primary cards, TOC container, executive brief, header lang toggle |
 | **Elevated Surface** | `lab-black-elevated` | `#182030` | Hover states, diagram tags, modal close hover |
-| **Stream / Input** | Editorial index variants | `#101521` / `#0C101A` / `#131A2B` / `#141B2B` / `#0B0F17` | `EssaysIndexPage` search box, pinned card gradient, stream cards |
+| **Notes archive** | Local feature and directory accents | `#101826` / `#a3f1e0` / `#372017` / `#5ce6f5` | BrandOS layers, issue number, growth case, active filter |
 | **Subtle Border** | `lab-border-subtle` (`--color-border`) | `#232B3E` | Primary `1px` structural borders, dividers, table cell borders |
 | **Strong Border** | `lab-border-strong` | `#3B4866` | Scrollbar hover thumb, emphasized borders |
 | **Primary Text** | `lab-white-stark` | `#F8FAFC` | Headings, bold strong copy, primary body text |
@@ -128,7 +128,8 @@ Rendered inside `<article class="... min-w-0 max-w-[76ch] mx-auto w-full"><div c
 - **Tailwind Breakpoints**: `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`).
 - **Standard Content Containers**:
   - `HomePage`, `AboutPage`, `EssayDetailPage`, `ModuleDetailPage`, `Header`, `Footer`: `max-w-6xl mx-auto px-5 md:px-8` (`Header`: `px-4 sm:px-5 md:px-10 py-3`)
-  - `EssaysIndexPage`: `max-w-5xl mx-auto px-5 md:px-8`
+  - `EssaysIndexPage`: `width: min(1136px, 90%)`. The lead spans two rows beside the latest weekly and one growth case (1.62:1 columns, 16px gap). At ≤900px place the lead above two smaller cards. At ≤635px stack all three. Keep the blue layered model, mint issue number and orange running lanes distinct. Use the site's typefaces and a single H1. Let titles wrap.
+  - Below the highlights, show date, category with module or issue, concise title and reading time, separated by fine rules. Use one full-row link per note. On narrow screens put metadata above the title. Keep the detailed diagrams in article views.
 - **Vertical Section Rhythm**: `py-16 sm:py-24` or `py-20 sm:py-28`; `AboutPage` uses `flex flex-col gap-16 sm:gap-24` with `border-t border-[#232B3E] pt-16`.
 
 ### 4.2 Background Swiss Grid Overlays
@@ -198,5 +199,5 @@ To support sharp scaling, dark-mode harmony, tiny payloads (<10 KB), and safe UT
    - On `pointerenter` / `touchstart`, injects `<link rel="prefetch" as="document">` once per same-origin path (skipping `saveData`, `2g`, `data-set-lang`, `_blank`, anchors, `mailto:`).
 4. **Interactive Widgets**:
    - `MobileDrawer.astro`: Slide-over right drawer (`w-[85%] max-w-[360px]`, `z-[100]`) with backdrop (`z-[90]`) locking `document.body.style.overflow = 'hidden'`.
-   - `EssaysIndexPage.astro`: Sticky filter bar (`top-[68px] z-30`), category tabs (`ALL`, `BrandOS`, `Dispatch`, `Growth`) synced with URL `#hash` (`#BrandOS`, `#Dispatch`, `#Growth`), sorting `BrandOS` by module rank (`M1`→`M6`) when selected and newest-first otherwise, plus live search across title, description, tags, and module.
+   - `EssaysIndexPage.astro`: Sticky directory controls at 68px. Use an underline and `aria-pressed` for the active filter. Search the full and short titles, feature text, topics, category, description, tags and module. Filtering affects the directory only.
    - `AboutPage.astro`: `#credentials` external badge verification cards (`IIBA® CBAP` + `Google Credly`) + `AbortController`-guarded delegated GA4 event listeners + `requestAnimationFrame` scroll-depth milestones (`25/50/75/90%`).

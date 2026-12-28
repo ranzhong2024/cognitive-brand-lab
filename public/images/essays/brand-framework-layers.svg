@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8aeaff" stop-opacity=".7"/>
+      <stop offset=".33" stop-color="#124486" stop-opacity=".9"/>
+      <stop offset=".68" stop-color="#0b3664" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#94faff" stop-opacity=".65"/>
+    </linearGradient>
+    <pattern id="grid" width="12.5" height="12.5" patternUnits="userSpaceOnUse">
+      <path d="M0 12.5V0H12.5" fill="none" stroke="#adffff" stroke-opacity=".28"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <g id="plate" transform="scale(1 .5) rotate(-45)" stroke="currentColor" fill="none">
+      <rect x="-100" y="-100" width="200" height="200" rx="9" stroke-width="9" filter="url(#glow)"/>
+      <rect x="-105" y="-95" width="200" height="200" rx="9" fill="currentColor" fill-opacity=".25"/>
+      <rect x="-100" y="-100" width="200" height="200" rx="9" fill="url(#glass)" stroke-width="1.5"/>
+      <rect x="-100" y="-100" width="200" height="200" rx="9" fill="url(#grid)"/>
+      <rect x="-87" y="-87" width="174" height="174" stroke-opacity=".5"/>
+      <path d="M-87-87h1m173 0h1m0 174h-1m-173 0h-1" stroke="#d5feff" stroke-width="4"/>
+      <circle r="75"/>
+      <circle r="72" stroke-width="2" stroke="#ceffff" stroke-dasharray="100 126"/>
+      <circle r="59" stroke-width="7" stroke-dasharray="1 4.15"/>
+      <circle r="48"/>
+      <circle r="30"/>
+      <circle r="10" fill="#cbffff"/>
+    </g>
+  </defs>
+  <g transform="translate(190 208)">
+    <use href="#plate" y="83" color="#289cff"/>
+    <use href="#plate" y="27" color="#28c0ff"/>
+    <use href="#plate" y="-29" color="#58e5ff"/>
+    <use href="#plate" y="-85" color="#acffff"/>
+    <path d="M-136-143v276M136-143v276M0-143v276" stroke="#baffff" stroke-opacity=".6" stroke-dasharray="2 5"/>
+  </g>
+</svg>

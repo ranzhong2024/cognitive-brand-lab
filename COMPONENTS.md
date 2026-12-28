@@ -66,7 +66,7 @@
 - **Path**: `src/components/EssayCard.astro`
 - **Purpose**: Vertical card (`bg-[#111622] border-[#232B3E] rounded-2xl`) displaying 16:10 cover image (or gradient fallback header), module/category badge (`BrandOS`, `M1`–`M6`, `Dispatch`, `Growth`), date, reading time, clamped 2-line title (`min-h-[56px]`), clamped 3-line description (`min-h-[64px]`), and bottom CTA. Exposes `data-module`, `data-title`, `data-desc`, `data-tags`.
 - **Props**: `essay: { id?, slug?, data: { title, description, module, moduleName, pubDate, readingTime, tags?, featured?, author?, coverImage?, coverAlt? } }`, `lang?: Lang`
-- **Where Used**: `ModuleDetailPage.astro` (note: `EssaysIndexPage.astro` uses a bespoke horizontal single-column magazine stream instead of `EssayCard`).
+- **Where Used**: `ModuleDetailPage.astro`. The notes archive renders its own highlights and compact directory.
 
 ### 2.4 `ModuleSectionCard.astro`
 - **Path**: `src/components/ModuleSectionCard.astro`
@@ -122,8 +122,9 @@ All route files under `src/pages/` are thin language wrappers passing `lang="zh"
 ### 3.3 `EssaysIndexPage.astro`
 - **Path**: `src/components/pages/EssaysIndexPage.astro`
 - **Routes**: `/essays/`, `/en/essays/`
-- **Structure**: Editorial masthead (`max-w-5xl`), sticky filter/search bar (`ALL`, `BrandOS`, `Dispatch`, `Growth` + `#essay-search-input`), full-width pinned horizontal feature (`zero-to-one-brand-framework-architecture`), single-column horizontal editorial stream (`#essays-stream` with `NEW` badge on index `0`, 16:10 thumbnail, up to 3 tags), empty search fallback (`#no-results`), and footer CTA.
-- **Interactive Logic**: Syncs active tab with URL hash (`#BrandOS`, `#Dispatch`, `#Growth`; `#M1`–`#M6` map to `BrandOS`), re-orders stream cards dynamically by `M1 → M6` when `BrandOS` filter is active or by `pubDate` descending otherwise, and filters in real time across `title`, `description`, `tags`, and `module`.
+- **Highlights**: Use the existing pinned introduction, newest localized Dispatch and `FEATURED_GROWTH_SLUG` (fallback to newest Growth). Use `public/images/essays/brand-framework-layers.svg`, a title-derived issue number and CSS track lines. For an unnumbered Dispatch, show the latest-issue label.
+- **Copy**: `src/data/essayArchive.ts` is keyed by locale-independent slug. Localize `title` for directory rows and optionally `headline` and `topic` for featured cards. Missing copy falls back to the original title. Keep full titles in search, link titles and JSON-LD.
+- **Directory**: Render every localized article once, including highlights. Keep sticky controls, empty state, reset, both guide destinations and the consultation link. Preserve hash aliases and browser navigation. Use module order in BrandOS and newest first elsewhere.
 
 ### 3.4 `EssayDetailPage.astro`
 - **Path**: `src/components/pages/EssayDetailPage.astro`

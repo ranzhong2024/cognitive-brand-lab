@@ -5,6 +5,11 @@
 
 ---
 
+## [2026-12-28] Bilingual Brand Notes archive
+
+- Replaced the repeated thumbnail stream on `/essays/` and `/en/essays/` with a framework introduction, latest weekly and selected growth case above a searchable directory.
+- Added bilingual archive copy keyed by slug, a shared layered illustration and responsive category controls. Search retains original titles, descriptions, tags and modules. The directory includes every featured essay.
+
 ## [2026-12-28] Fix Search Console `ProfilePage` Unrecognized `mainEntityOfPage` Warning
 
 - **Trigger**: Google Search Console non-critical `ProfilePage` structured data notice (`Unrecognized field "mainEntityOfPage"` on `ranbrandos.com`).

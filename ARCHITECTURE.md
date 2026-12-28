@@ -135,7 +135,7 @@ Verified `M1`–`M6` module slugs (`src/data/modules.ts`):
 - **`getAlternateUrls(pathname, siteUrl)`**: Generates `zhUrl` and `enUrl` used in `Layout.astro` for `<link rel="alternate" hreflang="zh-CN" | "en" | "x-default">`.
 - **`MODULE_ORDER`**: `{ BrandOS: 0, M1: 1, M2: 2, M3: 3, M4: 4, M5: 5, M6: 6, Dispatch: 7, Growth: 8 }`.
 - **`sortEssaysByModule(essays)`**: Sorts by `MODULE_ORDER`, then `pubDate` descending, then `id` descending. Used on `HomePage.astro` (`latestDispatch = dispatchEssays[0]`) and `ModuleDetailPage.astro`.
-- **`sortEssaysForIndex(essays)`**: Pins `PINNED_ESSAY_SLUG` (`'zero-to-one-brand-framework-architecture'`) first, then sorts remaining essays strictly by `pubDate` descending (tie-broken by `id` descending). Client-side JS in `EssaysIndexPage.astro` dynamically re-sorts by `data-order-module` (`M1 → M6`) when the `BrandOS` tab is active.
+- **`sortEssaysForIndex(essays)`**: Pins `PINNED_ESSAY_SLUG` first and orders the remaining essays by descending date and id. `EssaysIndexPage.astro` uses this for feature selection and the structured list. The visible directory includes the introduction at its publication date. The BrandOS filter uses `getModuleRank` and preserves newest-first order within each module.
 - **`getEssaySlug(essay)`**: Strips leading `en/` from collection `id` (`essay.id.replace(/^en\//, '')`) so ZH and EN counterparts share the exact same URL slug.
 
 ---

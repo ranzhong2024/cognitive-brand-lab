@@ -8,9 +8,9 @@ import {
   getModuleRank,
   PINNED_ESSAY_SLUG,
   sortEssaysForIndex,
-  type EssayCategory,
   type Lang,
 } from '../../utils/i18n';
+import { archiveCopy, FEATURED_GROWTH_SLUG } from '../../data/essayArchive';
 
 interface Props {
   lang?: Lang;
@@ -20,53 +20,49 @@ const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 
 const essays = sortEssaysForIndex(
-  (await getCollection('essays')).filter((e) => e.data.lang === lang)
+  (await getCollection('essays')).filter((essay) => essay.data.lang === lang)
 );
 
-const pinnedEssay = essays.find((e) => getEssaySlug(e) === PINNED_ESSAY_SLUG) || null;
-const streamEssays = pinnedEssay
-  ? essays.filter((e) => getEssaySlug(e) !== PINNED_ESSAY_SLUG)
-  : essays;
-
-const countByCategory = (cat: EssayCategory) =>
-  essays.filter((e) => getEssayCategory(e.data.module) === cat).length;
-
-const categoriesList = isEn
-  ? [
-      { id: 'ALL', name: 'All', count: essays.length, dot: 'bg-slate-200' },
-      { id: 'BrandOS', name: 'BrandOS', count: countByCategory('BrandOS'), dot: 'bg-sky-400' },
-      { id: 'Dispatch', name: 'Global AI Weekly', count: countByCategory('Dispatch'), dot: 'bg-teal-400' },
-      { id: 'Growth', name: 'Marketing & Growth', count: countByCategory('Growth'), dot: 'bg-orange-400' },
-    ]
-  : [
-      { id: 'ALL', name: '全部', count: essays.length, dot: 'bg-slate-200' },
-      { id: 'BrandOS', name: 'BrandOS', count: countByCategory('BrandOS'), dot: 'bg-sky-400' },
-      { id: 'Dispatch', name: '出海 AI 周报', count: countByCategory('Dispatch'), dot: 'bg-teal-400' },
-      { id: 'Growth', name: '营销增长', count: countByCategory('Growth'), dot: 'bg-orange-400' },
-    ];
-
-const categoryMeta: Record<EssayCategory, { labelZh: string; labelEn: string; badge: string; hoverBorder: string }> = {
-  BrandOS: {
-    labelZh: 'BrandOS',
-    labelEn: 'BrandOS',
-    badge: 'text-sky-300 bg-sky-950/70 border-sky-500/40',
-    hoverBorder: 'hover:border-sky-400/50',
-  },
-  Dispatch: {
-    labelZh: '出海 AI 周报',
-    labelEn: 'Global AI Weekly',
-    badge: 'text-teal-300 bg-teal-950/70 border-teal-500/40',
-    hoverBorder: 'hover:border-teal-400/50',
-  },
-  Growth: {
-    labelZh: '营销增长',
-    labelEn: 'Marketing & Growth',
-    badge: 'text-orange-300 bg-orange-950/70 border-orange-500/40',
-    hoverBorder: 'hover:border-orange-400/50',
-  },
+const labels = {
+  BrandOS: 'BrandOS',
+  Dispatch: isEn ? 'Global AI Weekly' : '出海 AI 周报',
+  Growth: isEn ? 'Marketing & Growth' : '营销增长',
 };
 
-const formatDate = (d?: Date) => (d ? new Date(d).toISOString().slice(0, 10) : '2026-08-24');
+const notes = essays.map((essay) => {
+  const slug = getEssaySlug(essay);
+  const { title, description, tags, module, readingTime, pubDate } = essay.data;
+  const category = getEssayCategory(module);
+  const copy = archiveCopy[slug];
+  const shortTitle = copy?.title[lang] || title;
+  const issue = category === 'Dispatch'
+    ? title.match(/(?:第\s*|Issue\s*#?)(\d+)(?:\s*期|\b)/i)?.[1]
+    : undefined;
+  const minutes = readingTime.match(/^\d+/)?.[0];
+  return {
+    slug, category, title, shortTitle, issue, module,
+    date: pubDate.toISOString().slice(0, 10),
+    href: getLocalizedPath(`/essays/${slug}`, lang),
+    headline: copy?.headline?.[lang] || shortTitle,
+    topic: copy?.topic?.[lang],
+    duration: minutes ? `${minutes} ${isEn ? 'min' : '分钟'}` : readingTime,
+    search: [title, shortTitle, description, ...tags, module, labels[category], copy?.headline?.[lang], copy?.topic?.[lang]]
+      .join(' ').toLowerCase(),
+  };
+});
+
+const intro = notes.find((note) => note.slug === PINNED_ESSAY_SLUG);
+const weekly = notes.find((note) => note.category === 'Dispatch');
+const growth = notes.find((note) => note.category === 'Growth' && note.slug === FEATURED_GROWTH_SLUG)
+  ?? notes.find((note) => note.category === 'Growth');
+const highlights = [weekly, growth].filter((note) => note !== undefined);
+const directory = [...notes].sort((a, b) => b.date.localeCompare(a.date));
+const categories = [
+  { id: 'ALL', name: isEn ? 'All' : '全部', count: notes.length },
+  ...Object.entries(labels).map(([id, name]) => ({
+    id, name, count: notes.filter((note) => note.category === id).length,
+  })),
+];
 
 const archiveUrl = `https://ranbrandos.com${getLocalizedPath('/essays', lang)}`;
 const homeUrl = `https://ranbrandos.com${getLocalizedPath('/', lang)}`;
@@ -90,7 +86,7 @@ const archiveSchema = {
         "numberOfItems": essays.length,
         "itemListElement": essays.map((essay, idx) => {
           const cat = getEssayCategory(essay.data.module);
-          const catLabel = isEn ? categoryMeta[cat].labelEn : categoryMeta[cat].labelZh;
+          const catLabel = labels[cat];
           return {
             "@type": "ListItem",
             "position": idx + 1,
@@ -111,9 +107,7 @@ const archiveSchema = {
   ]
 };
 
-const mailtoHref = isEn
-  ? 'mailto:ranzhongus@icloud.com?subject=BrandOS%20Architecture%20Inquiry&body=Hi%20Ran%2C%20after%20reading%20your%20Brand%20Notes%2C%20I%27d%20like%20to%20discuss%20implementing%20BrandOS.'
-  : 'mailto:ranzhongus@icloud.com?subject=BrandOS%20%E5%93%81%E7%89%8C%E7%B3%BB%E7%BB%9F%E5%92%A8%E8%AF%A2&body=%E6%82%A8%E5%A5%BD%20Ran%EF%BC%8C%E6%88%91%E5%9C%A8%E9%98%85%E8%AF%BB%E4%BA%86%E5%93%81%E7%89%8C%E7%AC%94%E8%AE%B0%E5%90%8E%EF%BC%8C%E5%B8%8C%E6%9C%9B%E6%8E%A2%E8%AE%A8%E5%A6%82%E4%BD%95%E4%B8%BA%E6%88%91%E4%BB%AC%E7%9A%84%E4%BA%A7%E5%93%81%E6%90%AD%E5%BB%BA%20BrandOS%20%E5%93%81%E7%89%8C%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E3%80%82';
+const contactHref = getLocalizedPath('/about#connect-ran', lang);
 ---
 
 <Layout
@@ -126,302 +120,116 @@ const mailtoHref = isEn
     : `拒绝营销玄学与白牌内卷。收录 ${essays.length} 篇出海品牌实战案例与北美财报拆解，覆盖定价毛利、亚马逊转独立站、Meta 投流、CRO 转化与因果归因，附 14 天测试清单。`}
   customSchema={archiveSchema}
 >
-  <div class="max-w-5xl mx-auto px-5 md:px-8 pt-14 sm:pt-20 pb-20 relative z-10">
-    <!-- Minimal Editorial Masthead -->
-    <header class="mb-10 sm:mb-12">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-cyan-400 uppercase tracking-[0.22em]">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-          <span>{isEn ? 'EDITORIAL ARCHIVE // BRAND NOTES' : 'EDITORIAL ARCHIVE // 品牌笔记与实例观察'}</span>
-        </div>
-        <div class="font-mono text-[11px] text-slate-500 uppercase tracking-wider">
-          {isEn ? `${essays.length} Essays · Newest First` : `共 ${essays.length} 篇深度观察 · 最新优先`}
-        </div>
-      </div>
-
-      <h1 class="font-sans font-black text-[34px] sm:text-[46px] text-slate-50 tracking-[-0.03em] leading-[1.12] mb-3.5">
-        {isEn ? 'Brand Notes & Case Studies' : '品牌笔记与实例观察'}
-      </h1>
-      <p class="font-sans text-[15px] sm:text-[16.5px] text-slate-400 leading-relaxed max-w-2xl">
-        {isEn
-        ? 'Field-tested essays on BrandOS systems, Global AI Weekly briefings, and marketing growth—grounded in real earnings and first-principles logic.'
-        : '聚焦 BrandOS 品牌体系、出海 AI 周报与营销增长实战案例。拒绝空洞口号，只写经得起财报与一线市场检验的硬核笔记。'}
+  <div class="archive relative z-10 mx-auto pb-20">
+    <header class="masthead">
+      <h1 class="font-black text-slate-50">{isEn ? 'Brand Notes' : '品牌笔记'}</h1>
+      <p class="text-slate-400">
+        {isEn ? 'From brand strategy to profit per order, how global brands grow.' : '从品牌策略到一笔订单的利润，拆解出海生意。'}
       </p>
-
-      <!-- Flagship Guide Spotlight Strip -->
-      <div class="mt-6 rounded-xl border border-cyan-500/35 bg-gradient-to-r from-cyan-950/35 via-[#111622] to-[#111622] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="min-w-0">
-          <span class="inline-block font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-cyan-400 mr-2">
-            {isEn ? 'NEW FLAGSHIP GUIDE 01' : '旗舰实战指南 01 · 附免费诊断工具'}
-          </span>
-          <span class="font-sans text-sm font-bold text-slate-100">
-            {isEn
-              ? '2026 AI-Powered Shopify CRO Playbook & Contribution-Margin Calculator'
-              : '2026 Shopify 独立站 AI 转化率优化（CRO）实战指南与漏斗利润计算器'}
-          </span>
-        </div>
-        <div class="flex items-center gap-3 shrink-0 font-mono text-xs">
-          <a
-            href={getLocalizedPath('/guides/ai-shopify-cro', lang)}
-            class="px-3.5 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-[#030712] font-extrabold transition-colors whitespace-nowrap"
-          >
-            {isEn ? 'Open Guide →' : '直达指南 →'}
-          </a>
-          <a
-            href={getLocalizedPath('/guides', lang)}
-            class="text-slate-400 hover:text-cyan-300 transition-colors whitespace-nowrap"
-          >
-            {isEn ? 'All Guides' : '全部指南'}
-          </a>
-        </div>
-      </div>
+      <a class="guide" href={getLocalizedPath('/guides/ai-shopify-cro', lang)}>
+        {isEn ? 'Shopify CRO guide & calculator' : '独立站转化指南与计算器'} <span class="text-cyan-300">↗</span>
+      </a>
     </header>
 
-    <!-- Sleek Filter Tabs & Compact Search -->
-    <div class="sticky top-[68px] z-30 -mx-2 px-2 py-3 mb-10 bg-[#09090B]/90 backdrop-blur-xl border-y border-[#1E2638] flex flex-col md:flex-row md:items-center justify-between gap-3.5">
-      <div class="flex flex-wrap items-center gap-1.5" id="category-filter-bar" role="tablist" aria-label={isEn ? 'Filter notes by category' : '按分类筛选笔记'}>
-        {categoriesList.map((cat) => (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={cat.id === 'ALL' ? 'true' : 'false'}
-            data-filter={cat.id}
-            class={`filter-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg font-sans text-[13px] font-semibold transition-all duration-200 ${
-              cat.id === 'ALL'
-                ? 'bg-slate-100 text-[#09090B] shadow-sm'
-                : 'bg-transparent text-slate-400 hover:text-slate-100 hover:bg-[#141B2B]'
-            }`}
+    <section class="features" aria-label={isEn ? 'Featured notes' : '精选笔记'}>
+      {intro && (
+        <a class="feature hero" href={intro.href}>
+          <img src="/images/essays/brand-framework-layers.svg" width="400" height="400" alt="" />
+          <span class="kicker">BrandOS <i></i> {isEn ? 'Start here' : '入门必读'}</span>
+          <div>
+            <h2>{isEn ? 'Build a brand' : '从 0 到 1'}<br />{isEn ? 'from scratch' : '搭建品牌框架'}</h2>
+            <p>{isEn ? 'How do you earn trust' : '顾客如何记住你、信任你，'}<br />
+              {isEn ? 'and command a premium?' : '最后愿意为你多付钱？'}</p>
+          </div>
+          <span class="flex items-center gap-4 text-sm font-semibold">
+            {isEn ? 'Read the introduction' : '阅读入门篇'}
+            <span class="text-cyan-300 text-xl" aria-hidden="true">→</span>
+            <span class="text-xs text-slate-400 font-normal">{intro.duration}</span>
+          </span>
+        </a>
+      )}
+      {highlights.map((note) => (
+        <a class:list={['feature', note.category]} href={note.href}>
+          <span class="kicker">
+            {labels[note.category]} <i></i>
+            {note.category === 'Growth'
+              ? (isEn ? 'Case study' : '案例精选')
+              : note.issue ? (isEn ? `Issue ${note.issue}` : `第 ${note.issue} 期`) : (isEn ? 'Latest' : '最新一期')}
+          </span>
+          <span class="corner" aria-hidden="true">↗</span>
+          <h2>{note.headline}</h2>
+          <span class="sub">{note.topic && `${note.topic} · `}{note.duration}</span>
+          {note.issue && <span class="number" aria-hidden="true">{note.issue.padStart(2, '0')}</span>}
+        </a>
+      ))}
+    </section>
+
+    <section id="library" aria-label={isEn ? 'All notes' : '全部笔记'}>
+      <div class="tools sticky top-[68px] z-30">
+        <div class="categories" role="group" aria-label={isEn ? 'Filter by category' : '按分类筛选'}>
+          {categories.map((category) => (
+            <button type="button" data-filter={category.id} aria-pressed={category.id === 'ALL' ? 'true' : 'false'}>
+              {category.name}<span class="font-mono">{category.count}</span>
+            </button>
+          ))}
+        </div>
+        <label class="search">
+          <input
+            type="search"
+            id="essay-search-input"
+            aria-label={isEn ? 'Search notes' : '搜索笔记'}
+            placeholder={isEn ? 'Search titles, brands or topics' : '搜索标题、品牌或关键词'}
+          />
+        </label>
+      </div>
+      <p class="sr-only" role="status" id="results-count" data-label={isEn ? 'Matching notes' : '匹配笔记数量'}></p>
+      <div id="essays-stream">
+        {directory.map((note) => (
+          <a
+            class="essay-item"
+            href={note.href}
+            title={note.title}
+            data-category={note.category}
+            data-order-module={getModuleRank(note.module)}
+            data-search={note.search}
           >
-            {cat.id !== 'ALL' && <span class={`w-1.5 h-1.5 rounded-full ${cat.dot}`}></span>}
-            <span>{cat.name}</span>
-            <span class={`font-mono text-[11px] ${cat.id === 'ALL' ? 'text-slate-600' : 'text-slate-500'}`}>
-              {cat.count}
+            <time datetime={note.date}>{note.date}</time>
+            <span class:list={['type', note.category]}>
+              {labels[note.category]}
+              {note.issue && ` · ${note.issue}`}
+              {note.module.startsWith('M') && ` ${note.module}`}
             </span>
-          </button>
+            <h3>{note.shortTitle}</h3>
+            <span class="duration">{note.duration}</span>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
         ))}
       </div>
-
-      <div class="relative w-full md:w-64 shrink-0">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-500 text-[13px]">
-          ⌕
-        </span>
-        <input
-          type="text"
-          id="essay-search-input"
-          placeholder={isEn ? 'Search titles, topics, cases...' : '搜索标题、案例、关键词...'}
-          class="w-full bg-[#101521] border border-[#232B3E] focus:border-slate-400 text-slate-100 placeholder-slate-500 text-[13px] rounded-lg pl-8 pr-3.5 py-2 font-sans transition-colors outline-none"
-        />
+      <!-- Empty Search Fallback State -->
+      <div id="no-results" class="hidden text-center py-20 bg-[#101521] border border-[#1E2638] rounded-2xl p-8 mt-6">
+        <div class="text-[28px] mb-3 text-slate-500">⌕</div>
+        <h3 class="font-sans font-bold text-[19px] text-slate-200 mb-2">
+          {isEn ? 'No Matching Notes Found' : '未找到匹配的笔记'}
+        </h3>
+        <p class="text-slate-400 text-[14px] max-w-md mx-auto mb-6">
+          {isEn
+            ? 'Try another keyword or switch category tabs above.'
+            : '请尝试更换关键词，或切换上方分类标签查看全部文章。'}
+        </p>
+        <button
+          type="button"
+          id="reset-search-btn"
+          class="px-5 py-2.5 rounded-lg bg-slate-100 text-[#09090B] font-mono text-[12px] font-bold uppercase tracking-wider hover:bg-cyan-300 transition-colors"
+        >
+          {isEn ? 'Reset Filters' : '重置筛选与搜索'}
+        </button>
       </div>
-    </div>
-
-    <!-- PINNED #1 FLAGSHIP ESSAY (Full-Width Horizontal Editorial Feature) -->
-    {pinnedEssay && (() => {
-      const pSlug = getEssaySlug(pinnedEssay);
-      const pHref = getLocalizedPath(`/essays/${pSlug}`, lang);
-      const pCat = getEssayCategory(pinnedEssay.data.module);
-      const pMeta = categoryMeta[pCat];
-      return (
-        <section id="pinned-section" class="mb-12">
-          <article
-            class="essay-item group relative bg-gradient-to-br from-[#131A2B] via-[#101522] to-[#0C101A] border border-sky-500/35 hover:border-sky-400/70 rounded-2xl p-5 sm:p-7 transition-all duration-300 shadow-[0_12px_40px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_48px_rgba(56,189,248,0.1)]"
-            data-pinned="true"
-            data-category={pCat}
-            data-module={pinnedEssay.data.module.toLowerCase()}
-            data-title={pinnedEssay.data.title.toLowerCase()}
-            data-desc={pinnedEssay.data.description.toLowerCase()}
-            data-tags={(pinnedEssay.data.tags || []).join(' ').toLowerCase()}
-          >
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <a
-                href={pHref}
-                class="lg:col-span-5 block aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#253047] bg-[#09090B] relative"
-              >
-                <img
-                  src={pinnedEssay.data.coverImage}
-                  alt={pinnedEssay.data.coverAlt || pinnedEssay.data.title}
-                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-              </a>
-
-              <div class="lg:col-span-7 flex flex-col justify-between">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2.5 mb-3.5">
-                    <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/35">
-                      <span>★</span>
-                      <span>{isEn ? 'PINNED · START HERE' : '置顶必读'}</span>
-                    </span>
-                    <span class={`font-mono text-[11px] font-bold px-2.5 py-0.5 rounded border ${pMeta.badge}`}>
-                      {isEn ? pMeta.labelEn : pMeta.labelZh}
-                    </span>
-                    <span class="font-mono text-[11.5px] text-slate-400">
-                      {formatDate(pinnedEssay.data.pubDate)}
-                    </span>
-                    <span class="text-slate-600 text-xs">·</span>
-                    <span class="font-mono text-[11.5px] text-slate-400">
-                      {pinnedEssay.data.readingTime}
-                    </span>
-                  </div>
-
-                  <h2 class="font-sans font-black text-[22px] sm:text-[27px] text-slate-50 group-hover:text-cyan-300 transition-colors leading-[1.3] tracking-tight mb-3">
-                    <a href={pHref}>{pinnedEssay.data.title}</a>
-                  </h2>
-
-                  <p class="font-sans text-[14.5px] sm:text-[15.5px] text-slate-300 leading-[1.7] mb-5 line-clamp-3">
-                    {pinnedEssay.data.description}
-                  </p>
-                </div>
-
-                <div class="pt-4 border-t border-[#1E293B] flex items-center justify-between">
-                  <div class="font-mono text-[11.5px] text-slate-400">
-                    {isEn ? 'Foundational Reading' : '系统入门 · 第一篇'}
-                  </div>
-                  <a
-                    href={pHref}
-                    class="inline-flex items-center gap-2 font-mono text-[12.5px] font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors"
-                  >
-                    <span>{isEn ? 'Read Pinned Guide' : '阅读置顶全文'}</span>
-                    <span class="group-hover:translate-x-1 transition-transform">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </section>
-      );
-    })()}
-
-    <!-- EDITORIAL STREAM HEADER -->
-    <div id="stream-header" class="flex items-center justify-between mb-5 pb-3 border-b border-[#1E2638]" data-is-en={isEn ? 'true' : 'false'}>
-      <div class="flex items-center gap-2.5">
-        <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-slate-300" id="stream-section-title">
-          {isEn ? 'LATEST ESSAYS' : '最新发布'}
-        </span>
-        <span class="font-mono text-[11px] text-slate-500" id="stream-visible-count">
-          ({streamEssays.length})
-        </span>
+      <div class="mt-6 text-right">
+        <a class="text-sm text-slate-400 hover:text-cyan-300" href={getLocalizedPath('/guides', lang)}>
+          {isEn ? 'All guides' : '全部指南'} ↗
+        </a>
       </div>
-      <div class="font-mono text-[11px] text-slate-500" id="stream-sort-label">
-        {isEn ? 'Sorted by newest' : '按发布时间倒序'}
-      </div>
-    </div>
-
-    <!-- SINGLE-COLUMN HORIZONTAL EDITORIAL STREAM (Scannable, High-Taste Magazine Layout) -->
-    <div class="flex flex-col gap-5" id="essays-stream">
-      {streamEssays.map((essay, idx) => {
-        const slug = getEssaySlug(essay);
-        const href = getLocalizedPath(`/essays/${slug}`, lang);
-        const cat = getEssayCategory(essay.data.module);
-        const meta = categoryMeta[cat];
-        const isBrandOsSubModule = cat === 'BrandOS' && essay.data.module !== 'BrandOS';
-        const isLatest = idx === 0;
-        const displayTags = (essay.data.tags || []).slice(0, 3);
-
-        return (
-          <article
-            class={`essay-item group bg-[#101521]/85 hover:bg-[#141B2B] border border-[#1E2638] ${meta.hoverBorder} rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)]`}
-            data-pinned="false"
-            data-order-latest={idx}
-            data-order-module={getModuleRank(essay.data.module)}
-            data-category={cat}
-            data-module={essay.data.module.toLowerCase()}
-            data-title={essay.data.title.toLowerCase()}
-            data-desc={essay.data.description.toLowerCase()}
-            data-tags={(essay.data.tags || []).join(' ').toLowerCase()}
-          >
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 items-center">
-              <!-- Left Editorial Column (Aligned Vertical Scan Rail) -->
-              <div class="md:col-span-8 flex flex-col justify-between min-w-0">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                    {isLatest && (
-                      <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>{isEn ? 'NEW' : '最新'}</span>
-                      </span>
-                    )}
-                    <span class={`font-mono text-[11px] font-bold px-2.5 py-0.5 rounded border ${meta.badge}`}>
-                      {isEn ? meta.labelEn : meta.labelZh}
-                    </span>
-                    {isBrandOsSubModule && (
-                      <span class="font-mono text-[11px] text-slate-400 bg-[#09090B] border border-[#232B3E] px-2 py-0.5 rounded">
-                        {essay.data.module}
-                      </span>
-                    )}
-                    <span class="font-mono text-[12px] text-slate-300 font-medium">
-                      {formatDate(essay.data.pubDate)}
-                    </span>
-                    <span class="text-slate-600 text-xs">·</span>
-                    <span class="font-mono text-[11.5px] text-slate-500">
-                      {essay.data.readingTime}
-                    </span>
-                  </div>
-
-                  <h3 class="font-sans font-bold text-[19px] sm:text-[22px] text-slate-100 group-hover:text-cyan-300 transition-colors leading-[1.35] mb-2.5">
-                    <a href={href}>{essay.data.title}</a>
-                  </h3>
-
-                  <p class="font-sans text-[14px] sm:text-[14.5px] text-slate-400 leading-[1.7] line-clamp-2 mb-4">
-                    {essay.data.description}
-                  </p>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1B2233]">
-                  <div class="hidden sm:flex flex-wrap items-center gap-1.5">
-                    {displayTags.map((tag) => (
-                      <span class="font-mono text-[10.5px] text-slate-500 bg-[#0B0F17] border border-[#1E2638] px-2 py-0.5 rounded">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={href}
-                    class="inline-flex items-center gap-1.5 font-mono text-[12px] font-bold text-slate-300 group-hover:text-cyan-300 transition-colors ml-auto"
-                  >
-                    <span>{isEn ? 'Read essay' : '阅读全文'}</span>
-                    <span class="group-hover:translate-x-1 transition-transform">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Right Visual Thumbnail -->
-              {essay.data.coverImage && (
-                <a
-                  href={href}
-                  class="md:col-span-4 order-first md:order-last block aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#232B3E] bg-[#09090B] relative shrink-0"
-                >
-                  <img
-                    src={essay.data.coverImage}
-                    alt={essay.data.coverAlt || essay.data.title}
-                    class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </a>
-              )}
-            </div>
-          </article>
-        );
-      })}
-    </div>
-
-    <!-- Empty Search Fallback State -->
-    <div id="no-results" class="hidden text-center py-20 bg-[#101521] border border-[#1E2638] rounded-2xl p-8 mt-6">
-      <div class="text-[28px] mb-3 text-slate-500">⌕</div>
-      <h3 class="font-sans font-bold text-[19px] text-slate-200 mb-2">
-        {isEn ? 'No Matching Notes Found' : '未找到匹配的笔记'}
-      </h3>
-      <p class="text-slate-400 text-[14px] max-w-md mx-auto mb-6">
-        {isEn
-          ? 'Try another keyword or switch category tabs above.'
-          : '请尝试更换关键词，或切换上方分类标签查看全部文章。'}
-      </p>
-      <button
-        type="button"
-        id="reset-search-btn"
-        class="px-5 py-2.5 rounded-lg bg-slate-100 text-[#09090B] font-mono text-[12px] font-bold uppercase tracking-wider hover:bg-cyan-300 transition-colors"
-      >
-        {isEn ? 'Reset Filters' : '重置筛选与搜索'}
-      </button>
-    </div>
+    </section>
 
     <!-- Compact Editorial Footer CTA -->
     <section class="mt-20 border-t border-[#1E2638] pt-14">
@@ -439,7 +247,7 @@ const mailtoHref = isEn
           </p>
         </div>
         <a
-          href={mailtoHref}
+          href={contactHref}
           class="inline-flex items-center gap-2.5 bg-slate-100 hover:bg-cyan-400 text-[#09090B] px-6 py-3.5 rounded-xl font-mono text-[13px] font-extrabold uppercase tracking-wider transition-all duration-200 shrink-0 group"
         >
           <span>{isEn ? 'Consult Founder' : '马上咨询'}</span>
@@ -449,168 +257,332 @@ const mailtoHref = isEn
     </section>
   </div>
 
-  <!-- Client-Side Reactive Category & Search Engine -->
   <script>
-    function setupEssayFilters() {
-      const searchInput = document.getElementById('essay-search-input') as HTMLInputElement | null;
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const items = document.querySelectorAll('.essay-item');
-      const pinnedSection = document.getElementById('pinned-section');
-      const streamContainer = document.getElementById('essays-stream');
-      const streamHeader = document.getElementById('stream-header');
-      const streamSectionTitle = document.getElementById('stream-section-title');
-      const streamSortLabel = document.getElementById('stream-sort-label');
-      const streamVisibleCount = document.getElementById('stream-visible-count');
-      const noResults = document.getElementById('no-results');
-      const resetBtn = document.getElementById('reset-search-btn');
-      const isEnPage = streamHeader?.getAttribute('data-is-en') === 'true';
+    const library = document.querySelector<HTMLElement>('#library')!;
+    const search = library.querySelector<HTMLInputElement>('#essay-search-input')!;
+    const buttons = library.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const list = library.querySelector<HTMLElement>('#essays-stream')!;
+    const rows = Array.from(list.querySelectorAll<HTMLElement>('.essay-item'));
+    const status = library.querySelector<HTMLElement>('#results-count')!;
+    const empty = library.querySelector<HTMLElement>('#no-results')!;
+    const byModule = [...rows].sort((a, b) => Number(a.dataset.orderModule) - Number(b.dataset.orderModule));
+    let active = 'ALL';
 
-      if (!items.length) return;
-
-      let currentCategory = 'ALL';
-      let currentQuery = '';
-
-      if (window.location.hash) {
-        const hashRaw = window.location.hash.replace('#', '').toUpperCase();
-        if (['BRANDOS', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6'].includes(hashRaw)) {
-          currentCategory = 'BrandOS';
-        } else if (['DISPATCH', 'WEEKLY'].includes(hashRaw)) {
-          currentCategory = 'Dispatch';
-        } else if (['GROWTH', 'MARKETING'].includes(hashRaw)) {
-          currentCategory = 'Growth';
-        }
+    function filterNotes() {
+      const query = search.value.trim().toLowerCase();
+      let count = 0;
+      for (const row of rows) {
+        const inCategory = active === 'ALL' || row.dataset.category === active;
+        row.hidden = !inCategory || !row.dataset.search!.includes(query);
+        if (!row.hidden) count++;
       }
-
-      function updateUI() {
-        filterBtns.forEach((btn) => {
-          const cat = btn.getAttribute('data-filter');
-          const isActive = cat === currentCategory;
-          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-          const countBadge = btn.querySelector('span:last-child');
-
-          if (isActive) {
-            btn.className =
-              'filter-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg font-sans text-[13px] font-semibold transition-all duration-200 bg-slate-100 text-[#09090B] shadow-sm';
-            if (countBadge) countBadge.className = 'font-mono text-[11px] text-slate-600';
-          } else {
-            btn.className =
-              'filter-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg font-sans text-[13px] font-semibold transition-all duration-200 bg-transparent text-slate-400 hover:text-slate-100 hover:bg-[#141B2B]';
-            if (countBadge) countBadge.className = 'font-mono text-[11px] text-slate-500';
-          }
-        });
-
-        if (streamContainer) {
-          const streamCards = Array.from(streamContainer.querySelectorAll('.essay-item')) as HTMLElement[];
-          streamCards.sort((a, b) => {
-            if (currentCategory === 'BrandOS') {
-              const modDiff =
-                Number(a.getAttribute('data-order-module') || 99) -
-                Number(b.getAttribute('data-order-module') || 99);
-              if (modDiff !== 0) return modDiff;
-            }
-            return (
-              Number(a.getAttribute('data-order-latest') || 0) -
-              Number(b.getAttribute('data-order-latest') || 0)
-            );
-          });
-          streamCards.forEach((card) => streamContainer.appendChild(card));
-        }
-
-        if (streamSectionTitle && streamSortLabel) {
-          if (currentCategory === 'BrandOS') {
-            streamSectionTitle.textContent = isEnPage ? 'M1–M6 CORE SYSTEM' : 'M1–M6 核心体系';
-            streamSortLabel.textContent = isEnPage ? 'Ordered M1 → M6' : '按 M1 → M6 体系顺序';
-          } else {
-            streamSectionTitle.textContent = isEnPage ? 'LATEST ESSAYS' : '最新发布';
-            streamSortLabel.textContent = isEnPage ? 'Sorted by newest' : '按发布时间倒序';
-          }
-        }
-
-        let totalVisible = 0;
-        let streamVisible = 0;
-        let pinnedVisible = false;
-
-        items.forEach((item) => {
-          const el = item as HTMLElement;
-          const isPinned = el.getAttribute('data-pinned') === 'true';
-          const cardCat = el.getAttribute('data-category') || '';
-          const cardMod = el.getAttribute('data-module') || '';
-          const cardTitle = el.getAttribute('data-title') || '';
-          const cardDesc = el.getAttribute('data-desc') || '';
-          const cardTags = el.getAttribute('data-tags') || '';
-
-          const matchesCat = currentCategory === 'ALL' || cardCat === currentCategory;
-          const matchesQuery =
-            !currentQuery ||
-            cardTitle.includes(currentQuery) ||
-            cardDesc.includes(currentQuery) ||
-            cardTags.includes(currentQuery) ||
-            cardMod.includes(currentQuery);
-
-          if (matchesCat && matchesQuery) {
-            el.style.display = 'block';
-            totalVisible++;
-            if (isPinned) {
-              pinnedVisible = true;
-            } else {
-              streamVisible++;
-            }
-          } else {
-            el.style.display = 'none';
-          }
-        });
-
-        if (pinnedSection) {
-          pinnedSection.style.display = pinnedVisible ? 'block' : 'none';
-        }
-        if (streamHeader) {
-          streamHeader.style.display = streamVisible > 0 ? 'flex' : 'none';
-        }
-        if (streamVisibleCount) {
-          streamVisibleCount.textContent = `(${streamVisible})`;
-        }
-        if (noResults) {
-          if (totalVisible === 0) {
-            noResults.classList.remove('hidden');
-          } else {
-            noResults.classList.add('hidden');
-          }
-        }
-      }
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentCategory = btn.getAttribute('data-filter') || 'ALL';
-          if (currentCategory !== 'ALL') {
-            window.location.hash = currentCategory;
-          } else {
-            history.replaceState(null, '', window.location.pathname);
-          }
-          updateUI();
-        });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          currentQuery = (e.target as HTMLInputElement).value.trim().toLowerCase();
-          updateUI();
-        });
-      }
-
-      if (resetBtn && searchInput) {
-        resetBtn.addEventListener('click', () => {
-          currentCategory = 'ALL';
-          currentQuery = '';
-          searchInput.value = '';
-          history.replaceState(null, '', window.location.pathname);
-          updateUI();
-        });
-      }
-
-      updateUI();
+      status.textContent = `${status.dataset.label} · ${count}`;
+      empty.classList.toggle('hidden', count > 0);
     }
 
-    setupEssayFilters();
-    document.addEventListener('astro:page-load', setupEssayFilters);
+    function selectCategory(category: string) {
+      active = category;
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === active));
+      }
+      list.replaceChildren(...(active === 'BrandOS' ? byModule : rows));
+      filterNotes();
+    }
+
+    function readHash() {
+      const hash = location.hash.slice(1).toUpperCase();
+      if (/^(BRANDOS|M[1-6])$/.test(hash)) return 'BrandOS';
+      if (hash === 'DISPATCH' || hash === 'WEEKLY') return 'Dispatch';
+      if (hash === 'GROWTH' || hash === 'MARKETING') return 'Growth';
+      return 'ALL';
+    }
+
+    function changeCategory(category: string) {
+      const url = new URL(location.href);
+      url.hash = category === 'ALL' ? '' : category;
+      if (url.href !== location.href) history.pushState(null, '', url);
+      selectCategory(category);
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => changeCategory(button.dataset.filter!));
+    }
+    search.addEventListener('input', filterNotes);
+    library.querySelector('#reset-search-btn')!.addEventListener('click', () => {
+      search.value = '';
+      changeCategory('ALL');
+      search.focus();
+    });
+    window.addEventListener('hashchange', () => selectCategory(readHash()));
+    selectCategory(readHash());
   </script>
 </Layout>
+
+<style>
+  .archive {
+    width: min(1136px, 90%);
+    --mono: 'JetBrains Mono Variable', 'Microsoft YaHei', monospace;
+    --accent: #5ce6f5;
+  }
+
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 12px;
+    padding: 40px 0 26px;
+  }
+  .masthead h1 {
+    grid-column: 1 / -1;
+    font-size: clamp(38px, 4vw, 52px);
+    line-height: 1.18;
+    letter-spacing: -.055em;
+  }
+  .masthead p { font-size: 15px; }
+  .guide { color: #d4dae1; font-size: 14px; }
+  .guide span { margin-left: 8px; }
+  .guide:hover, .essay-item:hover h3, .essay-item:hover .go { color: var(--accent); }
+
+  .features {
+    display: grid;
+    grid-template-columns: 1.62fr 1fr;
+    gap: 16px;
+  }
+  .feature {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 192px;
+    padding: 25px 28px;
+    border-radius: 16px;
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .feature { transition: transform .25s; }
+    .feature:hover { transform: translateY(-3px); }
+  }
+  .hero {
+    grid-row: span 2;
+    padding: 35px 36px;
+    background: radial-gradient(ellipse at 86% 44%, #11375c, transparent 60%), linear-gradient(110deg, #101826, #0c1420);
+    border: 1px solid #28405b;
+  }
+  .hero:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(#b2dcff10 1px, transparent 1px), linear-gradient(90deg, #b2dcff10 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(90deg, transparent, #000);
+  }
+  .hero img {
+    position: absolute;
+    right: -5%;
+    top: 0;
+    height: 100%;
+    width: 61%;
+    object-fit: contain;
+    z-index: -1;
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 600 13px/1.4 var(--mono);
+    letter-spacing: .02em;
+    padding-right: 22px;
+  }
+  .kicker i { height: 11px; width: 1px; background: currentColor; opacity: .38; }
+  .hero .kicker { color: var(--accent); }
+  .feature h2 {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-size: clamp(21px, 1.8vw, 26px);
+    line-height: 1.39;
+    font-weight: 750;
+    letter-spacing: -.03em;
+  }
+  .hero h2 {
+    font-size: clamp(30px, 3.25vw, 44px);
+    line-height: 1.28;
+    letter-spacing: -.045em;
+  }
+  .hero p { color: #adbccc; line-height: 1.8; margin-top: 17px; font-size: 15px; }
+  .feature.Dispatch { background: #a3f1e0; color: #08241f; }
+  .number {
+    position: absolute;
+    right: 4%;
+    bottom: -15%;
+    font-size: clamp(102px, 9.5vw, 135px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -.09em;
+    color: #68d9c3;
+    z-index: -1;
+  }
+  .corner { position: absolute; right: 24px; top: 17px; font: 24px var(--mono); }
+  .sub { font: 12px/1.4 var(--mono); }
+  .feature.Growth {
+    background: linear-gradient(110deg, #241914, #372017);
+    border: 1px solid #563328;
+  }
+  .Growth .kicker, .Growth .corner, .type.Growth { color: #ffa773; }
+  .Growth .sub { color: #e5b398; }
+  .feature.Growth:after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    height: 280px;
+    width: 320px;
+    left: 68%;
+    top: 22%;
+    transform: rotate(-38deg);
+    background: repeating-radial-gradient(ellipse, #ff8c47 0 4px, transparent 5px 12px);
+    mask-image: radial-gradient(ellipse, transparent 25%, #000 26% 66%, transparent 67%);
+  }
+
+  .tools, .categories, .search {
+    display: flex;
+    align-items: center;
+  }
+  .tools {
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid #38404c;
+    background: #09090bf5;
+  }
+  .categories { gap: clamp(16px, 2vw, 31px); }
+  .categories button {
+    color: #a2adbf;
+    font-weight: 600;
+    position: relative;
+    white-space: nowrap;
+    line-height: 39px;
+  }
+  .categories span { font-size: 12px; margin-left: 7px; color: #909eb4; }
+  .categories button[aria-pressed=true], .categories button:hover { color: white; }
+  .categories button[aria-pressed=true]:after {
+    content: '';
+    position: absolute;
+    height: 2px;
+    background: var(--accent);
+    bottom: -17px;
+    left: 0;
+    right: 0;
+  }
+  .search {
+    border: 1px solid #303640;
+    background: #101216;
+    border-radius: 9px;
+    padding: 0 13px;
+    height: 39px;
+    gap: 11px;
+  }
+  .search:before {
+    content: '';
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1.6px solid #99a4b4;
+  }
+  .search:after {
+    content: '';
+    width: 6px;
+    height: 1.6px;
+    background: #99a4b4;
+    transform: translate(10px,6px) rotate(45deg);
+    position: absolute;
+  }
+  .search:focus-within { border-color: var(--accent); }
+  .search input { width: 194px; font-size: 13px; background: transparent; outline: none; }
+  .essay-item:not([hidden]) {
+    display: grid;
+    grid-template-columns: 110px 132px 1fr 74px 20px;
+    align-items: center;
+    column-gap: 18px;
+    min-height: 82px;
+    padding: 20px 0;
+    border-bottom: 1px solid #272d37;
+    scroll-margin-top: 160px;
+  }
+  .essay-item time, .duration { font: 12px var(--mono); color: #a0aabd; }
+  .essay-item h3 { font-size: 18px; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; }
+  .go { color: #8c97a8; font: 20px var(--mono); }
+  .type { font: 500 13px var(--mono); color: #85cfff; }
+  .type.Dispatch { color: #72ddcc; }
+  .duration { text-align: right; }
+  .archive:lang(en) .essay-item { grid-template-columns: 100px 168px 1fr 60px 20px; }
+  .archive:lang(en) .hero h2 { font-size: clamp(29px, 2.8vw, 39px); }
+  .archive:lang(en) .feature.Growth:after { left: 77%; }
+
+  @media (max-width: 1050px) {
+    .features { grid-template-columns: 1.4fr 1fr; }
+    .hero { padding: 26px; }
+    .hero p { font-size: 13px; }
+    .feature:not(.hero) { padding: 22px; min-height: 176px; }
+    .feature.Growth:after { left: 77%; }
+    .essay-item:not([hidden]) { grid-template-columns: 90px 128px 1fr 64px 20px; column-gap: 12px; }
+    .archive:lang(en) .categories button { font-size: 14px; }
+  }
+  @media (max-width: 900px) {
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .hero { grid-column: 1 / -1; min-height: 313px; }
+    .hero h2 { font-size: 36px; }
+    .hero img { width: 56%; right: 0; }
+    .tools { align-items: stretch; flex-direction: column; margin-top: 14px; gap: 10px; padding: 10px 0; }
+    .categories { order: 1; }
+    .categories button[aria-pressed=true]:after { bottom: -11px; }
+    .search input { width: 100%; }
+    .archive .essay-item:not([hidden]) { grid-template-columns: 1fr auto auto; gap: 10px; scroll-margin-top: 188px; }
+    .essay-item h3 { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
+    .type { grid-column: 1; grid-row: 1; }
+    .go { display: none; }
+  }
+  @media (max-width: 635px) {
+    .masthead { padding: 27px 0 19px; gap: 9px; }
+    .masthead h1 { grid-column: 1; }
+    .masthead p { grid-column: 1 / -1; font-size: 13px; }
+    .guide { font-size: 12px; grid-column: 2; grid-row: 1; align-self: center; }
+    .archive:lang(en) .guide { grid-column: 1 / -1; grid-row: auto; }
+    .features { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .hero { min-height: 259px; padding: 22px 19px; }
+    .hero h2 { font-size: clamp(22px, 6.8vw, 32px); }
+    .archive:lang(en) .hero h2 { font-size: clamp(20px, 6.2vw, 32px); }
+    .hero p { display: none; }
+    .hero img { width: 59%; right: -7%; top: 6%; height: 91%; }
+    .feature:not(.hero) { min-height: 149px; padding: 17px 20px; }
+    .feature:not(.hero) h2 { font-size: 20px; }
+    .kicker { font-size: 12px; gap: 7px; }
+    .corner { right: 19px; top: 12px; font-size: 21px; }
+    .number { font-size: 103px; right: 6%; bottom: -8%; }
+    .feature.Growth:after { height: 239px; left: 64%; width: 275px; }
+    .categories { gap: 0; justify-content: space-between; }
+    .categories button { font-size: 14px; }
+    .categories span { margin-left: 4px; font-size: 10px; }
+    .archive:lang(en) .categories { display: grid; grid-template-columns: 1fr 1fr; }
+    .archive:lang(en) .categories button { text-align: left; line-height: 32px; font-size: 13px; }
+    .archive:lang(en) .categories button[aria-pressed=true]:after { bottom: 0; }
+    .archive:lang(en) .essay-item { scroll-margin-top: 220px; }
+    .archive .essay-item:not([hidden]) { padding: 18px 0; }
+    .essay-item h3 { font-size: 16px; }
+    .type { font-size: 12px; }
+    .search input { font-size: 16px; }
+  }
+  @media (max-width: 370px) {
+    /* Fit the longer English wordmark next to both navigation controls on this route. */
+    :global(body:lang(en) > header a[href="/en/"] span.font-mono) { letter-spacing: 0; font-size: 8px; }
+    :global(body:lang(en) > header > div) { gap: 6px; padding-inline: 8px; }
+    .categories span { display: none; }
+    .guide { grid-column: 1 / -1; grid-row: auto; }
+    .type, .duration, .essay-item time { font-size: 11px; }
+    .archive:lang(en) .categories button { font-size: 12px; }
+    .number { opacity: .6; }
+  }
+</style>
