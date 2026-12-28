@@ -3,7 +3,7 @@
   <rect width="800" height="480" rx="16" fill="#09090B" stroke="#232B3E"/>
   <text x="400" y="240" fill="rgba(255, 255, 255, 0.03)" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="900" text-anchor="middle" transform="rotate(-8 400 240)" letter-spacing="4">BRANDOS LAB™ // 品牌科学实验室</text>
 
-  <text x="400" y="38" fill="#FAFAFA" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17.5" font-weight="900" text-anchor="middle">Kapferer 品牌身份六角棱镜：把品牌锻造成有血有肉的“活人”</text>
+  <text x="400" y="38" fill="#FAFAFA" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17.5" font-weight="900" text-anchor="middle">Kapferer 品牌身份六角棱镜：拆解品牌表达与用户认同的六个切面</text>
   <text x="400" y="58" fill="#94A3B8" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" text-anchor="middle">外化呈现 (左) vs 内化精神 (右) · 苹果 APPLE 六维身份映射实测</text>
 
   <!-- Top / Bottom Poles -->
@@ -37,7 +37,7 @@
   <g transform="translate(34, 312)">
     <rect width="232" height="76" rx="10" fill="#111622" stroke="#10B981" stroke-opacity="0.6"/>
     <text x="16" y="25" fill="#34D399" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11.5" font-weight="bold">3. 客户镜像 (REFLECTION)</text>
-    <text x="16" y="45" fill="#F8FAFC" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">旁观者给品牌用户贴的社会标签</text>
+    <text x="16" y="45" fill="#F8FAFC" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">品牌对外塑造的典型用户形象</text>
     <text x="16" y="64" fill="#94A3B8" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="10">Apple：懂审美的独立创意专业人士</text>
   </g>
 
