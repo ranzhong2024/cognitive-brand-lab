@@ -5,6 +5,12 @@
 
 ---
 
+## [2026-12-28] Fix Search Console `ProfilePage` Unrecognized `mainEntityOfPage` Warning
+
+- **Trigger**: Google Search Console non-critical `ProfilePage` structured data notice (`Unrecognized field "mainEntityOfPage"` on `ranbrandos.com`).
+- **Changes**:
+  - Removed the redundant/inverted `"mainEntityOfPage": { "@id": \`${aboutUrl}#webpage\` }` property from `aboutSchema`'s `["ProfilePage", "AboutPage"]` (`#profile`) node in `src/components/pages/AboutPage.astro` (affecting `/about/` and `/en/about/`), preserving `"mainEntity": { "@id": \`${siteUrl}/#founder\` }` and all article `mainEntityOfPage` references elsewhere.
+
 ## [2026-12-22] Guide 02 · Product development and US GTM revision
 
 - Preserved the bilingual routes and eight chapters. Replaced the scale example and batch calculator with a packing cube case, two datasets per language, six diagrams plus cover, and eight reusable AI briefs. The Shopify CRO calculator is unchanged.
