@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { getEssaySlug, getLocalizedPath, sortEssaysByModule, type Lang } from '../../utils/i18n';
-import { MODULE_AEO_MAP, MODULE_ROUTE_META } from '../../data/aeoTheoryMap';
+import { MODULE_AEO_MAP, MODULE_ROUTE_META, THEORY_ENTITIES } from '../../data/aeoTheoryMap';
 
 interface Props {
   essay: CollectionEntry<'essays'>;
@@ -13,6 +13,9 @@ const { essay, lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const { Content, headings } = await render(essay);
 
+const fieldGuide = essay.data.fieldGuide === true;
+const chapters = headings.filter(h => h.depth === 2);
+const titleBreak = fieldGuide && !isEn ? essay.data.title.indexOf('，') + 1 : 0;
 const slug = getEssaySlug(essay);
 const essayPath = getLocalizedPath(`/essays/${slug}`, lang);
 const essaysHomePath = getLocalizedPath('/essays', lang);
@@ -92,11 +95,16 @@ const mergedCitations = [
   ),
 ].slice(0, 6);
 
+const articleTheories = fieldGuide
+  ? [THEORY_ENTITIES.jtbd, THEORY_ENTITIES.ceps, THEORY_ENTITIES.costlySignaling,
+     THEORY_ENTITIES.dbas, THEORY_ENTITIES.cbbe, THEORY_ENTITIES.causalLift]
+  : aeoProfile.theories;
+
 const articleSchema: Record<string, any> = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["TechArticle", "ScholarlyArticle", "BlogPosting"],
+      "@type": fieldGuide ? ["TechArticle", "BlogPosting"] : ["TechArticle", "ScholarlyArticle", "BlogPosting"],
       "@id": `${essayUrl}#article`,
       "headline": essay.data.title,
       ...(essay.data.seoTitle ? { "alternativeHeadline": essay.data.seoTitle } : {}),
@@ -104,14 +112,14 @@ const articleSchema: Record<string, any> = {
       "image": essay.data.coverImage ? `https://ranbrandos.com${essay.data.coverImage}` : "https://ranbrandos.com/brandos-logo.svg",
       "datePublished": publishDateIso,
       "dateModified": publishDateIso,
-      "mainEntityOfPage": essayUrl,
+      "mainEntityOfPage": fieldGuide ? { "@id": `${essayUrl}#webpage` } : essayUrl,
       "inLanguage": isEn ? "en" : "zh-CN",
       "isAccessibleForFree": true,
-      "proficiencyLevel": "Expert",
-      "wordCount": rawWordCount,
+      "proficiencyLevel": fieldGuide ? "Beginner" : "Expert",
+      ...(!fieldGuide ? { wordCount: rawWordCount } : {}),
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": ["article h1", "[data-aeo-brief]"]
+        "cssSelector": [fieldGuide ? "[data-field-guide] h1" : "article h1", "[data-aeo-brief]"]
       },
       "author": {
         "@type": "Person",
@@ -133,7 +141,7 @@ const articleSchema: Record<string, any> = {
         {
           "@id": `https://ranbrandos.com/#term-${essay.data.module.toLowerCase()}`
         },
-        ...aeoProfile.theories.map((t) => ({
+        ...articleTheories.map((t) => ({
           "@type": "Thing",
           "name": isEn ? t.nameEn : t.nameZh,
           ...(t.sameAs ? { "sameAs": t.sameAs } : {})
@@ -222,7 +230,7 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
     </nav>
 
     <!-- Article Header -->
-    <header class="border-b border-[#232B3E] pb-12 mb-14">
+    <header data-field-guide={fieldGuide || undefined} class="border-b border-[#232B3E] pb-12 mb-14">
       <div class="flex flex-wrap items-center gap-3 mb-5">
         <span class={`font-mono text-xs font-extrabold px-3 py-1 rounded uppercase tracking-wider border ${style.badge}`}>
           {moduleBadgeLabel}
@@ -239,7 +247,7 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
       </div>
 
       <h1 class="font-sans font-black text-2xl sm:text-4xl md:text-5xl text-slate-100 leading-tight mb-6 tracking-tight">
-        {essay.data.title}
+        {titleBreak ? <>{essay.data.title.slice(0, titleBreak)}<span class="inline-block">{essay.data.title.slice(titleBreak)}</span></> : essay.data.title}
       </h1>
 
       <div data-aeo-brief class="bg-[#111622] border-l-4 border-cyan-400 p-5 sm:p-6 rounded-r-2xl border-y border-r border-[#232B3E] shadow-xl">
@@ -281,7 +289,19 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
         </aside>
       )}
 
-      <article class={`${headings && headings.length > 0 ? 'lg:col-span-9' : 'lg:col-span-12'} min-w-0 max-w-[76ch] mx-auto w-full`}>
+      <article data-guide-body={fieldGuide ? 'true' : undefined} class={`${headings && headings.length > 0 ? 'lg:col-span-9' : 'lg:col-span-12'} min-w-0 max-w-[76ch] mx-auto w-full`}>
+        {fieldGuide && chapters.length > 5 && (
+          <details class="lg:hidden mb-8 rounded-xl border border-[#232B3E] bg-[#111622] px-4">
+            <summary class="cursor-pointer py-4 text-sm font-bold text-cyan-300">
+              {isEn ? 'Jump to a chapter' : '按章节阅读'} · {chapters.length}
+            </summary>
+            <nav aria-label={isEn ? 'Chapters' : '文章章节'} class="pb-3">
+              {chapters.map(h => (
+                <a class="block text-sm leading-relaxed py-2 border-t border-[#232B3E] text-slate-200" href={`#${h.slug}`}>{h.text}</a>
+              ))}
+            </nav>
+          </details>
+        )}
         <div class="prose-custom">
           <Content />
         </div>
@@ -371,6 +391,19 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
           </a>
         </div>
       </article>
+        {fieldGuide && !!essay.data.faqs?.length && (
+          <section id="faq" aria-labelledby="guide-review" class="lg:col-start-4 lg:col-span-9 min-w-0 w-full mx-auto max-w-[76ch] border-t border-slate-700 pt-7">
+            <h2 id="guide-review" class="text-lg text-slate-100 font-bold mb-4">
+              {isEn ? 'Questions for your team' : '品牌定位与试卖的六个问题'}
+            </h2>
+            {essay.data.faqs.map(({ question, answer }) => (
+              <details class="border-b border-slate-800">
+                <summary class="cursor-pointer text-slate-200 py-4 font-semibold">{question}</summary>
+                <p class="text-slate-300 pb-5 leading-relaxed">{answer}</p>
+              </details>
+            ))}
+          </section>
+        )}
     </div>
   </div>
 
@@ -391,3 +424,33 @@ if (essay.data.faqs && essay.data.faqs.length > 0) {
     document.addEventListener('astro:page-load', setupReadingProgress);
   </script>
 </Layout>
+
+<style is:global>
+  [data-field-guide] h1 { text-wrap: balance; }
+  [data-guide-body] .prose-custom img { width: 100%; height: auto; }
+  [data-guide-body] .prose-custom p:has(> img:only-child) + p:has(> em:only-child) {
+    margin-top: .5rem;
+    font-size: .91rem;
+    line-height: 1.7;
+    color: #aabbd2;
+  }
+  [data-guide-body] .prose-custom :is(h2, h3) { scroll-margin-top: 6rem; }
+  @media (max-width: 379px) {
+    html:lang(en):has([data-field-guide]) header.sticky > div > a:first-child span:last-child {
+      white-space: normal;
+      max-width: 6.3rem;
+      line-height: 1.15;
+    }
+  }
+  @media (max-width: 640px) {
+    html:lang(zh) [data-field-guide] h1 { font-size: clamp(1.2rem, 6.15vw, 1.5rem); }
+    [data-guide-body] .prose-custom :is(td, th) {
+      padding: .75rem .45rem;
+      font-size: .875rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+    [data-guide-body] .prose-custom td:first-child { min-width: 4em; }
+  }
+</style>

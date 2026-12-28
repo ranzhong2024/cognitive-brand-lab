@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 779" role="img" aria-label="How the prompts differ for brand recall, recognition and the effect of a brand name" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif">
+<title>How the prompts differ for brand recall, recognition and the effect of a brand name</title>
+<defs>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="white" stroke-opacity=".06" fill="none"/></pattern>
+<radialGradient id="mist" cx="77%" cy="42%" r="70%"><stop stop-color="#194965"/><stop offset=".56" stop-color="#111c2d"/><stop offset="1" stop-color="#0b0f17"/></radialGradient>
+<linearGradient id="al" x2=".8" y2="1"><stop stop-color="#d6f4ff"/><stop offset=".23" stop-color="#7e9eb9"/><stop offset=".48" stop-color="#32455f"/><stop offset=".75" stop-color="#172436"/><stop offset="1" stop-color="#6d8baa"/></linearGradient>
+<linearGradient id="leather" x1=".2" y1="0" x2=".5" y2="1"><stop stop-color="#66839f"/><stop offset=".23" stop-color="#263951"/><stop offset=".68" stop-color="#101927"/><stop offset="1" stop-color="#030810"/></linearGradient>
+<linearGradient id="wire" x2=".6" y2=".9"><stop stop-color="#fffae1"/><stop offset=".48" stop-color="#ffc777"/><stop offset="1" stop-color="#ba722e"/></linearGradient>
+<linearGradient id="lens" x1=".05" y1=".05" x2=".88" y2="1"><stop stop-color="#b1ebfa" stop-opacity=".56"/><stop offset=".42" stop-color="#356482" stop-opacity=".42"/><stop offset="1" stop-color="#122337" stop-opacity=".76"/></linearGradient>
+<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#597686"/></pattern>
+</defs>
+<rect x="1" y="1" width="798" height="777" rx="18" fill="url(#mist)" stroke="#232b3e" stroke-width="2"/>
+<rect x="2" y="2" width="796" height="775" rx="18" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<text x="38" y="70" font-size="42" fill="#f8fafc" font-weight="800" text-anchor="start">Brand memory and choice</text>
+<path d="M38 99H762" stroke="#3b516c" stroke-width="2"/>
+<path d="M54 219v-39q0-40 38-40t38 40v39" fill="none" stroke="url(#al)" stroke-width="10"/><g fill="#203a51" stroke="#acdaef" stroke-width="3"><rect x="46" y="189" width="22" height="47" rx="8"/><rect x="116" y="189" width="22" height="47" rx="8"/></g><path d="M37 192h110M42 193q2 32 22 33q19 0 20-32M100 194q1 32 20 32t22-33" stroke="#ffcf8c" stroke-width="5" fill="none"/><text x="190" y="146" font-size="31" fill="#67e8f9" font-weight="700" text-anchor="start">Brand recall</text>
+<text x="190" y="203" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Buying situation</text>
+<path d="M191 254h30m-11-11 11 11-11 11" stroke="#ffcf8c" fill="none" stroke-width="4"/>
+<text x="241" y="265" font-size="32" fill="#ffcf8c" font-weight="600" text-anchor="start">Which brands come to mind?</text>
+<path d="M38 301H762" stroke="#3b516c" stroke-width="2"/>
+<g transform="translate(45 367) rotate(-9)"><path d="M-4 6Q38 -1 75 6Q86 10 81 24Q76 62 45 63Q4 65-4 6ZM80 15Q92 8 99 15" fill="url(#lens)" stroke="url(#wire)" stroke-width="5"/><path d="M5 43Q12 58 32 62" fill="none" stroke="#00f2fe" stroke-width="6"/><path d="M9 17Q24 13 42 15" stroke="#b9efff" stroke-width="4"/></g><text x="190" y="348" font-size="31" fill="#67e8f9" font-weight="700" text-anchor="start">Recognition cue</text>
+<text x="190" y="405" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Show an unbranded detail</text>
+<path d="M191 456h30m-11-11 11 11-11 11" stroke="#ffcf8c" fill="none" stroke-width="4"/>
+<text x="241" y="467" font-size="32" fill="#ffcf8c" font-weight="600" text-anchor="start">Who makes it?</text>
+<path d="M38 503H762" stroke="#3b516c" stroke-width="2"/>
+<g stroke="#96b6ca" stroke-width="2" fill="#182c43"><rect x="34" y="562" width="52" height="64" rx="8"/><rect x="98" y="562" width="52" height="64" rx="8"/></g><path d="M47 574h26M111 574h26" fill="none" stroke="#67e8f9" stroke-width="3"/><g fill="#edfaff" stroke="none"><path d="M45 615l12-31h6l12 31h-7l-2-7h-12l-2 7zm11-12h8l-4-12z"/><path fill-rule="evenodd" d="M113 584h13q14 1 8 12l-3 2q9 5 4 12q-2 5-12 5h-10zm6 5v7h7q6-3 0-7zm0 12v9h7q8-4 0-9z"/></g><text x="190" y="550" font-size="31" fill="#67e8f9" font-weight="700" text-anchor="start">Effect of the name</text>
+<text x="190" y="607" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Only the name changes</text>
+<path d="M191 658h30m-11-11 11 11-11 11" stroke="#ffcf8c" fill="none" stroke-width="4"/>
+<text x="241" y="669" font-size="32" fill="#ffcf8c" font-weight="600" text-anchor="start">How much does choice shift?</text>
+<path d="M38 705H762" stroke="#375064" stroke-width="2"/>
+<g opacity=".65"><text x="38" y="750" font-size="23" fill="#bdcde0" font-weight="700" text-anchor="start">BrandOS Lab</text>
+</g>
+</g>
+</svg>

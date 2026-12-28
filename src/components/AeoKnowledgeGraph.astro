@@ -408,8 +408,9 @@ const websiteNode = {
 };
 
 // A guide with its own TechArticle supplies the article and full breadcrumb.
-const guideArticle = customSchema?.['@graph']?.find((node: Record<string, any>) =>
-  node['@type'] === 'TechArticle' && node['@id'] === currentUrl + '#guide'
+const primaryArticle = customSchema?.['@graph']?.find((node: Record<string, any>) =>
+  (node['@type'] === 'TechArticle' && node['@id'] === currentUrl + '#guide') ||
+  (node['@id'] === currentUrl + '#article' && node.mainEntityOfPage?.['@id'] === currentUrl + '#webpage')
 );
 
 // 4. Current WebPage Node
@@ -434,9 +435,9 @@ const pageNode: Record<string, any> = {
   }
 };
 
-if (guideArticle) {
+if (primaryArticle) {
   pageNode['@type'] = 'WebPage';
-  pageNode.mainEntity = { '@id': guideArticle['@id'] };
+  pageNode.mainEntity = { '@id': primaryArticle['@id'] };
   pageNode.breadcrumb = { '@id': currentUrl + '#breadcrumb' };
 } else if (type === 'article') {
   pageNode["headline"] = title;

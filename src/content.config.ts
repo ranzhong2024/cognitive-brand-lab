@@ -11,6 +11,7 @@ const essays = defineCollection({
     module: z.enum(['BrandOS', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'Dispatch', 'Growth']),
     moduleName: z.string(),
     pubDate: z.coerce.date(),
+    fieldGuide: z.boolean().optional(),
     readingTime: z.string().default('12 min read'),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
