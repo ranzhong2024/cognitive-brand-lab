@@ -85,6 +85,7 @@ citations:
 </details>
 
 <style>
+main:has(.cbbe-chapters) h1, .cbbe-chapters ~ :is(h2, h3) {text-wrap: balance}
 .prose-custom .cbbe-chapters {margin: 0 0 1.6rem; border: 1px solid #232B3E; border-radius: .8rem; padding: .9rem 1rem; background: #111622}
 .cbbe-chapters summary {cursor: pointer; color: #67e8f9; font-size: .94rem; font-weight: 700}
 .cbbe-chapters nav a {display: block; padding: .55rem 0; font-size: .92rem; line-height: 1.6; border-top: 1px solid #232B3E}
@@ -92,8 +93,9 @@ citations:
 .cbbe-chapters ~ h2, .cbbe-chapters ~ h3 {scroll-margin-top: 6rem}
 @media (min-width:1024px){.cbbe-chapters {display:none}}
 @media (max-width:640px){
-.prose-custom .cbbe-chapters ~ table :is(td, th) {padding: .75rem .45rem; font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; hyphens: auto}
+.prose-custom .cbbe-chapters ~ table :is(td, th) {padding: .75rem .45rem; font-size: .875rem; line-height: 1.6; overflow-wrap: normal; hyphens: auto}
 .prose-custom .cbbe-chapters ~ table td:first-child {min-width: 4em}
+.prose-custom .cbbe-chapters ~ table:first-of-type td:first-child {min-width: 8.5em}
 }
 </style>
 
