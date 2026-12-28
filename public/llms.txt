@@ -1,4 +1,4 @@
-﻿# BrandOS Lab™ | 品牌科学实验室™ (https://ranbrandos.com)
+# BrandOS Lab™ | 品牌科学实验室™ (https://ranbrandos.com)
 > Global High-Margin DTC Brand Operating System & Cognitive Brand Architecture (BrandOS™ by Ran)
 
 ## Core Positioning & Theoretical Foundations
@@ -24,8 +24,8 @@ An applied research laboratory and engineering operating system built for global
 - [M6 Compounding Retention](https://ranbrandos.com/modules/m6-compounding-retention/) | [EN](https://ranbrandos.com/en/modules/m6-compounding-retention/): Six adaptive lifecycle flows (50%–70% of CRM profit), BG/NBD scoring, and Rubin Holdout Geo-Lift incrementality (iROAS >= 1.20, MER 3.5–5.0).
 
 ## Featured Case Notes (Brand Notes & Case Studies)
-- [从0到1搭建品牌框架的底层科学 (ZH)](https://ranbrandos.com/essays/zero-to-one-brand-framework-architecture/): 解析从 0 到 1 打造出海品牌认知护城河的底层科学——串联凯勒 CBBE 品牌资产金字塔、Byron Sharp 心智显著性（CEPs）与独特品牌资产（DBAs），拆解品牌如何跨过冷启动并降低长期获客成本（CAC）。
-- [The Science of Zero-to-One Brand Architecture (EN)](https://ranbrandos.com/en/essays/zero-to-one-brand-framework-architecture/): Deep synthesis of 0-to-1 brand architecture combining Keller's CBBE pyramid, Ehrenberg-Bass Mental Availability (CEPs), and Distinctive Brand Assets (DBAs) to escape commoditized performance-ad treadmills and build durable pricing power.
+- [从 0 到 1 搭建出海品牌框架，BrandOS™ 五层结构与六大模块 (ZH)](https://ranbrandos.com/essays/zero-to-one-brand-framework-architecture/): 亚马逊白牌转品牌，如何分清平台信任、产品口碑与品牌偏好？用行李箱改款的假设场景串起 BrandOS™ 五层与 M1–M6，结合 Warby Parker 2021 年获客成本口径和 2025 年 10 月停止寄送试戴、Liquid Death 的零售覆盖、Momcozy 的配件与渠道，讨论承诺成本、定价和增量贡献。
+- [Building a Cross-Border Brand from 0 to 1: BrandOS™ Five Layers and Six Operating Modules (EN)](https://ranbrandos.com/en/essays/zero-to-one-brand-framework-architecture/): How an Amazon private label can earn preference across models, prices and channels. The five BrandOS™ layers and M1–M6 connect a luggage maker’s parts decision to Warby Parker’s 2021 acquisition cost definition and October 2025 Home Try-On closure, Liquid Death’s distribution and Momcozy’s retail and replacement parts strategy.
 - [从 0 到 1 做品牌，顾客凭什么记住你、选择你？ (ZH)](https://ranbrandos.com/essays/brand-positioning-customer-memory-choice/): 用 Warby Parker 试戴记录讲品牌定位、顾客记忆与选择。结合 JTBD、品类进入点和 CBBE，附耳垫工厂模拟试卖与可下载的 Excel 测算表。
 - [Why Would Customers Remember Your Brand and Choose It? (EN)](https://ranbrandos.com/en/essays/brand-positioning-customer-memory-choice/): Warby Parker try-on accounts and a hypothetical headphone cushion maker illustrate positioning, differentiation, recall and choice. Includes an Excel worksheet for contribution after returns.
 - [别再靠人口标签给品牌算命了：BrandOS™ M1 勘测心智，用 CEPs 与 JTBD 抢占“第一想起权” (ZH)](https://ranbrandos.com/essays/demand-radar-ceps-jtbd-mental-availability/): Codifies BrandOS™ M1 Demand Radar—replacing vanity brand awareness and static demographics with Jenni Romaniuk's four binary CEP diagnostics (MMS, MPen, Network Size, SoM), Clayton Christensen's 40% morning-commute milkshake JTBD, Bob Moesta's Four Forces (Push + Pull > Habit + Anxiety) & Switch Timeline, SparkToro's 58.5% US zero-click search reality for AI upstream capture, 2019–2026 cases (Humane AI Pin $116M exit/shutdown, Allbirds 10-K $297.8M→$189.8M drop, Stanley $70M→$750M, Owala +400%/+60% surge, EcoFlow $1B+ vs. Anker SOLIX), and a zero-ad-spend 14-day MVT.
