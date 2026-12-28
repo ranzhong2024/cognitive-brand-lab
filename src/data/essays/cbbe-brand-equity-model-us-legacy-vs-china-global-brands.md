@@ -1,7 +1,7 @@
 ---
 title: "CBBE 品牌资产模型：顾客为什么买你，下次还会选你吗？"
 description: "CBBE 衡量品牌知识怎样改变顾客的选择。跟着一只 Stanley 水杯学凯勒的四层六要素，复盘 Momcozy 和韶音的美国市场打法，再用访谈、AI 分析和利润测算，判断新品牌值得押在哪个差异上。"
-seoTitle: "CBBE 模型是什么？凯勒品牌资产金字塔详解与出海实战"
+seoTitle: "CBBE 品牌资产模型是什么？凯勒金字塔与安克、韶音出海实战"
 seoDescription: "学会 CBBE 品牌资产模型的四层六要素，拆解可口可乐、Stanley、Momcozy、韶音和安克。附海外访谈、问卷算例、AI 提示词和品牌溢价测试。"
 module: "M1"
 moduleName: "勘测心智"
