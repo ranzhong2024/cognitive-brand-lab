@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 970" role="img" aria-labelledby="t" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title id="t">Momcozy in seven moments</title>
+<defs>
+<linearGradient id="bg" x2="0.98" y2="1"><stop stop-color="#111c2a"/><stop offset="1" stop-color="#090b12"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#273445" fill="none" opacity=".33"/></pattern>
+<linearGradient id="metal"><stop stop-color="#374656"/><stop offset=".3" stop-color="#abc2cd"/><stop offset=".4" stop-color="#cfe3ec"/><stop offset=".82" stop-color="#526574"/><stop offset="1" stop-color="#263445"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#6df2de" stop-opacity=".25"/><stop offset="1" stop-color="#6df2de" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="800" height="970" rx="0" fill="url(#bg)" stroke="none"/>
+<rect x="0" y="0" width="800" height="970" rx="0" fill="url(#grid)" stroke="none"/>
+
+<text x="38" y="45" text-anchor="start" font-size="18" fill="#76eed6" font-weight="700" letter-spacing="2">BRANDOS LAB™</text>
+<text x="762" y="45" text-anchor="end" font-size="18" fill="#b6c4d7" font-weight="600" letter-spacing="2">02    /    MOMCOZY</text>
+<path d="M38 66 L762 66" stroke="#364155" stroke-width="2" />
+
+<text x="38" y="122" text-anchor="start" font-size="39" fill="#f1f6fb" font-weight="700" >Momcozy in seven moments</text>
+<text x="83" y="186" text-anchor="start" font-size="26" fill="#76eed6" font-weight="700" >Public record</text>
+<text x="420" y="186" text-anchor="start" font-size="26" fill="#ffcb86" font-weight="700" >Ask the customer</text>
+<path d="M49 236 L49 878" stroke="#478279" stroke-width="2" />
+<circle cx="49" cy="236" r="9" fill="#76eed6" stroke="#101722" stroke-width="4"/><text x="82" y="244" text-anchor="start" font-size="24" fill="#76eed6" font-weight="700" >2017–18</text>
+<text x="82" y="285" text-anchor="start" font-size="26" fill="#f1f6fb" font-weight="700" >Pumping bras</text>
+<text x="420" y="283" text-anchor="start" font-size="25" fill="#f1f6fb" font-weight="500" >Who first mentioned it?</text>
+<path d="M80 311 L760 311" stroke="#364155" stroke-width="2" />
+<circle cx="49" cy="343" r="9" fill="#76eed6" stroke="#101722" stroke-width="4"/><text x="82" y="351" text-anchor="start" font-size="24" fill="#76eed6" font-weight="700" >2020</text>
+<text x="82" y="392" text-anchor="start" font-size="26" fill="#f1f6fb" font-weight="700" >First wearable pump</text>
+<text x="420" y="390" text-anchor="start" font-size="25" fill="#f1f6fb" font-weight="500" >When did you need it?</text>
+<path d="M80 418 L760 418" stroke="#364155" stroke-width="2" />
+<circle cx="49" cy="450" r="9" fill="#76eed6" stroke="#101722" stroke-width="4"/><text x="82" y="458" text-anchor="start" font-size="24" fill="#76eed6" font-weight="700" >2021</text>
+<text x="82" y="499" text-anchor="start" font-size="26" fill="#f1f6fb" font-weight="700" >S9 holiday offer</text>
+<text x="420" y="497" text-anchor="start" font-size="25" fill="#f1f6fb" font-weight="500" >What was plan B?</text>
+<path d="M80 525 L760 525" stroke="#364155" stroke-width="2" />
+<circle cx="49" cy="557" r="9" fill="#76eed6" stroke="#101722" stroke-width="4"/><text x="82" y="565" text-anchor="start" font-size="24" fill="#76eed6" font-weight="700" >2022–23</text>
+<text x="82" y="606" text-anchor="start" font-size="26" fill="#f1f6fb" font-weight="700" >S12 Pro and M5</text>
+<text x="420" y="604" text-anchor="start" font-size="25" fill="#f1f6fb" font-weight="500" >What else did you pack?</text>
+<path d="M80 632 L760 632" stroke="#364155" stroke-width="2" />
+<circle cx="49" cy="664" r="9" fill="#76eed6" stroke="#101722" stroke-width="4"/><text x="82" y="672" text-anchor="start" font-size="24" fill="#76eed6" font-weight="700" >2023</text>
+<text x="82" y="713" text-anchor="start" font-size="26" fill="#f1f6fb" font-weight="700" >Target store launch</text>
+<text x="420" y="711" text-anchor="start" font-size="25" fill="#f1f6fb" font-weight="500" >Decided before the trip?</text>
+<path d="M80 739 L760 739" stroke="#364155" stroke-width="2" />
+<circle cx="49" cy="771" r="9" fill="#76eed6" stroke="#101722" stroke-width="4"/><text x="82" y="779" text-anchor="start" font-size="24" fill="#76eed6" font-weight="700" >2024</text>
+<text x="82" y="820" text-anchor="start" font-size="26" fill="#f1f6fb" font-weight="700" >Washer launch</text>
+<text x="420" y="818" text-anchor="start" font-size="25" fill="#f1f6fb" font-weight="500" >Which rivals made the cut?</text>
+<path d="M80 846 L760 846" stroke="#364155" stroke-width="2" />
+<circle cx="49" cy="878" r="9" fill="#76eed6" stroke="#101722" stroke-width="4"/><text x="82" y="886" text-anchor="start" font-size="24" fill="#76eed6" font-weight="700" >2026</text>
+<text x="82" y="927" text-anchor="start" font-size="26" fill="#f1f6fb" font-weight="700" >Mama Registry</text>
+<text x="420" y="925" text-anchor="start" font-size="25" fill="#f1f6fb" font-weight="500" >Whose name stuck?</text>
+</svg>

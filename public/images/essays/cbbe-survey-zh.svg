@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 806" role="img" aria-labelledby="t" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title id="t">认可质量，为什么没入选？</title>
+<defs>
+<linearGradient id="bg" x2="0.98" y2="1"><stop stop-color="#111c2a"/><stop offset="1" stop-color="#090b12"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#273445" fill="none" opacity=".33"/></pattern>
+<linearGradient id="metal"><stop stop-color="#374656"/><stop offset=".3" stop-color="#abc2cd"/><stop offset=".4" stop-color="#cfe3ec"/><stop offset=".82" stop-color="#526574"/><stop offset="1" stop-color="#263445"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#6df2de" stop-opacity=".25"/><stop offset="1" stop-color="#6df2de" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="800" height="806" rx="0" fill="url(#bg)" stroke="none"/>
+<rect x="0" y="0" width="800" height="806" rx="0" fill="url(#grid)" stroke="none"/>
+
+<text x="38" y="45" text-anchor="start" font-size="18" fill="#76eed6" font-weight="700" letter-spacing="2">BRANDOS LAB™</text>
+<text x="762" y="45" text-anchor="end" font-size="18" fill="#b6c4d7" font-weight="600" letter-spacing="2">03    /    教学算例</text>
+<path d="M38 66 L762 66" stroke="#364155" stroke-width="2" />
+
+<text x="38" y="126" text-anchor="start" font-size="42" fill="#f1f6fb" font-weight="700" >认可质量，为什么没入选？</text>
+<text x="38" y="177" text-anchor="start" font-size="27" fill="#b6c4d7" font-weight="500" >80 人认得品牌，50 人认可质量，22 人愿意考虑。</text>
+<text x="351" y="262" text-anchor="middle" font-size="28" fill="#76eed6" font-weight="700" >列入候选</text>
+<text x="625" y="262" text-anchor="middle" font-size="28" fill="#ffcb86" font-weight="700" >没列入候选</text>
+<rect x="217" y="293" width="262" height="153" rx="14" fill="#1a2939" stroke="#334659"/>
+<text x="348" y="395" text-anchor="middle" font-size="76" fill="#f1f6fb" font-weight="700" >16</text>
+<rect x="490" y="293" width="262" height="153" rx="14" fill="#ffcb86" stroke="#ffcb86"/>
+<text x="621" y="395" text-anchor="middle" font-size="76" fill="#101722" font-weight="700" >34</text>
+<rect x="217" y="458" width="262" height="153" rx="14" fill="#1a2939" stroke="#334659"/>
+<text x="348" y="560" text-anchor="middle" font-size="76" fill="#f1f6fb" font-weight="700" >6</text>
+<rect x="490" y="458" width="262" height="153" rx="14" fill="#1a2939" stroke="#334659"/>
+<text x="621" y="560" text-anchor="middle" font-size="76" fill="#f1f6fb" font-weight="700" >24</text>
+<text x="112" y="380" text-anchor="middle" font-size="29" fill="#f1f6fb" font-weight="600" >认可质量</text>
+<text x="112" y="543" text-anchor="middle" font-size="29" fill="#f1f6fb" font-weight="600" >未选认可</text>
+<path d="M40 652 L760 652" stroke="#364155" stroke-width="2" />
+<text x="38" y="711" text-anchor="start" font-size="40" fill="#ffcb86" font-weight="700" >50 − 16 = 34 人</text>
+<text x="38" y="760" text-anchor="start" font-size="28" fill="#f1f6fb" font-weight="500" >先回访他们，问上次为什么划掉了这个牌子。</text>
+</svg>

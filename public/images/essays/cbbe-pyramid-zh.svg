@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" role="img" aria-labelledby="t" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title id="t">凯勒品牌共鸣金字塔</title>
+<defs>
+<linearGradient id="bg" x2="0.98" y2="1"><stop stop-color="#111c2a"/><stop offset="1" stop-color="#090b12"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#273445" fill="none" opacity=".33"/></pattern>
+<linearGradient id="metal"><stop stop-color="#374656"/><stop offset=".3" stop-color="#abc2cd"/><stop offset=".4" stop-color="#cfe3ec"/><stop offset=".82" stop-color="#526574"/><stop offset="1" stop-color="#263445"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#6df2de" stop-opacity=".25"/><stop offset="1" stop-color="#6df2de" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="800" height="760" rx="0" fill="url(#bg)" stroke="none"/>
+<rect x="0" y="0" width="800" height="760" rx="0" fill="url(#grid)" stroke="none"/>
+
+<text x="38" y="45" text-anchor="start" font-size="18" fill="#76eed6" font-weight="700" letter-spacing="2">BRANDOS LAB™</text>
+<text x="762" y="45" text-anchor="end" font-size="18" fill="#b6c4d7" font-weight="600" letter-spacing="2">01    /    KELLER 2001</text>
+<path d="M38 66 L762 66" stroke="#364155" stroke-width="2" />
+
+<text x="38" y="122" text-anchor="start" font-size="40" fill="#f1f6fb" font-weight="700" >凯勒品牌共鸣金字塔</text>
+<path d="M228 162 H572 L615 280 H185Z" fill="#ffcb86" fill-opacity=".105" stroke="#ffcb86" stroke-width="1.8"/><text x="400" y="213" text-anchor="middle" font-size="36" fill="#ffcb86" font-weight="700" >共鸣</text>
+<text x="400" y="256" text-anchor="middle" font-size="27" fill="#f1f6fb" font-weight="500" >关系   ·   主动为它做过什么？</text>
+<path d="M177 291 H623 L666 409 H134Z" fill="#c6bcff" fill-opacity=".105" stroke="#c6bcff" stroke-width="1.8"/><text x="288" y="343" text-anchor="middle" font-size="37" fill="#c6bcff" font-weight="700" >判断</text>
+<text x="512" y="343" text-anchor="middle" font-size="37" fill="#c6bcff" font-weight="700" >感受</text>
+<path d="M400 303 L400 353" stroke="#c6bcff" stroke-width="2" />
+<text x="400" y="385" text-anchor="middle" font-size="27" fill="#f1f6fb" font-weight="500" >反应   ·   我信它吗？感觉如何？</text>
+<path d="M126 420 H674 L717 538 H83Z" fill="#a1d9ff" fill-opacity=".105" stroke="#a1d9ff" stroke-width="1.8"/><text x="288" y="472" text-anchor="middle" font-size="37" fill="#a1d9ff" font-weight="700" >表现</text>
+<text x="512" y="472" text-anchor="middle" font-size="37" fill="#a1d9ff" font-weight="700" >意象</text>
+<path d="M400 432 L400 482" stroke="#a1d9ff" stroke-width="2" />
+<text x="400" y="514" text-anchor="middle" font-size="27" fill="#f1f6fb" font-weight="500" >含义   ·   好用吗？像谁在用？</text>
+<path d="M75 549 H725 L768 667 H32Z" fill="#76eed6" fill-opacity=".105" stroke="#76eed6" stroke-width="1.8"/><text x="400" y="600" text-anchor="middle" font-size="36" fill="#76eed6" font-weight="700" >显著性</text>
+<text x="400" y="643" text-anchor="middle" font-size="27" fill="#f1f6fb" font-weight="500" >识别   ·   何时想起这个名字？</text>
+<path d="M38 692 L762 692" stroke="#364155" stroke-width="2" />
+<text x="38" y="731" text-anchor="start" font-size="26" fill="#b6c4d7" font-weight="500" >从底部开始，逐层核实顾客怎么说。</text>
+</svg>
