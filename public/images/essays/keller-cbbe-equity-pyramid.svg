@@ -11,9 +11,10 @@
   <text x="670" y="96" fill="#C084FC" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11.5" font-weight="bold" text-anchor="middle">右路：感性心智轨道</text>
 
   <!-- Tier 4 Apex: Resonance -->
-  <polygon points="335,92 465,92 504,158 296,158" fill="rgba(251, 191, 36, 0.16)" stroke="#FBBF24" stroke-width="2"/>
-  <text x="400" y="124" fill="#FDE68A" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="900" text-anchor="middle">4. 品牌共鸣 (RESONANCE)</text>
-  <text x="400" y="143" fill="#CBD5E1" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="10" text-anchor="middle">主动忠诚与自发推荐裂变</text>
+  <polygon points="318,92 482,92 508,158 292,158" fill="rgba(251, 191, 36, 0.16)" stroke="#FBBF24" stroke-width="2"/>
+  <text x="400" y="116" fill="#FDE68A" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="900" text-anchor="middle">4. 品牌共鸣</text>
+  <text x="400" y="133" fill="#FBBF24" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="9.5" font-weight="bold" text-anchor="middle">RESONANCE</text>
+  <text x="400" y="149" fill="#CBD5E1" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="9.5" text-anchor="middle">主动忠诚与自发推荐裂变</text>
 
   <!-- Tier 3: Judgments | Feelings -->
   <polygon points="292,168 400,168 400,236 248,236" fill="rgba(56, 189, 248, 0.12)" stroke="#38BDF8" stroke-width="1.6"/>
@@ -35,13 +36,13 @@
 
   <!-- Tier 1 Base: Salience -->
   <polygon points="188,324 612,324 658,386 142,386" fill="rgba(0, 242, 254, 0.14)" stroke="#00F2FE" stroke-width="2"/>
-  <text x="400" y="352" fill="#00F2FE" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="900" text-anchor="middle">1. 品牌显著度 (记忆检索的深度 × 场景广度)</text>
+  <text x="400" y="352" fill="#00F2FE" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="900" text-anchor="middle">1. 品牌显著度 (记忆检索的深度与场景广度)</text>
   <text x="400" y="372" fill="#E2E8F0" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" text-anchor="middle">“你是谁？” → 任何刚需购买场景触发时，能否第一时间浮现脑海</text>
 
   <!-- Bottom Warby Parker POP vs POD Bar -->
   <rect x="44" y="404" width="712" height="50" rx="10" fill="#111622" stroke="#232B3E"/>
-  <text x="64" y="425" fill="#94A3B8" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12"><tspan fill="#38BDF8" font-weight="bold">POPs 行业共同点（及格线）：</tspan>防反光镀膜镜片 + 轻量化板材镜架</text>
-  <text x="64" y="443" fill="#CBD5E1" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12"><tspan fill="#34D399" font-weight="bold">PODs 差异点（Warby Parker 壁垒）：</tspan>$95 透明统一定价 + 5 副免费寄回家试戴 + 买一副捐一副</text>
+  <text x="64" y="425" fill="#94A3B8" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12"><tspan fill="#38BDF8" font-weight="bold">POPs 共同点（品类示例）：</tspan>基础光学表现、佩戴舒适度与正常配镜交付</text>
+  <text x="64" y="443" fill="#CBD5E1" font-family="'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5"><tspan fill="#34D399" font-weight="bold">PODs 差异点（Warby Parker 早期做法）：</tspan>$95 起透明定价 + 5 副寄送试戴（2025.10 已停办）+ 公益承诺</text>
 
   <text x="780" y="472" fill="rgba(0, 242, 254, 0.45)" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace" font-size="10" font-weight="bold" text-anchor="end">BRANDOS LAB™ // 品牌科学实验室</text>
 </svg>
