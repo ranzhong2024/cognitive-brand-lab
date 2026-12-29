@@ -163,3 +163,9 @@ Scoped strictly to the active Q4 2026 ZH homepage 50/50 experiment (`HOME_AB_ENA
 ## Guide 02 · LaunchPlaybook
 
 LaunchPlaybook.astro takes lang (zh or en). FlagshipGuidePage mounts it for the ai-brand-building slug at #launch-playbook. Eight native disclosures expose stage-specific briefs even without JS. Copy uses the clipboard only on a user click, with manual selection fallback. No user data is submitted.
+
+## Guide 03 · GeoGuide
+
+GeoGuide.astro renders the localized guide slot with seven chapter links, three tables and GeoTools.astro inserts. Preserve the HISTORY, FILES, CALC, QUIZ and COUNT markers in sequence. The build checks chapter, marker and table counts. Keep the three UK charger rows and port limits aligned with the mode control in geo-interactions.ts.
+
+The #matrix selector, #calc inputs and #quiz navigation work locally. Money inputs are rounded to cents before multiplication. Never count a shifted order as a new sale. Copy requires a user click. Static HTML includes the comparison, worked example, full prompt list and worksheet link. See reference-screenshots/geo-{zh,en}-{desktop,mobile}.jpg.

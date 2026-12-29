@@ -1,4 +1,5 @@
 ---
+import GeoGuide from '../guides/GeoGuide.astro';
 import LaunchPlaybook from '../guides/LaunchPlaybook.astro';
 import Layout from '../../layouts/Layout.astro';
 import ShopifyCroCalculator from '../guides/ShopifyCroCalculator.astro';
@@ -17,6 +18,8 @@ const { Content, headings } = await render(guide);
 
 const slug = guide.id.replace(/^en\//, '');
 const launch = slug === 'ai-brand-building';
+const geo = guide.data.calculatorType === 'geo';
+const editorial = launch || geo;
 const toolLink = launch ? '#launch-playbook' : '#cro-calculator';
 const launchSubject = isEn ? 'Product launch discussion' : '跨境品牌新品上市咨询';
 const guidePath = getLocalizedPath(`/guides/${slug}`, lang);
@@ -54,7 +57,7 @@ const toneClasses: Record<string, string> = {
 
 const schemaGraph: Record<string, any>[] = [
   {
-    '@type': launch ? 'TechArticle' : ['TechArticle', 'ScholarlyArticle'],
+    '@type': editorial ? 'TechArticle' : ['TechArticle', 'ScholarlyArticle'],
     '@id': `${guideUrl}#guide`,
     headline: guide.data.title,
     alternativeHeadline: guide.data.seoTitle,
@@ -62,11 +65,11 @@ const schemaGraph: Record<string, any>[] = [
     image: `https://ranbrandos.com${guide.data.coverImage}`,
     datePublished: publishDateIso,
     dateModified: updatedDateIso,
-    mainEntityOfPage: guideUrl,
+    mainEntityOfPage: geo ? { '@id': guideUrl + '#webpage' } : guideUrl,
     inLanguage: isEn ? 'en' : 'zh-CN',
     isAccessibleForFree: true,
     proficiencyLevel: 'Expert',
-    wordCount: launch ? ((guide.body || '').replace(/!\[.*?\]\(.*?\)|\]\(.*?\)/g, ' ').match(/[\p{Script=Han}]|[a-zA-Z0-9]+/gu) || []).length : rawWordCount,
+    wordCount: editorial ? ((guide.body || '').replace(/<div data-geo-block="[A-Z]+"><\/div>/g, '').replace(/!\[.*?\]\(.*?\)|\]\(.*?\)/g, ' ').match(/[\p{Script=Han}]|[a-zA-Z0-9]+/gu) || []).length : rawWordCount,
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['header h1', '[data-aeo-brief]'],
@@ -86,12 +89,12 @@ const schemaGraph: Record<string, any>[] = [
         url: 'https://ranbrandos.com/brandos-logo.svg',
       },
     },
-    about: launch ? guide.data.tags.map(name => ({ '@type': 'Thing', name })) : aeoProfile.theories.map((t) => ({
+    about: editorial ? guide.data.tags.map(name => ({ '@type': 'Thing', name })) : aeoProfile.theories.map((t) => ({
       '@type': 'Thing',
       name: isEn ? t.nameEn : t.nameZh,
       ...(t.sameAs ? { sameAs: t.sameAs } : {}),
     })),
-    citation: (guide.data.citations || []).slice(0, 6).map((c) => ({
+    citation: (guide.data.citations || []).slice(0, geo ? undefined : 6).map((c) => ({
       '@type': 'CreativeWork',
       name: c.name,
       ...(c.author ? { author: { '@type': 'Organization', name: c.author } } : {}),
@@ -116,6 +119,19 @@ const schemaGraph: Record<string, any>[] = [
     ],
   },
 ];
+
+if (geo) {
+  const tools = [
+    ['matrix', isEn ? 'USB-C charger comparison' : '充电器选型对照'],
+    ['calc', isEn ? 'Incremental contribution calculator' : '官网订单增量试算'],
+    ['quiz', isEn ? 'AI recommendation test prompts' : 'AI 推荐复测题卡'],
+  ];
+  schemaGraph[0].hasPart = tools.map(([id, name]) => ({
+    '@type': 'WebPageElement', '@id': guideUrl + '#' + id, name, url: guideUrl + '#' + id,
+  }));
+  schemaGraph[0].inLanguage = isEn ? 'en-US' : 'zh-CN';
+  schemaGraph[0].image = 'https://ranbrandos.com/images/guides/geo-brand-recommendations/share-' + lang + '.jpg';
+}
 
 if (guide.data.calculatorType === 'shopify-cro') {
   schemaGraph.push({
@@ -166,7 +182,8 @@ const customSchema = {
   lang={lang}
   title={guide.data.seoTitle}
   description={guide.data.seoDescription}
-  image={launch ? new URL(guide.data.coverImage, guideUrl).href : guide.data.coverImage}
+  ogTitle={geo ? guide.data.title : undefined}
+  image={geo ? schemaGraph[0].image : launch ? new URL(guide.data.coverImage, guideUrl).href : guide.data.coverImage}
   type="article"
   publishDate={publishDateIso}
   customSchema={customSchema}
@@ -178,6 +195,11 @@ const customSchema = {
     style="width: 0%;"
   ></div>
 
+  {geo ? (
+    <GeoGuide guide={guide} headings={tocHeadings} lang={lang}>
+      <Content />
+    </GeoGuide>
+  ) : (
   <div class="max-w-6xl mx-auto px-5 md:px-8 py-10 sm:py-16 relative z-10">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 uppercase tracking-widest mb-8">
@@ -569,6 +591,7 @@ const customSchema = {
       </section>
     )}
   </div>
+  )}
 </Layout>
 
 <script>

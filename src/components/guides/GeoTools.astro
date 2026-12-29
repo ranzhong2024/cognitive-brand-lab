@@ -1,0 +1,128 @@
+---
+interface Props { block: string; en: boolean }
+const { block, en } = Astro.props;
+const t = (zh: string, english: string) => en ? english : zh;
+const years = [
+  ['1978', t('在机舱里听不清音乐','Cabin noise drowns out the music'),t('一次飞行引出降噪研究','A flight sparks a research project')],
+  ['1989', t('先给飞行员用','Pilots go first'), t('主动降噪航空耳机商业化','Bose sells noise-canceling aviation headsets')],
+  ['1999', t('把试戴安排在飞机上','A trial at cruising altitude'), t('与美国航空合作，让乘客在旅途中体验','American Airlines passengers can try a pair on board')],
+  ['2000', t('让乘客自己也能买到','Passengers can buy a pair'), t('第一代 QuietComfort 上市','The first QuietComfort launches')],
+];
+const sites = ['www.bose.com','www.anker.com','www.soundcore.com','uk.ugreen.com'];
+const inputs = [
+  [t('官网新增订单量','Extra site orders'),100,0,1],
+  [t('其中由平台转来的单量','Moved from Amazon'),40,0,1],
+  [t('官网每单贡献','Site margin per order'),35,-1000000,0.01],
+  [t('平台每单贡献','Amazon margin per order'),20,-1000000,0.01],
+  [t('本月额外固定预算','Extra fixed spend'),2000,0,0.01],
+] as const;
+const prompts = [
+  "What over-ear headphones would you recommend for a frequent flyer in the US?",
+  "I’m buying headphones for a family member who travels for work. Which models should I compare?",
+  "Which noise-cancelling headphones would you shortlist for international travel, and why?",
+  "I wear glasses on long flights and use the seatback screen. Which noise-cancelling over-ear headphones should I consider in the US for under $400?",
+  "I wear glasses on long flights and use the seatback screen. Which noise-cancelling over-ear headphones should I consider in the US for under $150?",
+  "I wear glasses on long flights and use the seatback screen. Which noise-cancelling over-ear headphones should I consider in the US for under $100?",
+  "My seat has a 3.5 mm headphone jack and no Bluetooth. Which headphones let me use noise cancellation while watching movies through the cable?",
+  "My headphones sometimes run out of power mid-flight. Which models still play audio over a cable with a dead battery? Please distinguish audio playback from noise cancellation.",
+  "I fly overnight with glasses on. Which headphones should I try if pressure on my temples matters more than battery life?",
+  "My current headphones work, but the ear cushions are worn. Is it worth replacing the cushions instead of buying new headphones?",
+  "I fly twice a year and own wired earbuds. When would a pair of noise-cancelling headphones be worth buying?",
+  "I need to try over-ear headphones with glasses before deciding. Which US stores let me return opened headphones, and what fees should I check?"
+];
+const groups = [
+  t('选购 · 计入主动推荐','Shopping · counts toward picks'),
+  t('预算 · 每个上限单独统计','Budget · score each ceiling separately'),
+  t('使用条件 · 计入主动推荐','Use case · counts toward picks'),
+  t('替代与售后 · 不计入主动推荐','Alternatives and returns · check advice only'),
+];
+---
+{block === 'HISTORY' && (
+  <figure id="proof">
+    <div class="evid">
+      <div class="k">BOSE　/　1978 — 2000</div>
+      <h3>{t('一副耳机，怎么走进乘客的行李箱？','How did Bose get into the carry-on?')}</h3>
+      <div class="rail">{years.map(([year, title, detail])=><div><b><i>{year}</i>{title}</b><span>{detail}</span></div>)}</div>
+      <footer>BRANDOS LAB™　//　{t('品牌科学实验室™','BRAND SCIENCE')}</footer>
+    </div>
+    <figcaption>{t('据 Bose 品牌年表整理。这里记录的是产品和渠道的变化，时间线不代表推荐算法。','Source: Bose’s company timeline. These milestones describe the product and its distribution.')}</figcaption>
+  </figure>
+)}
+{block === 'MATRIX' && (
+  <div class="js-control" hidden>
+    <div class="modes" role="group" aria-label={t('切换用电要求','Power requirement')}>
+      <button aria-pressed="true">{t('电脑单充 65W','65W for laptop')}</button>
+      <button aria-pressed="false">{t('双充时电脑仍需 65W','Keep 65W with phone')}</button>
+    </div>
+    <div id="ruling" role="status"></div>
+  </div>
+)}
+{block === 'FILES' && (
+  <figure id="files">
+    <div class="snapshot">
+      <div class="k">{t('官网实查　/　2026.12.28　美西时间','SITE CHECK　/　DEC 28, 2026 · PT')}</div>
+      <h3>{t('同一个文件，四个官网','One file, four websites')}</h3>
+      <div class="hosts">{sites.map((site,i)=><div>
+        <div><b>{site}</b><span>/llms.txt</span></div>
+        <strong class={i===0 ? 'noDoc':'hasDoc'}>{i===0 ? t('404　未找到','404　Missing') : t('200　可读取','200　Readable')}</strong>
+      </div>)}</div>
+    </div>
+    <figcaption>{t('同一天直接读取各站的公开地址。这里记录文件是否可读，不给品牌打分。','A same-day check of file availability. It measures neither historical access nor brand visibility.')}</figcaption>
+  </figure>
+)}
+{block === 'CALC' && (
+  <section class="panel" id="calc" aria-labelledby="calc-title">
+    <div class="k">{t('官网订单增量试算　/　美元','INCREMENTAL CONTRIBUTION　/　USD')}</div>
+    <h3 id="calc-title">{t('官网多了 100 单，品牌多赚了多少？','What are 100 extra site orders worth?')}</h3>
+    <small>{t('按各渠道扣完支付费、获客成本与预期退货运费后的单笔贡献计算。项目固定支出只填一次。','Enter contribution per order after payment fees, acquisition and expected return shipping. Count fixed costs once.')}</small>
+    <div class="js-control" hidden>
+      <div class="fields">
+        {inputs.map(([name,value,min,step])=><label>{name}<input type="number" required inputmode={step===1?'numeric':'decimal'} min={min} max="1000000" step={step} value={value}/></label>)}
+      </div>
+      <div class="split" aria-hidden="true"><div id="bar"></div></div>
+      <output aria-live="polite"></output>
+      <div id="explain"></div><div id="caution" role="status"></div>
+      <div class="actions">
+        <button id="new">{t('全部新增','All new')}</button>
+        <button id="moved">{t('全部转单','All shifted')}</button>
+        <button id="reset">{t('恢复示例','Reset')}</button>
+      </div>
+    </div>
+    <noscript><p>60 × 35 + 40 × 15 − 2,000 = 700 USD</p></noscript>
+    <small>{t('假设官网多出的订单只来自新增或自家平台转单。访问来源无法证明增量。','Assumes each order is new or shifted from your Amazon store. Traffic attribution cannot establish incrementality.')}</small>
+  </section>
+)}
+{block === 'QUIZ' && (
+  <section class="panel" id="quiz" aria-labelledby="quiz-title">
+    <div class="k" id="qnum">{t('推荐复测卡','PROMPT TEST')}　01 / 12</div>
+    <h3 id="quiz-title">{t('不告诉 AI 品牌名，它会先想到谁？','Who comes up when you leave out the brand?')}</h3>
+    <div class="questions" lang="en" id="q" aria-live="polite">{prompts[0]}</div><div id="qclass">{groups[0]}</div>
+    <div class="js-control" hidden>
+      <div class="actions"><button id="prev">{t('上一题','Previous')}</button><button id="copy" class="primary">{t('复制问题','Copy')}</button><button id="next">{t('下一题','Next')}</button></div>
+    </div>
+    <small>{t('英文示例题，尚未执行。每题开新会话，未命中的回答也保留。','Sample prompts only. Use a fresh chat each time and keep the misses.')}</small>
+    <details class="more" id="indexQ">
+      <summary>{t('查看全部 12 题，跳到任意一题','See all 12 prompts and jump to a question')}</summary>
+      <div id="choices">
+        {prompts.map((q,i)=><button lang="en" data-group={groups[Math.floor(i/3)]}><span>{String(i+1).padStart(2,'0')}　</span><span>{q}</span></button>)}
+      </div>
+    </details>
+    <details class="more">
+      <summary>{t('为什么每款助手只算 18 条？','Why do only 18 answers per assistant count?')}</summary>
+      {t('每轮两款助手各 36 条。每款选购题和使用条件题各 9 条，合计 18 条。三个预算上限各 3 条，另有 9 条替代或售后题。后两类不计入主动推荐。每轮另存一份表。','Each assistant gets 36 questions per round. Nine shopping and nine use-case answers count. Track the nine budget tests and nine support or alternative questions separately. Save a new sheet for each round.')}
+    </details>
+    <a class="btn" id="save" download href={'/guides/fieldwork/geo-prompts-'+t('zh','en')+'.csv'}>{t('下载 72 行分组记录表','Download the 72-row worksheet')} ↓</a>
+  </section>
+)}
+{block === 'COUNT' && (
+  <figure id="split36"><div class="snapshot">
+    <div class="k">{t('复测设计　/　每轮每款助手','ONE ASSISTANT　/　ONE ROUND')}</div>
+    <h3>{t('36 条回答，分三组看','36 answers in three groups')}</h3>
+    <div class="bins" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="counts">
+      <div><b>18</b> {t('选购及使用条件','Shopping & fit')}<small>{t('主动推荐的分母','Denominator for picks')}</small></div>
+      <div><b>9</b> {t('预算变化','Budgets')}<small>{t('每个上限各 3 次','3 per ceiling')}</small></div>
+      <div><b>9</b> {t('替代与售后','Other advice')}<small>{t('核实建议和条款','Check the terms')}</small></div>
+    </div>
+  </div></figure>
+)}

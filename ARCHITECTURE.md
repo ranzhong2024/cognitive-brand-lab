@@ -228,3 +228,7 @@ Production runs on **Cloudflare Workers with Static Assets** (`run_worker_first:
 ## Guide 02 · Product development and GTM
 
 The /guides/ai-brand-building/ and /en/guides/ai-brand-building/ articles use calculatorType none. Their launch playbook is editorial content. FlagshipGuidePage supplies a TechArticle with #guide, a breadcrumb and visible questions mirrored in FAQPage. AeoKnowledgeGraph links the WebPage to the explicit article. Current images live under /images/guides/packing/ and bilingual CSV exercises under /guides/fieldwork/.
+
+## Guide 03 · GEO and brand recommendations
+
+The /guides/geo-brand-recommendations/ and /en/guides/geo-brand-recommendations/ routes select GeoGuide through calculatorType geo. Both are statically rendered. The WebPage links to the TechArticle at #guide with eight citations, a visible summary and three WebPageElement parts. Test prompts have no FAQPage schema. Localized SVG and JPEG assets live under /images/guides/geo-brand-recommendations/. The 72-row CSV templates in /guides/fieldwork/ separate six core prompts, three budget cases and three verification prompts per assistant and day.

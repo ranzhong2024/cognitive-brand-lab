@@ -5,6 +5,12 @@
 
 ---
 
+## [2026-12-28] Guide 03 · GEO for ecommerce
+
+- Published Chinese and English editions of the GEO field guide with a charger comparison, an incremental profit calculator and 12 test prompts. Each language includes a 72-row recording sheet.
+- Added localized guide cards, share images, llms.txt links and TechArticle references to the three tools. The prompt bank contains test inputs and has no FAQPage markup.
+- Added desktop and mobile reference captures. The content and downloads remain available without client scripting.
+
 ## [2026-12-28] Bilingual Brand Notes archive
 
 - Replaced the repeated thumbnail stream on `/essays/` and `/en/essays/` with a framework introduction, latest weekly and selected growth case above a searchable directory.

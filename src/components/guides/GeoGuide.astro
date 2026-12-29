@@ -1,0 +1,110 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getLocalizedPath, type Lang } from '../../utils/i18n';
+import GeoTools from './GeoTools.astro';
+import './geo-guide.css';
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  lang: Lang;
+  headings: { slug: string; text: string }[];
+}
+const { guide: { data }, lang, headings } = Astro.props;
+const en = lang === 'en';
+const label = (zh: string, english: string) => en ? english : zh;
+const titles = en
+  ? ['Before the store visit','Bose in the air','Two devices, one charger','A familiar brand’s advantage','The first four weeks','How to score the answers','What the brand keeps']
+  : ['AI 带来的访客','Bose 与长途飞行','多插一根手机线','知名品牌的优势','三人团队的第一个月','怎样验收推荐','停付服务费以后'];
+const nav = headings.map(({slug}, i) => ({ href: '#' + slug, text: titles[i] }));
+const shortcuts = [
+  { href: '#calc', text: label('算算官网多赚了多少','Calculate extra profit') },
+  { href: '#quiz', text: label('打开推荐复测卡','Test the recommendations') },
+];
+// Use only the trusted, rendered Markdown from this collection. Keep its headings and tables in the static HTML.
+const content = await Astro.slots.render('default');
+const parts = content.split(/<div data-geo-block="([A-Z]+)"><\/div>|(<table[\s\S]*?<\/table>)/);
+const sections = parts.map((part, i) => ({ part, kind: i % 3 }));
+const keys = sections.filter(({kind,part}) => kind === 1 && part).map(({part})=>part);
+const tables = sections.filter(({kind,part}) => kind === 2 && part).map(({part})=>part);
+if (keys.join() !== 'HISTORY,FILES,CALC,QUIZ,COUNT' || tables.length !== 3 || headings.length !== titles.length) {
+  throw new Error('Check GEO sections, table order and tool markers in ' + lang);
+}
+const tableTitles = en
+  ? ['Power available to the laptop','What the headphone team can borrow','18 shopping answers per assistant per round']
+  : ['再插一根线，电脑最多分到多少？','从充电器到耳机，三个人各改一处','同一款助手，每轮 18 条选购回答'];
+const notes = en
+  ? ['UK ratings for these connections. This comparison uses published limits, not measured power or AI rankings.',
+     'Record a baseline in week one. Check pages and links in week four. Revisit in weeks 8–12 if the review has run.',
+     'Illustrative counts. Six more recommendations, only two more correct picks.']
+  : ['英国官网标注的端口上限。切换条件只核对表内三款，不代表实测读数或 AI 推荐。',
+     '第一周留底，第四周检查页面和链接。第 8–12 周视测评发布情况安排复测。',
+     '演示数据。推荐多了六次，正确推荐只多两次。'];
+const tableIds = ['matrix','compare','score'];
+const models = ['A2667','70868','40749'];
+const localDate = data.pubDate.toISOString().slice(0,10);
+---
+<div class="geo-guide" id="geo-start" data-lang={lang}>
+  <div class="wrap">
+    <header class="hero">
+      <small><a href={getLocalizedPath('/guides',lang)}>BRANDOS LAB™　/　{label('深度旗舰指南','FLAGSHIP GUIDES')}</a>　/　<span class="k">{data.guideNumber}</span></small>
+      <div class="meta"><span class="k">{data.categoryLabel}</span><span>{data.readingTime}</span>
+        <span class="right"><time datetime={localDate}>{localDate}</time>　<strong>{data.author}</strong></span>
+      </div>
+      <h1>{en ? data.title : data.title.split(/(?<=？)(?=为什么)|(?=那些你)/).map(line => <span>{line}</span>)}</h1>
+      <p class="lead">{data.subtitle}</p>
+      <div class="summary" data-aeo-brief>
+        <div class="k">{label('GEO 优化，从一笔没进店的生意看起','GEO for ecommerce')}</div>
+        {en ? data.description : '买家在对话框里选完了耳机。你的产品在亚马逊卖得很好，却没出现在他的名单里。跟着这笔订单看品牌怎么入选、商品页怎么接单，最后算算公司多赚了多少。'}
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#story">{label('从这笔订单读起','Read the story')} ↓</a>
+        <a class="btn" href="#quiz">{label('试用 12 道复测题','Try 12 prompts')} ↓</a>
+        <a class="profit-link" href="#calc">{label('官网订单增量试算','Calculate incremental profit')} ↓</a>
+      </div>
+    </header>
+    <figure class="cover">
+      <img src={data.coverImage} width="1120" height="436" fetchpriority="high" alt={data.coverAlt} />
+      <div class="covertext"><small>JFK　→　HND　 /　{label('长途飞行','LONG HAUL')}</small>
+        <b>{label('还没打开亚马逊，','Headphones chosen.')}<br/><em>{label('耳机已经选好了。','Amazon unopened.')}</em></b>
+        <span>{label('顾客在哪一步决定了要比较哪几个品牌？','When did he make his shortlist?')}</span>
+      </div>
+    </figure>
+    <div class="reader">
+      <aside aria-label={label('文章目录','Contents')}>
+        <div class="k">{label('全篇阅读目录','IN THIS GUIDE')}</div>
+        {nav.map((n, i) => <a href={n.href}><i>{String(i+1).padStart(2,'0')}</i>{n.text}</a>)}
+        {shortcuts.map(n => <a class="btn" href={n.href}>{n.text}</a>)}
+      </aside>
+      <article id="story">
+        <details id="mobileNav">
+          <summary id="here">{label('文章目录 · 7 节','Contents · 7 sections')}</summary>
+          <div id="mn">{nav.concat(shortcuts).map((n,i)=><a href={n.href}>{i<7 ? (i+1)+'. ' : ''}{n.text}</a>)}</div>
+        </details>
+        {sections.map(({kind,part}) => {
+          if (!part) return null;
+          if (kind === 0) return <Fragment set:html={part} />;
+          if (kind === 1) return <GeoTools block={part} en={en}/>;
+          const n = tables.indexOf(part);
+          const tableClass = ['matrix','policy','score'][n];
+          const accessible = part.replace('<table', '<table class="'+tableClass+'" aria-labelledby="heading-'+tableClass+'"');
+          let row = 0;
+          const table = n === 0
+            ? accessible.replace(/<\/a>/g, () => '</a><span class="sku">'+models[row++]+'</span>')
+            : accessible;
+          return <figure id={tableIds[n]}>
+            <div class="k table-title" id={'heading-'+tableClass}>{label('表','TABLE')} 0{n+1}　/　{tableTitles[n]}</div>
+            {n === 0 && <GeoTools block="MATRIX" en={en}/>}
+            <Fragment set:html={table}/>
+            <figcaption>{notes[n]}</figcaption>
+          </figure>;
+        })}
+        <div class="end"><small>{data.author} · {localDate}</small><a href="#geo-start">{label('回到开头','Back to top')} ↑</a></div>
+      </article>
+    </div>
+  </div>
+</div>
+<script>
+  import { setupGuide } from './geo-interactions';
+  const guide = document.querySelector<HTMLElement>('.geo-guide');
+  if (guide) setupGuide(guide);
+</script>

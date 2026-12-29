@@ -59,7 +59,7 @@ const guides = defineCollection({
     lang: z.enum(['zh', 'en']).default('zh'),
     coverImage: z.string(),
     coverAlt: z.string(),
-    calculatorType: z.enum(['shopify-cro', 'none']).default('none'),
+    calculatorType: z.enum(['shopify-cro', 'geo', 'none']).default('none'),
     benchmarks: z
       .array(
         z.object({
